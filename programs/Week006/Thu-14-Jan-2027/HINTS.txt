@@ -1,0 +1,10 @@
+HINTS for Thu-14-Jan-2027
+============================================================
+
+6.4.1_JwtServiceGenerateValidateToken.java
+WAP to generate and validate login tokens for a Spring Boot API using JWT and a JWT filter.
+
+Logic: login -> server gives signed token -> client sends it in every request header.
+Jwts.builder().subject(username).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+30*60*1000)).signWith(key).compact();
+Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getSubject();
+Filter (OncePerRequestFilter): read header "Authorization", strip "Bearer ", validate, set SecurityContextHolder.

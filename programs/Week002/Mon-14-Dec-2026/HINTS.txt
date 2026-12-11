@@ -1,0 +1,11 @@
+HINTS for Mon-14-Dec-2026
+============================================================
+
+2.1.1_DragDropLabel.java
+WAP to drag text from a text field and drop it on a label for a Swing window using TransferHandler.
+
+Logic: drag source exports text, drop target imports it.
+JTextField tf = new JTextField(20); tf.setDragEnabled(true);
+JLabel l = new JLabel("Drop here"); l.setTransferHandler(new TransferHandler("text"));
+(TransferHandler("text") uses label's setText for the dropped string.)
+Add both to a JFrame with FlowLayout.

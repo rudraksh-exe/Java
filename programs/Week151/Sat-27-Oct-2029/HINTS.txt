@@ -1,0 +1,10 @@
+HINTS for Sat-27-Oct-2029
+============================================================
+
+151.6.1_NotificationServiceRequirementsClassesCodeTests.java
+WAP to send notifications by Email, SMS and Push with retry for a notification service using the Strategy pattern.
+
+Logic: Strategy = each channel is a class with the same send() method.
+interface Channel { void send(String userId, String msg) throws Exception; }  EmailChannel, SmsChannel, PushChannel.
+for(Channel c : prefs.get(userId)) { for(int i=1;i<=3;i++){ try{ c.send(...); log success; break; } catch(Exception e){ log attempt i failed; } } }
+Test with a FakeChannel that throws twice then works.

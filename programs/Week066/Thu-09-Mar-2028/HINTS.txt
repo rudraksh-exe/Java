@@ -1,0 +1,11 @@
+HINTS for Thu-09-Mar-2028
+============================================================
+
+66.4.1_CacheableP2ServiceEviction.java
+WAP to cache and evict tickets for P2's TicketService using Spring @Cacheable and @CacheEvict.
+
+Logic: let Spring do cache-aside for you.
+@EnableCaching on main class; spring.cache.type=redis
+@Cacheable(value = "tickets", key = "#id") Ticket getTicket(Long id)
+@CacheEvict(value = "tickets", key = "#t.id") Ticket updateTicket(Ticket t)
+Turn on SQL logging and see the second call has no SELECT.

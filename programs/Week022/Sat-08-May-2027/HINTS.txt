@@ -1,0 +1,10 @@
+HINTS for Sat-08-May-2027
+============================================================
+
+22.5.1_LRUFIFOPageReplacementSimulatorPage.java
+WAP to count page faults for a page reference string using FIFO and LRU page replacement.
+
+Logic: page fault = page not in frames.
+FIFO: Queue<Integer> frames; on fault, if full remove the oldest (poll), then add.
+LRU: LinkedHashMap<Integer,Boolean>(cap, 0.75f, true) or a List where you move a used page to the end; on fault remove the first.
+Count faults and print frames after each reference.

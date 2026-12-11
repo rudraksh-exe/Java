@@ -1,0 +1,59 @@
+HINTS for Thu-10-Dec-2026
+============================================================
+
+1.2.1_CustomCheckedExceptionInsufficientBalanceException.java
+WAP to withdraw money from a bank account for class BankAccount using a custom checked exception InsufficientBalanceException, try-catch and finally.
+
+Logic: checked exception = compiler forces you to handle it.
+1. class InsufficientBalanceException extends Exception { InsufficientBalanceException(String msg){ super(msg); } }
+2. void withdraw(double amt) throws InsufficientBalanceException { if(amt > balance) throw new InsufficientBalanceException("Balance " + balance + ", tried " + amt); balance -= amt; }
+3. try { acc.withdraw(800); } catch (InsufficientBalanceException e) { System.out.println(e.getMessage()); } finally { System.out.println(acc.getBalance()); }
+
+------------------------------------------------------------
+
+1.2.2_SynchronizedMethodFixingCounter.java
+WAP to increment a shared counter from two threads for class Counter using Thread, join() and a synchronized method.
+
+Logic: count++ is 3 steps (read, add, write); two threads can overwrite each other = race condition.
+1. class Counter { int count; synchronized void increment(){ count++; } }
+2. Runnable r = () -> { for(int i=0;i<10000;i++) c.increment(); };
+3. Thread t1 = new Thread(r), t2 = new Thread(r); t1.start(); t2.start(); t1.join(); t2.join();
+4. Print c.count. Remove 'synchronized' once to see a wrong total.
+Syntax: join() waits for the thread to finish; main must throws InterruptedException.
+
+------------------------------------------------------------
+
+1.2.3_ComparatorSortStudentsName.java
+WAP to sort students by name, marks and roll number for class Student using ArrayList, Comparable and Comparator.
+
+Logic: Comparable = natural order inside the class; Comparator = any extra order from outside.
+1. class Student implements Comparable<Student> { public int compareTo(Student o){ return this.rollNo - o.rollNo; } }
+2. Collections.sort(list);  // by rollNo
+3. list.sort(Comparator.comparing(Student::getName));
+4. list.sort(Comparator.comparingInt(Student::getMarks).reversed());
+Syntax: Student::getName is a method reference (short lambda).
+
+------------------------------------------------------------
+
+1.2.4_SortedComparatorCollectList.java
+WAP to filter, sort and convert city names to upper case for a List of cities using streams (filter, map, sorted, collect, reduce).
+
+Logic: a stream is a pipeline: source -> intermediate steps -> one terminal step.
+List<String> out = cities.stream()
+    .filter(c -> c.length() > 5)
+    .map(String::toUpperCase)
+    .sorted(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()))
+    .toList();
+int letters = cities.stream().map(String::length).reduce(0, Integer::sum);
+
+------------------------------------------------------------
+
+1.2.5_SealedInterfaceShapePermitsCircleSquare.java
+WAP to calculate the area of shapes for Circle and Square using a sealed interface, records and switch pattern matching.
+
+Logic: sealed = only listed classes may implement; record = short immutable data class.
+1. sealed interface Shape permits Circle, Square { double area(); }
+2. record Circle(double radius) implements Shape { public double area(){ return Math.PI * radius * radius; } }
+3. record Square(double side) implements Shape { public double area(){ return side * side; } }
+4. String s = switch (shape) { case Circle c -> "Circle " + c.area(); case Square q -> "Square " + q.area(); };
+No default needed because the compiler knows all types.

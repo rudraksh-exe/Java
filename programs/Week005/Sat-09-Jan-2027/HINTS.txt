@@ -1,0 +1,12 @@
+HINTS for Sat-09-Jan-2027
+============================================================
+
+5.6.1_RestControllerGETPOST.java
+WAP to get all students, get one student and add a student for a Student REST API using Spring Boot @RestController.
+
+Logic: @RestController returns JSON automatically.
+@RestController @RequestMapping("/students") class StudentController {
+ List<Student> list = new ArrayList<>();
+ @GetMapping List<Student> all(){ return list; }
+ @GetMapping("/{id}") Student one(@PathVariable int id){ ... }
+ @PostMapping Student add(@RequestBody Student s){ list.add(s); return s; } }

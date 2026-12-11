@@ -1,0 +1,42 @@
+HINTS for Sat-12-Dec-2026
+============================================================
+
+1.4.1_MonitorRunningAppJcmdJConsole.java
+WAP to watch heap memory and thread count for a running Java program using jcmd and JConsole.
+
+Logic: watch a live JVM from outside.
+1. Program: infinite loop creating new ArrayList with 10,000 objects every second, keep some in a static List.
+2. Terminal: jps (find pid) -> jcmd <pid> GC.heap_info, jcmd <pid> Thread.print
+3. Run jconsole, connect to the process, look at Memory and Threads tabs.
+Write what you saw as a comment.
+
+------------------------------------------------------------
+
+1.4.2_TCPEchoServerClient.java
+WAP to send a message and get it back for a client and a server using ServerSocket and Socket (TCP echo).
+
+Logic: server waits on a port, client connects, both use streams.
+Server: ServerSocket ss = new ServerSocket(5000); Socket s = ss.accept();
+BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream()));
+PrintWriter out = new PrintWriter(s.getOutputStream(), true);  out.println("Echo: " + in.readLine());
+Client: Socket s = new Socket("localhost", 5000); same reader/writer. Loop until "bye".
+
+------------------------------------------------------------
+
+1.4.3_WayChatOverTCPSockets.java
+WAP to chat between two users for a client and a server using TCP sockets and threads.
+
+Logic: chat needs reading and writing at the same time, so use 2 threads per side.
+Thread 1: reads socket lines and prints "Friend: " + line.
+Thread 2: reads keyboard (Scanner) and sends with out.println().
+"exit" -> close the socket; the other side's readLine() returns null -> stop.
+
+------------------------------------------------------------
+
+1.4.4_GridLayout3x3.java
+WAP to show the clicked number for a 3x3 grid of buttons using Swing GridLayout and ActionListener.
+
+Logic: GridLayout(3,3) fills cells left to right.
+JFrame f = new JFrame(); JPanel p = new JPanel(new GridLayout(3,3)); JLabel l = new JLabel("Click a button");
+for(int i=1;i<=9;i++){ JButton b = new JButton(""+i); b.addActionListener(e -> l.setText("Clicked " + b.getText())); p.add(b); }
+f.add(p, BorderLayout.CENTER); f.add(l, BorderLayout.SOUTH); f.setSize(300,300); f.setVisible(true);

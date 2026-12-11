@@ -1,0 +1,10 @@
+HINTS for Fri-15-Jan-2027
+============================================================
+
+6.5.1_OAuth2LoginGoogle.java
+WAP to log in with a Google account for a Spring Boot app using OAuth2 login.
+
+Logic: Google confirms who the user is; your app trusts Google.
+application.yml: spring.security.oauth2.client.registration.google.client-id / client-secret
+http.oauth2Login(Customizer.withDefaults());
+@GetMapping("/me") Map<String,Object> me(@AuthenticationPrincipal OAuth2User u){ return Map.of("name", u.getAttribute("name"), "email", u.getAttribute("email")); }

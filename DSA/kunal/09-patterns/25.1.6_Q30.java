@@ -1,0 +1,11 @@
+/*
+ * Question 30
+ * Print this pattern using loops:
+ *
+ *         1
+ *       2 1 2
+ *     3 2 1 2 3
+ *   4 3 2 1 2 3 4
+ * 5 4 3 2 1 2 3 4 5
+ * Credit: https://github.com/kunal-kushwaha/DSA-Bootcamp-Java/blob/main/assignments/09-patterns.md
+ */

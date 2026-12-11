@@ -1,0 +1,20 @@
+HINTS for Sun-21-Oct-2029
+============================================================
+
+150.7.1_LibraryManagementRequirementsClassesCodeTests.java
+WAP to issue and return books with late fine for a library using classes Book, Member and Library.
+
+Logic: Library holds books and rules; Member holds borrowed books.
+issueBook: if member.books.size() >= 3 or book.copies == 0 -> throw; else copies--, record issue date.
+returnBook: days = ChronoUnit.DAYS.between(issueDate, today); fine = max(0, days - 14) * 5; copies++.
+JUnit: test limit of 3, no copies, and fine for 20 days late = 30.
+
+------------------------------------------------------------
+
+150.7.2_SnakeLadderRequirementsClassesCodeTests.java
+WAP to play snake and ladder for 2 to 4 players using classes Board, Dice, Player and Game.
+
+Logic: board is just maps from start square to end square.
+Map<Integer,Integer> snakes = Map.of(99, 10, ...), ladders = Map.of(4, 25, ...);
+turn: roll = dice.roll(); next = pos + roll; if(next > 100) stay; next = snakes.getOrDefault(next, ladders.getOrDefault(next, next));
+Dice uses Random; for tests pass a fixed sequence (interface Dice with a FixedDice).

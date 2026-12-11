@@ -1,0 +1,20 @@
+HINTS for Sun-17-Jan-2027
+============================================================
+
+6.7.1_DataJpaTestCustomerRepository.java
+WAP to test finding customers by email and city for CustomerRepository using @DataJpaTest.
+
+Logic: @DataJpaTest starts only JPA + an in-memory DB, fast.
+@DataJpaTest class CustomerRepositoryTest { @Autowired CustomerRepository repo;
+ @Test void findByEmail(){ repo.save(new Customer("a@x.com","Pune")); assertThat(repo.findByEmail("a@x.com")).isPresent(); } }
+Add tests for findByCity count and delete.
+
+------------------------------------------------------------
+
+6.7.2_TestcontainersPostgreSQLRepositoryTests.java
+WAP to run repository tests on real PostgreSQL for CustomerRepository using Testcontainers.
+
+Logic: test on the same DB as production by starting PostgreSQL in Docker during the test.
+@Testcontainers @DataJpaTest @AutoConfigureTestDatabase(replace = NONE)
+@Container @ServiceConnection static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:16");
+Docker must be running.

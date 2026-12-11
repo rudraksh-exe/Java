@@ -1,0 +1,12 @@
+HINTS for Sun-20-Dec-2026
+============================================================
+
+2.7.1_StudentDaoCRUDMethods.java
+WAP to insert, read, update and delete students for a Student table using JDBC, PreparedStatement and a DAO class.
+
+Logic: DAO class keeps all SQL in one place.
+Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/college", "postgres", "pass");
+PreparedStatement ps = con.prepareStatement("INSERT INTO student(name, marks) VALUES (?, ?)");
+ps.setString(1, s.getName()); ps.setInt(2, s.getMarks()); ps.executeUpdate();
+For SELECT: ResultSet rs = ps.executeQuery(); while(rs.next()) rs.getString("name");
+Use try-with-resources to close connections.

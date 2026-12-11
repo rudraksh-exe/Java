@@ -1,0 +1,10 @@
+HINTS for Sat-16-Jan-2027
+============================================================
+
+6.6.1_SpringdocOpenapiSmallSpringBootAPI.java
+WAP to document and test all endpoints for a Spring Boot API using springdoc-openapi and Swagger UI.
+
+Logic: springdoc reads your controllers and builds API docs automatically.
+Dependency: org.springdoc:springdoc-openapi-starter-webmvc-ui
+@Operation(summary = "Get product by id") @ApiResponse(responseCode = "404", description = "Not found")
+Open http://localhost:8080/swagger-ui.html and try each endpoint.
