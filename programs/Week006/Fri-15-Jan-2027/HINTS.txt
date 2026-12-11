@@ -1,20 +1,10 @@
 HINTS for Fri-15-Jan-2027
 ============================================================
 
-6.5.1_JwtServiceGenerateValidateToken.java
-WAP to generate and validate login tokens for a Spring Boot API using JWT and a JWT filter.
+6.5.1  (Topic: ORM and Hibernate: entity, session, save, fetch, mapping)
+WAP to load a department and its employees for Department and Employee entities using Hibernate eager and lazy fetching.
 
-Logic: login -> server gives signed token -> client sends it in every request header.
-Jwts.builder().subject(username).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+30*60*1000)).signWith(key).compact();
-Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getSubject();
-Filter (OncePerRequestFilter): read header "Authorization", strip "Bearer ", validate, set SecurityContextHolder.
-
-------------------------------------------------------------
-
-6.5.2_OAuth2LoginGoogle.java
-WAP to log in with a Google account for a Spring Boot app using OAuth2 login.
-
-Logic: Google confirms who the user is; your app trusts Google.
-application.yml: spring.security.oauth2.client.registration.google.client-id / client-secret
-http.oauth2Login(Customizer.withDefaults());
-@GetMapping("/me") Map<String,Object> me(@AuthenticationPrincipal OAuth2User u){ return Map.of("name", u.getAttribute("name"), "email", u.getAttribute("email")); }
+Logic: EAGER loads children with parent; LAZY loads them only when you touch them.
+@OneToMany(mappedBy = "department", fetch = FetchType.LAZY) List<Employee> employees;
+@ManyToOne Department department;   (in Employee)
+hibernate.show_sql=true -> count SELECTs. Calling dept.getEmployees().size() triggers the lazy SELECT.

@@ -1,70 +1,162 @@
 HINTS for Thu-10-Dec-2026
 ============================================================
 
-1.2.1_YourOwnFunctionalInterface.java
-WAP to add, subtract, multiply and find max of two numbers for interface Operation using your own functional interface and lambda expressions.
+1.1.1  (pause at Telusko 3:33:27, after: Methods and method overloading)
+WAP to find the area of a square, a rectangle and a circle for class AreaCalc using method overloading.
 
-Logic: a functional interface has exactly one abstract method, so a lambda can implement it.
-1. @FunctionalInterface interface Operation { int apply(int a, int b); }
-2. Operation add = (a, b) -> a + b;   Operation max = (a, b) -> a > b ? a : b;
-3. System.out.println(add.apply(12, 5));
-Syntax: (params) -> expression. No class needed.
-
-------------------------------------------------------------
-
-1.2.2_CustomCheckedExceptionInsufficientBalanceException.java
-WAP to withdraw money from a bank account for class BankAccount using a custom checked exception InsufficientBalanceException, try-catch and finally.
-
-Logic: checked exception = compiler forces you to handle it.
-1. class InsufficientBalanceException extends Exception { InsufficientBalanceException(String msg){ super(msg); } }
-2. void withdraw(double amt) throws InsufficientBalanceException { if(amt > balance) throw new InsufficientBalanceException("Balance " + balance + ", tried " + amt); balance -= amt; }
-3. try { acc.withdraw(800); } catch (InsufficientBalanceException e) { System.out.println(e.getMessage()); } finally { System.out.println(acc.getBalance()); }
+Logic: same method name, different parameter list. Java picks the method from the arguments you pass.
+1. class AreaCalc { int area(int side) { return side * side; } }
+2. add  int area(int length, int breadth) { return length * breadth; }
+3. add  double area(double radius) { return 3.14 * radius * radius; }
+4. main: AreaCalc calc = new AreaCalc();  System.out.println("Square: " + calc.area(4));  then calc.area(4, 5) and calc.area(2.5)
+Syntax: changing only the return type is not overloading; the parameters must differ.
+Main class: P1_1_1
 
 ------------------------------------------------------------
 
-1.2.3_SynchronizedMethodFixingCounter.java
-WAP to increment a shared counter from two threads for class Counter using Thread, join() and a synchronized method.
+1.1.2  (pause at Telusko 4:12:53, after: Arrays: create, 2D, jagged, 3D)
+WAP to print the total marks of each student for a 2D array marks[3][3] using nested for loops and the length property.
 
-Logic: count++ is 3 steps (read, add, write); two threads can overwrite each other = race condition.
-1. class Counter { int count; synchronized void increment(){ count++; } }
-2. Runnable r = () -> { for(int i=0;i<10000;i++) c.increment(); };
-3. Thread t1 = new Thread(r), t2 = new Thread(r); t1.start(); t2.start(); t1.join(); t2.join();
-4. Print c.count. Remove 'synchronized' once to see a wrong total.
-Syntax: join() waits for the thread to finish; main must throws InterruptedException.
-
-------------------------------------------------------------
-
-1.2.4_ComparatorSortStudentsName.java
-WAP to sort students by name, marks and roll number for class Student using ArrayList, Comparable and Comparator.
-
-Logic: Comparable = natural order inside the class; Comparator = any extra order from outside.
-1. class Student implements Comparable<Student> { public int compareTo(Student o){ return this.rollNo - o.rollNo; } }
-2. Collections.sort(list);  // by rollNo
-3. list.sort(Comparator.comparing(Student::getName));
-4. list.sort(Comparator.comparingInt(Student::getMarks).reversed());
-Syntax: Student::getName is a method reference (short lambda).
+Logic: a 2D array is an array of rows. marks.length = number of rows, marks[i].length = columns in row i.
+1. int marks[][] = new int[3][3];
+2. for (int i = 0; i < marks.length; i++)
+3.     for (int j = 0; j < marks[i].length; j++)  marks[i][j] = (int)(Math.random() * 100);
+4. print: for each row i, set int total = 0; in the inner loop print marks[i][j] + " " and add it to total; after the inner loop print "Total: " + total
+Syntax: Math.random() gives a double below 1, so multiply by 100 and cast it with (int).
+Main class: P1_1_2
 
 ------------------------------------------------------------
 
-1.2.5_SortedComparatorCollectList.java
-WAP to filter, sort and convert city names to upper case for a List of cities using streams (filter, map, sorted, collect, reduce).
+1.1.3  (pause at Telusko 4:29:39, after: Array of objects and enhanced for loop)
+WAP to find the costliest book for an array of Book objects using an enhanced for loop.
 
-Logic: a stream is a pipeline: source -> intermediate steps -> one terminal step.
-List<String> out = cities.stream()
-    .filter(c -> c.length() > 5)
-    .map(String::toUpperCase)
-    .sorted(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()))
-    .toList();
-int letters = cities.stream().map(String::length).reduce(0, Integer::sum);
+Logic: an array of objects holds references; every object still has to be created with new.
+1. class Book { String title; int price; }
+2. Book b1 = new Book();  b1.title = "Java";  b1.price = 450;   (same for b2 and b3)
+3. Book books[] = new Book[3];  books[0] = b1;  books[1] = b2;  books[2] = b3;
+4. Book costliest = books[0];  for (Book b : books) { if (b.price > costliest.price) costliest = b; }
+5. System.out.println(costliest.title + " : " + costliest.price);
+Syntax: new Book[3] only makes 3 empty references; the objects come from new Book().
+Main class: P1_1_3
 
 ------------------------------------------------------------
 
-1.2.6_SealedInterfaceShapePermitsCircleSquare.java
-WAP to calculate the area of shapes for Circle and Square using a sealed interface, records and switch pattern matching.
+1.1.4  (pause at Telusko 4:48:50, after: StringBuffer and StringBuilder)
+WAP to create a college email id from a student's first name and surname for a String and a StringBuffer using charAt(), concat(), append(), insert() and toString().
 
-Logic: sealed = only listed classes may implement; record = short immutable data class.
-1. sealed interface Shape permits Circle, Square { double area(); }
-2. record Circle(double radius) implements Shape { public double area(){ return Math.PI * radius * radius; } }
-3. record Square(double side) implements Shape { public double area(){ return side * side; } }
-4. String s = switch (shape) { case Circle c -> "Circle " + c.area(); case Square q -> "Square " + q.area(); };
-No default needed because the compiler knows all types.
+Logic: a String cannot be changed (immutable), so build the changing text in a StringBuffer (mutable).
+1. String first = "rudraksh";  String last = "mehta";
+2. String fullName = first.concat(" ").concat(last);  System.out.println(fullName);
+3. StringBuffer sb = new StringBuffer();  sb.append(first.charAt(0));  sb.append(last);   (now "rmehta")
+4. sb.insert(1, ".");  sb.append("@mpc.edu");   (now "r.mehta@mpc.edu")
+5. String email = sb.toString();  System.out.println(email + " has " + email.length() + " characters");
+Syntax: StringBuilder has the same methods; StringBuffer is the thread-safe one.
+Main class: P1_1_4
+
+------------------------------------------------------------
+
+1.1.5  (pause at Telusko 5:11:11, after: this keyword)
+WAP to deposit and withdraw money for class BankAccount using private data members, getters/setters and the this keyword.
+
+Logic: encapsulation = private fields + public methods that control how they change.
+1. class BankAccount { private String holder; private double balance; }
+2. public void setHolder(String holder) { this.holder = holder; }   public String getHolder() { return holder; }
+3. public void deposit(double amount) { if (amount > 0) balance = balance + amount; }
+4. public void withdraw(double amount) { if (amount <= balance) balance = balance - amount; else System.out.println("Insufficient balance"); }
+5. public double getBalance() { return balance; }   (no setBalance: balance changes only through deposit and withdraw)
+Syntax: this.holder is the field, holder alone is the parameter.
+Main class: P1_1_5
+
+------------------------------------------------------------
+
+1.1.6  (pause at Telusko 5:23:26, after: Constructors)
+WAP to calculate the gross salary (basic + 20% DA) of two employees for class Employee using a default constructor and a parameterized constructor.
+
+Logic: a constructor has the class name, no return type, and runs once when new creates the object.
+1. class Employee { String name; double basic; }
+2. Employee() { name = "Trainee"; basic = 10000; }   (default constructor)
+3. Employee(String name, double basic) { this.name = name; this.basic = basic; }   (parameterized constructor)
+4. double grossSalary() { return basic + basic * 0.20; }
+5. main: Employee e1 = new Employee();  Employee e2 = new Employee("Riya", 30000);  print the name and grossSalary() of both
+Syntax: new Employee() calls the default constructor, new Employee("Riya", 30000) calls the parameterized one.
+Main class: P1_1_6
+
+------------------------------------------------------------
+
+1.1.7  (pause at Telusko 5:41:43, after: static variable, method and block)
+WAP to display college name and student details for class Student using static variable, static block, static method and constructor.
+
+Logic: static members belong to the class (one copy), normal members belong to each object.
+1. private int rollNo; private String name;   static String college;
+2. static { System.out.println("Static block runs"); college = "ABC Polytechnic"; }
+3. Student(int rollNo, String name) { this.rollNo = rollNo; this.name = name; }
+4. static void showCollege() { System.out.println(college); }   call it as Student.showCollege();
+5. void display() prints rollNo, name, college.
+Syntax: 'this.name = name' means object's field = parameter. Static block runs once when the class loads.
+Main class: P1_1_7
+
+------------------------------------------------------------
+
+1.1.8  (pause at Telusko 6:15:28, after: Inheritance: single, multilevel, multiple)
+WAP to calculate a student's total and percentage through classes Learner, Marks and Result using multilevel inheritance.
+
+Logic: each child class gets the fields and methods of its parent and adds its own.
+1. class Learner { int rollNo; String name; void showLearner() { System.out.println(rollNo + " " + name); } }
+2. class Marks extends Learner { int m1, m2, m3; }
+3. class Result extends Marks { void showResult() { int total = m1 + m2 + m3; System.out.println("Total: " + total + " Percentage: " + total / 3.0); } }
+4. main: Result r = new Result();  r.rollNo = 1;  r.name = "Rudraksh";  r.m1 = 78;  r.m2 = 85;  r.m3 = 90;  r.showLearner();  r.showResult();
+Syntax: Java allows single and multilevel inheritance of classes, not multiple (class A extends B, C is an error).
+Main class: P1_1_8
+
+------------------------------------------------------------
+
+1.1.9  (pause at Telusko 6:26:56, after: this() and super())
+WAP to open an account with a default balance and a savings account with interest for classes Account and SavingsAccount using this() and super().
+
+Logic: this(...) calls another constructor of the same class; super(...) calls the parent's constructor. Both must be the first line.
+1. class Account { double balance;  Account() { this(1000); }  Account(double balance) { this.balance = balance; } }
+2. class SavingsAccount extends Account { double rate;  SavingsAccount(double balance, double rate) { super(balance); this.rate = rate; } }
+3. in SavingsAccount add  double interest() { return balance * rate / 100; }
+4. main: Account a = new Account();  System.out.println(a.balance);   (1000.0)
+5. SavingsAccount s = new SavingsAccount(5000, 4);  System.out.println(s.balance + " " + s.interest());
+Syntax: if you don't write super(), Java still calls the parent's default constructor first.
+Main class: P1_1_9
+
+------------------------------------------------------------
+
+1.1.10  (pause at Telusko 6:34:11, after: Method overriding)
+WAP to find the area of a rectangle and the volume of a box for classes Rectangle and Box using method overriding.
+
+Logic: overriding = the child class writes a method with the same name and parameters as the parent; the object's own version runs.
+1. class Rectangle { int length, breadth;  Rectangle(int length, int breadth) { this.length = length; this.breadth = breadth; }  int calculate() { return length * breadth; } }
+2. class Box extends Rectangle { int height;  Box(int length, int breadth, int height) { super(length, breadth); this.height = height; } }
+3. in Box:  int calculate() { return length * breadth * height; }   (overrides Rectangle's calculate)
+4. main: Rectangle r = new Rectangle(4, 5);  System.out.println("Area: " + r.calculate());
+5. Box b = new Box(4, 5, 6);  System.out.println("Volume: " + b.calculate());
+Syntax: overloading = same name, different parameters; overriding = same name and same parameters in the child class.
+Main class: P1_1_10
+
+------------------------------------------------------------
+
+1.1.11  (pause at Telusko 7:05:33, after: Dynamic method dispatch)
+WAP to add numbers and make animal sounds for classes Calculator and Animal using method overloading (compile-time) and method overriding (runtime polymorphism).
+
+Logic: overloading = same name, different parameters (decided at compile time). Overriding = child redefines the parent's method (decided at runtime).
+1. class Calc { int add(int a, int b) {...}  int add(int a, int b, int c) {...}  double add(double a, double b) {...} }
+2. class Animal { void sound() { System.out.println("Some sound"); } }   class Dog extends Animal { void sound() { System.out.println("Bark"); } }
+3. Animal a = new Dog();  a.sound();   (parent reference, child object = dynamic method dispatch, prints Bark)
+4. print the results, e.g. System.out.println(obj.add(2, 3));
+Main class: P1_1_11
+
+------------------------------------------------------------
+
+1.1.12  (pause at Telusko 7:22:48, after: Object class: equals, toString, hashCode)
+WAP to print and compare two laptops for class Laptop using overridden toString(), equals() and hashCode().
+
+Logic: every class extends Object, which gives toString(), equals() and hashCode(); override them so they use your own data.
+1. public String toString() { return "Laptop brand: " + brand + " ram: " + ram; }
+2. equals(): two laptops are equal when brand and ram are the same (brand.equals(other.brand) && ram == other.ram)
+3. hashCode(): let the IDE generate hashCode() and equals() together
+4. l1.equals(l2) is true for the same data; l1 == l2 is false because they are two objects
+Syntax: System.out.println(l1) calls l1.toString() automatically. A final class cannot be extended.
+Main class: P1_1_12

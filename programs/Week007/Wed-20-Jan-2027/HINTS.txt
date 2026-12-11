@@ -1,0 +1,10 @@
+HINTS for Wed-20-Jan-2027
+============================================================
+
+7.3.1  (Topic: Project: Spring Boot MVC backend with a frontend)
+WAP to create, read, update and delete products for a Product backend using Spring Boot controller, service, repository and @ControllerAdvice.
+
+Logic: layers: Controller (HTTP) -> Service (rules) -> Repository (DB).
+Service: Product get(Long id){ return repo.findById(id).orElseThrow(() -> new ProductNotFoundException(id)); }
+@RestControllerAdvice class Errors { @ExceptionHandler(ProductNotFoundException.class) ResponseEntity<Map<String,String>> h(ProductNotFoundException e){ return ResponseEntity.status(404).body(Map.of("error", e.getMessage())); } }
+Inject with constructor: ProductService(ProductRepository repo){ this.repo = repo; }

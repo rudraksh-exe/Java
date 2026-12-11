@@ -1,0 +1,11 @@
+HINTS for Fri-14-May-2027
+============================================================
+
+23.4.1  (Topic: Process Synchronization)
+WAP to solve producer-consumer and dining philosophers for shared resources using Semaphore.
+
+Logic: semaphore = counter of permits; acquire() takes, release() gives back.
+Producer-consumer: Semaphore empty = new Semaphore(5), full = new Semaphore(0), mutex = new Semaphore(1);
+ producer: empty.acquire(); mutex.acquire(); add; mutex.release(); full.release();
+Dining philosophers: Semaphore[] fork = new Semaphore[5]; philosopher i takes fork i and (i+1)%5;
+ last philosopher takes them in reverse order -> no circular wait -> no deadlock.

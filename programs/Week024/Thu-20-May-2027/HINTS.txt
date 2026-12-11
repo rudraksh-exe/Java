@@ -1,11 +1,10 @@
 HINTS for Thu-20-May-2027
 ============================================================
 
-24.3.1_DockerComposeAppPostgreSQL.java
-WAP to run a Spring Boot app with its database for a Docker setup using Docker Compose and PostgreSQL.
+24.3.1  (Topic: Memory Management)
+WAP to count page faults for a page reference string using FIFO and LRU page replacement.
 
-Logic: Compose starts many containers on one network; service name = hostname.
-services:
-  db: image: postgres:16, environment: POSTGRES_PASSWORD: pass, volumes: [pgdata:/var/lib/postgresql/data]
-  app: build: ., ports: ["8080:8080"], environment: SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/postgres, depends_on: [db]
-docker compose up --build
+Logic: page fault = page not in frames.
+FIFO: Queue<Integer> frames; on fault, if full remove the oldest (poll), then add.
+LRU: LinkedHashMap<Integer,Boolean>(cap, 0.75f, true) or a List where you move a used page to the end; on fault remove the first.
+Count faults and print frames after each reference.

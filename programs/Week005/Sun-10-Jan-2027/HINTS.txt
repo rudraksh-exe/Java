@@ -1,12 +1,11 @@
 HINTS for Sun-10-Jan-2027
 ============================================================
 
-5.7.1_JpaRepositoryProduct.java
-WAP to save and search products by category and price for entity Product using Spring Data JpaRepository.
+5.7.1  (Topic: Servlets: Tomcat, web.xml, life cycle, doGet and doPost)
+WAP to accept name and email from a form for a servlet using doGet() and doPost().
 
-Logic: Spring writes SQL from the method name.
-@Entity class Product { @Id @GeneratedValue Long id; String name; double price; String category; }
-interface ProductRepository extends JpaRepository<Product, Long> {
- List<Product> findByCategory(String category);
- List<Product> findByPriceLessThan(double price); }
-Use a CommandLineRunner bean to save 5 products at startup.
+Logic: GET shows the form, POST receives the data.
+@WebServlet("/register") class RegisterServlet extends HttpServlet {
+ doGet: resp.getWriter().println("<form method='post'>Name <input name='name'> Email <input name='email'><button>Send</button></form>");
+ doPost: String name = req.getParameter("name"); resp.getWriter().println("Thank you, " + name); }
+Comment: GET puts data in the URL, POST in the body.

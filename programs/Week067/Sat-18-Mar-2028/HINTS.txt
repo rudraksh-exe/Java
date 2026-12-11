@@ -1,0 +1,21 @@
+HINTS for Sat-18-Mar-2028
+============================================================
+
+67.6.1  (Topic: redis caching, cache aside pattern, stale cache, cache invalidation)
+WAP to fetch tickets faster for P2's ticket lookup using Redis and the cache-aside pattern.
+
+Logic: cache-aside = app checks cache first, loads DB on miss, writes cache.
+Ticket get(id): String key = "ticket:" + id; Ticket t = redis.opsForValue().get(key);
+ if(t != null) { print "cache hit"; return t; } t = repo.findById(id).orElseThrow(); redis.opsForValue().set(key, t, Duration.ofMinutes(10)); print "cache miss";
+On update: redis.delete(key).
+
+------------------------------------------------------------
+
+67.6.2  (Topic: caching implementation in our node js project)
+WAP to cache and evict tickets for P2's TicketService using Spring @Cacheable and @CacheEvict.
+
+Logic: let Spring do cache-aside for you.
+@EnableCaching on main class; spring.cache.type=redis
+@Cacheable(value = "tickets", key = "#id") Ticket getTicket(Long id)
+@CacheEvict(value = "tickets", key = "#t.id") Ticket updateTicket(Ticket t)
+Turn on SQL logging and see the second call has no SELECT.

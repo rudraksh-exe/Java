@@ -1,0 +1,10 @@
+HINTS for Sat-15-May-2027
+============================================================
+
+23.5.1  (Topic: Deadlock)
+WAP to find a safe sequence for n processes and m resources using Banker's algorithm.
+
+Logic: Need = Max - Allocation. Find a process whose Need <= Work, pretend it finishes, add its Allocation to Work.
+int[] work = available.clone(); boolean[] finish = new boolean[n];
+repeat: for each i not finished, if need[i][j] <= work[j] for all j -> work[j] += alloc[i][j]; finish[i]=true; add to sequence.
+If all finish -> safe, print sequence; else unsafe.

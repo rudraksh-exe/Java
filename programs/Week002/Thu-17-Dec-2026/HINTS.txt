@@ -1,0 +1,14 @@
+HINTS for Thu-17-Dec-2026
+============================================================
+
+2.4.1  (pause at Bro Code 4:48:33, after: 2D animations)
+WAP to draw a ball that bounces off the edges of a panel using paint(), Graphics2D, Timer and ActionListener.
+
+Logic: a Timer fires every few milliseconds; each tick moves the ball and calls repaint(), which calls paint() to draw the new frame.
+1. class BallPanel extends JPanel implements ActionListener { final int PANEL_WIDTH = 500;  final int PANEL_HEIGHT = 500;  int x = 0, y = 0, xVelocity = 2, yVelocity = 3;  Timer timer;
+2.   BallPanel() { this.setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));  this.setBackground(Color.black);  timer = new Timer(10, this);  timer.start(); }
+3.   public void paint(Graphics g) { super.paint(g);  Graphics2D g2D = (Graphics2D) g;  g2D.setPaint(Color.orange);  g2D.fillOval(x, y, 40, 40); }
+4.   public void actionPerformed(ActionEvent e) { if (x >= PANEL_WIDTH - 40 || x < 0) xVelocity = xVelocity * -1;  if (y >= PANEL_HEIGHT - 40 || y < 0) yVelocity = yVelocity * -1;  x = x + xVelocity;  y = y + yVelocity;  repaint(); } }
+5. main: JFrame frame = new JFrame();  frame.add(new BallPanel());  frame.pack();  frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setVisible(true);
+Syntax: this Timer is javax.swing.Timer (it comes with import javax.swing.*).
+Main class: P2_4_1

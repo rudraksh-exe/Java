@@ -1,0 +1,11 @@
+HINTS for Sat-08-May-2027
+============================================================
+
+22.5.1  (Topic: CPU Scheduling)
+WAP to calculate average waiting time and turnaround time for n processes using FCFS, SJF and Round Robin scheduling.
+
+Logic: for each algorithm keep current time; WT = start - arrival, TAT = finish - arrival.
+FCFS: sort by arrival, run each fully.
+SJF: at each step pick the arrived process with smallest burst.
+RR: queue of arrived processes; run min(quantum, remaining); if not finished put back at end.
+Store arrival[], burst[], remaining[] arrays; print a table with printf("%-5s%-8d%-8d%n", ...).

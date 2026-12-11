@@ -1,0 +1,21 @@
+HINTS for Sun-30-Apr-2028
+============================================================
+
+73.6.1  (Topic: Spring Boot + Kafka)
+WAP to send and receive orders for an order system using Spring Boot, Kafka producer and consumer.
+
+Logic: producer writes to a topic, consumer reads from it.
+kafkaTemplate.send("orders", order.getId(), order);
+@KafkaListener(topics = "orders", groupId = "order-group") void listen(Order o){ System.out.println(o); }
+application.yml: bootstrap-servers localhost:9092, JsonSerializer / JsonDeserializer.
+Run Kafka with docker compose (bitnami/kafka or apache/kafka image).
+
+------------------------------------------------------------
+
+73.6.2  (Topic: Spring Boot with MongoDB)
+WAP to create, read and search job posts by skill for JobPost using Spring Boot and MongoRepository.
+
+Logic: MongoDB stores JSON-like documents, no tables.
+@Document("jobs") class JobPost { @Id String id; String title; List<String> skills; int salary; }
+interface JobPostRepository extends MongoRepository<JobPost, String> { List<JobPost> findBySkillsContaining(String skill); }
+spring.data.mongodb.uri=mongodb://localhost:27017/jobs

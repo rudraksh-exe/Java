@@ -1,0 +1,10 @@
+HINTS for Tue-04-Dec-2029
+============================================================
+
+157.2.1  (Topic: LLD practice: vending machine)
+WAP to buy products and return change for a vending machine using the State pattern.
+
+Logic: State pattern = each state is a class that decides what each action does.
+interface State { void insertCoin(int amt); void select(String code); void cancel(); }
+class IdleState, HasMoneyState, DispensingState implement State; machine.setState(new HasMoneyState(machine));
+Change = balance - price; refuse if stock == 0.

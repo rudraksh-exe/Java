@@ -1,0 +1,10 @@
+HINTS for Sun-02-Dec-2029
+============================================================
+
+156.7.1  (Topic: LLD practice: library management)
+WAP to issue and return books with late fine for a library using classes Book, Member and Library.
+
+Logic: Library holds books and rules; Member holds borrowed books.
+issueBook: if member.books.size() >= 3 or book.copies == 0 -> throw; else copies--, record issue date.
+returnBook: days = ChronoUnit.DAYS.between(issueDate, today); fine = max(0, days - 14) * 5; copies++.
+JUnit: test limit of 3, no copies, and fine for 20 days late = 30.

@@ -1,0 +1,29 @@
+HINTS for Sun-02-Jan-2028
+============================================================
+
+56.7.1  (Topic: Singleton Design Pattern)
+WAP to create only one object of AppConfig from 10 threads using the thread-safe Singleton pattern.
+
+Logic: only one object ever, even with many threads.
+class AppConfig { private static volatile AppConfig instance; private AppConfig(){}
+ static AppConfig getInstance(){ if(instance==null){ synchronized(AppConfig.class){ if(instance==null) instance = new AppConfig(); } } return instance; } }
+Start 10 threads printing getInstance().hashCode().
+
+------------------------------------------------------------
+
+56.7.2  (Topic: Factory Design Pattern)
+WAP to send Email, SMS and Push notifications for a Notification interface using the Factory pattern.
+
+Logic: caller asks the factory; factory decides which class to create.
+interface Notification { void send(String msg); }  class EmailNotification implements Notification {...}
+class NotificationFactory { static Notification create(String type){ return switch(type){ case "email" -> new EmailNotification(); case "sms" -> new SmsNotification(); default -> new PushNotification(); }; } }
+
+------------------------------------------------------------
+
+56.7.3  (Topic: Abstract Factory Design Pattern)
+WAP to create light and dark buttons and checkboxes for UI themes using the Abstract Factory pattern.
+
+Logic: a factory of related objects; all parts match one theme.
+interface UIFactory { Button createButton(); Checkbox createCheckbox(); }
+class DarkThemeFactory implements UIFactory { public Button createButton(){ return new DarkButton(); } ... }
+UIFactory f = dark ? new DarkThemeFactory() : new LightThemeFactory(); f.createButton().render();

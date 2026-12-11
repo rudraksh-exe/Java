@@ -1,0 +1,123 @@
+HINTS for Tue-15-Dec-2026
+============================================================
+
+2.2.1  (pause at Bro Code 0:29:35, after: labels)
+WAP to show a 'Welcome to MPC' window with a large coloured label for class MyFrame using JFrame and JLabel.
+
+Logic: JFrame is the window; JLabel shows text inside it.
+1. import javax.swing.*;  import java.awt.*;
+2. class MyFrame extends JFrame { MyFrame() { this.setTitle("MPC");  this.setSize(420, 420);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.getContentPane().setBackground(new Color(30, 30, 60));
+3.     JLabel label = new JLabel();  label.setText("Welcome to MPC");  label.setFont(new Font("Arial", Font.BOLD, 30));  label.setForeground(Color.yellow);
+4.     label.setHorizontalAlignment(JLabel.CENTER);  label.setVerticalAlignment(JLabel.CENTER);  this.add(label);  this.setVisible(true); } }
+5. main: new MyFrame();
+Syntax: call setVisible(true) last, after everything is added.
+Main class: P2_2_1
+
+------------------------------------------------------------
+
+2.2.2  (pause at Bro Code 0:56:19, after: buttons)
+WAP to count how many times a button is clicked and show the count in a label for class ClickFrame using JPanel, JButton and ActionListener.
+
+Logic: a click fires an ActionEvent; the class that implements ActionListener reacts in actionPerformed().
+1. import java.awt.event.*;   class ClickFrame extends JFrame implements ActionListener { JButton button; JLabel label; int count = 0;
+2.   ClickFrame() { button = new JButton("Click me");  button.setFocusable(false);  button.addActionListener(this);  label = new JLabel("Clicks: 0");
+3.     JPanel panel = new JPanel();  panel.setBackground(Color.lightGray);  panel.add(button);  panel.add(label);  this.add(panel);  this.setSize(300, 200);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
+4.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { count++;  label.setText("Clicks: " + count); } } }
+Syntax: addActionListener(this) works because the frame itself implements ActionListener.
+Main class: P2_2_2
+
+------------------------------------------------------------
+
+2.2.3  (pause at Bro Code 1:19:45, after: GridLayout)
+WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
+
+Logic: a layout manager decides where components go: BorderLayout = 5 areas, GridLayout = equal cells, FlowLayout = one row, left to right.
+1. JFrame frame = new JFrame();  frame.setLayout(new BorderLayout(10, 10));  frame.setSize(320, 400);
+2. JLabel display = new JLabel("0");  display.setPreferredSize(new Dimension(100, 60));  frame.add(display, BorderLayout.NORTH);
+3. JPanel keypad = new JPanel();  keypad.setLayout(new GridLayout(4, 4, 5, 5));  String keys[] = {"7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"};  for (String k : keys) keypad.add(new JButton(k));  frame.add(keypad, BorderLayout.CENTER);
+4. JPanel bottom = new JPanel();  bottom.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));  bottom.add(new JButton("Clear"));  bottom.add(new JButton("OK"));  frame.add(bottom, BorderLayout.SOUTH);
+5. frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setVisible(true);
+Syntax: setPreferredSize() is used by Border and Flow layouts; setBounds() only works with setLayout(null).
+Main class: P2_2_3
+
+------------------------------------------------------------
+
+2.2.4  (pause at Bro Code 1:38:12, after: open new window)
+WAP to open a Dashboard window when the Login button is clicked and close the login window for classes LoginPage and Dashboard.
+
+Logic: each window is its own JFrame; dispose() closes one window without ending the program.
+1. class LoginPage implements ActionListener { JFrame frame = new JFrame();  JButton loginButton = new JButton("Login");
+2.   LoginPage() { loginButton.setBounds(100, 160, 200, 40);  loginButton.setFocusable(false);  loginButton.addActionListener(this);  frame.add(loginButton);  frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); }
+3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == loginButton) { frame.dispose();  Dashboard d = new Dashboard(); } } }
+4. class Dashboard { JFrame frame = new JFrame();  JLabel label = new JLabel("Welcome!");  Dashboard() { label.setBounds(0, 0, 200, 50);  label.setFont(new Font(null, Font.PLAIN, 25));  frame.add(label);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); } }
+5. main: new LoginPage();
+Syntax: with frame.setLayout(null) you place each component yourself with setBounds(x, y, width, height).
+Main class: P2_2_4
+
+------------------------------------------------------------
+
+2.2.5  (pause at Bro Code 1:59:36, after: textfields)
+WAP to read a username from a text field and greet the user in a message dialog, or show an error dialog if it is empty, using JTextField and JOptionPane.
+
+Logic: getText() reads what was typed; JOptionPane shows ready-made pop-up dialogs.
+1. class GreetFrame extends JFrame implements ActionListener { JTextField textField; JButton button;
+2.   GreetFrame() { this.setLayout(new FlowLayout());  textField = new JTextField();  textField.setPreferredSize(new Dimension(250, 40));  button = new JButton("Submit");  button.addActionListener(this);  this.add(textField);  this.add(button);  this.pack();  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
+3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { String name = textField.getText();
+4.     if (name.equals("")) JOptionPane.showMessageDialog(null, "Please enter a name", "Error", JOptionPane.ERROR_MESSAGE);  else JOptionPane.showMessageDialog(null, "Hello " + name, "Welcome", JOptionPane.INFORMATION_MESSAGE); } } }
+Syntax: showMessageDialog(parent, message, title, message type).
+Main class: P2_2_5
+
+------------------------------------------------------------
+
+2.2.6  (pause at Bro Code 2:28:12, after: combo boxes)
+WAP to take a pizza order with size radio buttons, an extra-cheese checkbox and a crust combo box, and print the order when Order is clicked, using JRadioButton, ButtonGroup, JCheckBox and JComboBox.
+
+Logic: radio buttons in one ButtonGroup allow only one choice; checkboxes allow any number; a combo box is a drop-down list.
+1. JRadioButton small = new JRadioButton("Small");  JRadioButton large = new JRadioButton("Large");  ButtonGroup group = new ButtonGroup();  group.add(small);  group.add(large);
+2. JCheckBox cheese = new JCheckBox("Extra cheese");
+3. String crusts[] = {"Thin", "Thick", "Stuffed"};  JComboBox crust = new JComboBox(crusts);
+4. JButton order = new JButton("Order");  order.addActionListener(this);   add all five to a frame with FlowLayout
+5. in actionPerformed: if (e.getSource() == order) { String size = "Small";  if (large.isSelected()) size = "Large";  System.out.println(size + " pizza, " + crust.getSelectedItem() + " crust, extra cheese: " + cheese.isSelected()); }
+Syntax: isSelected() is true when the box or button is ticked.
+Main class: P2_2_6
+
+------------------------------------------------------------
+
+2.2.7  (pause at Bro Code 2:51:23, after: progress bar)
+WAP to show a temperature slider's value in a label and fill a download progress bar from 0 to 100 using JSlider with ChangeListener and JProgressBar.
+
+Logic: a slider fires a ChangeEvent while it moves; a progress bar just shows a number between its minimum and maximum.
+1. import javax.swing.event.*;   class TempAndProgress implements ChangeListener { JFrame frame = new JFrame();  JPanel panel = new JPanel();  JLabel label = new JLabel();  JSlider slider = new JSlider(0, 100, 25);  JProgressBar bar = new JProgressBar(0, 100);
+2.   constructor: slider.setPaintTicks(true);  slider.setMajorTickSpacing(25);  slider.setPaintLabels(true);  slider.addChangeListener(this);  label.setText("Temperature: " + slider.getValue());  bar.setStringPainted(true);  add slider, label and bar to the panel, the panel to the frame;  frame.setSize(420, 300);  frame.setVisible(true);  fill();
+3.   public void stateChanged(ChangeEvent e) { label.setText("Temperature: " + slider.getValue()); }
+4.   void fill() { int counter = 0;  while (counter <= 100) { bar.setValue(counter);  try { Thread.sleep(50); } catch (InterruptedException e) { System.out.println(e); }  counter++; }  bar.setString("Done!"); } }
+Syntax: stateChanged() runs every time the slider moves.
+Main class: P2_2_7
+
+------------------------------------------------------------
+
+2.2.8  (pause at Bro Code 3:21:25, after: color chooser)
+WAP to make a File menu where Open shows the chosen file's path in a label, Colour changes the label's text colour and Exit closes the program, using JMenuBar, JFileChooser and JColorChooser.
+
+Logic: JMenuBar holds JMenus, a JMenu holds JMenuItems; each item gets an ActionListener.
+1. import java.io.File;   class MenuFrame extends JFrame implements ActionListener { JMenuItem openItem, colourItem, exitItem;  JLabel label = new JLabel("No file chosen");
+2.   constructor: JMenuBar menuBar = new JMenuBar();  JMenu fileMenu = new JMenu("File");  create the 3 items, addActionListener(this) on each, fileMenu.add(...) each;  menuBar.add(fileMenu);  this.setJMenuBar(menuBar);  this.add(label);  size, close, visible
+3.   if (e.getSource() == openItem) { JFileChooser fileChooser = new JFileChooser();  fileChooser.setCurrentDirectory(new File("."));  int response = fileChooser.showOpenDialog(null);  if (response == JFileChooser.APPROVE_OPTION) label.setText(fileChooser.getSelectedFile().getAbsolutePath()); }
+4.   if (e.getSource() == colourItem) { Color color = JColorChooser.showDialog(null, "Pick a colour", Color.black);  label.setForeground(color); }
+5.   if (e.getSource() == exitItem) System.exit(0);
+Syntax: fileMenu.setMnemonic(KeyEvent.VK_F) opens the menu with Alt + F.
+Main class: P2_2_8
+
+------------------------------------------------------------
+
+2.2.9  (pause at Bro Code 3:45:12, after: MouseListener)
+WAP to move a box with the W, A, S and D keys and change its colour when the mouse is pressed and released on it using KeyListener and MouseListener.
+
+Logic: KeyListener reacts to keys, MouseListener to the mouse; the class implements both and writes all their methods.
+1. class BoxFrame extends JFrame implements KeyListener, MouseListener { JLabel box;
+2.   constructor: box = new JLabel();  box.setBounds(100, 100, 80, 80);  box.setBackground(Color.red);  box.setOpaque(true);  box.addMouseListener(this);  this.addKeyListener(this);  this.setLayout(null);  this.add(box);  size 500 x 500, close, visible
+3.   public void keyTyped(KeyEvent e) { switch (e.getKeyChar()) { case 'a': box.setLocation(box.getX() - 10, box.getY()); break;  case 'd': x + 10;  case 'w': y - 10;  case 's': y + 10 } }
+4.   public void mousePressed(MouseEvent e) { box.setBackground(Color.yellow); }   public void mouseReleased(MouseEvent e) { box.setBackground(Color.green); }
+5.   write keyPressed, keyReleased, mouseClicked, mouseEntered and mouseExited with empty bodies
+Syntax: every method of an interface must be written, even if some bodies stay empty.
+Main class: P2_2_9
