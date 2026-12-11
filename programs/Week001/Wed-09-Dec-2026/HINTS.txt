@@ -46,14 +46,3 @@ Logic: a class can implement many interfaces (Java's way of multiple inheritance
 2. class AllInOneMachine implements Printer, Scanner { public void print(String doc){...} public void scan(){...} }
 3. Printer p = new AllInOneMachine();  p.print("Resume.pdf");   Scanner s = (Scanner) p; s.scan();
 Syntax: interface methods are public abstract by default, so implement them as public.
-
-------------------------------------------------------------
-
-1.1.5_YourOwnFunctionalInterface.java
-WAP to add, subtract, multiply and find max of two numbers for interface Operation using your own functional interface and lambda expressions.
-
-Logic: a functional interface has exactly one abstract method, so a lambda can implement it.
-1. @FunctionalInterface interface Operation { int apply(int a, int b); }
-2. Operation add = (a, b) -> a + b;   Operation max = (a, b) -> a > b ? a : b;
-3. System.out.println(add.apply(12, 5));
-Syntax: (params) -> expression. No class needed.

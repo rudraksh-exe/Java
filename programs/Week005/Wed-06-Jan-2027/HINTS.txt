@@ -1,10 +1,11 @@
 HINTS for Wed-06-Jan-2027
 ============================================================
 
-5.3.1_EagerVsLazyFetchDemo.java
-WAP to load a department and its employees for Department and Employee entities using Hibernate eager and lazy fetching.
+5.3.1_POSTPUTDELETEEndpoints.java
+WAP to add, update and delete books for a Book REST API using POST, PUT and DELETE methods with proper status codes.
 
-Logic: EAGER loads children with parent; LAZY loads them only when you touch them.
-@OneToMany(mappedBy = "department", fetch = FetchType.LAZY) List<Employee> employees;
-@ManyToOne Department department;   (in Employee)
-hibernate.show_sql=true -> count SELECTs. Calling dept.getEmployees().size() triggers the lazy SELECT.
+Logic: each HTTP method has a meaning and a status code.
+@PostMapping("/books") ResponseEntity<Book> add(@RequestBody Book b) -> ResponseEntity.status(201).body(b)
+@PutMapping("/books/{id}") ... return ok or ResponseEntity.notFound().build()
+@DeleteMapping("/books/{id}") ... return ResponseEntity.noContent().build()   // 204
+Test with Postman, set Content-Type: application/json.

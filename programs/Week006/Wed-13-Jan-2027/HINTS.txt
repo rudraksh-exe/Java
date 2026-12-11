@@ -1,0 +1,10 @@
+HINTS for Wed-13-Jan-2027
+============================================================
+
+6.3.1_UserDetailsServiceLoadingUsersPostgreSQL.java
+WAP to log in users stored in PostgreSQL for a Product API using Spring Security, UserDetailsService and BCrypt.
+
+Logic: Spring Security asks UserDetailsService to load a user by username.
+@Service class MyUserDetailsService implements UserDetailsService { public UserDetails loadUserByUsername(String u){ User x = repo.findByUsername(u); return org.springframework.security.core.userdetails.User.withUsername(x.getUsername()).password(x.getPassword()).roles(x.getRole()).build(); } }
+@Bean PasswordEncoder pe(){ return new BCryptPasswordEncoder(); }
+http.authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN").anyRequest().authenticated()).httpBasic(Customizer.withDefaults());

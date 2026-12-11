@@ -1,11 +1,10 @@
 HINTS for Thu-29-Apr-2027
 ============================================================
 
-21.3.1_CPUSchedulingSimulatorJavaFCFSSJF.java
-WAP to calculate average waiting time and turnaround time for n processes using FCFS, SJF and Round Robin scheduling.
+21.3.1_ProcessStatesForkExecDemoProcessBuilder.java
+WAP to run a system command and print its output and exit code for a child process using ProcessBuilder.
 
-Logic: for each algorithm keep current time; WT = start - arrival, TAT = finish - arrival.
-FCFS: sort by arrival, run each fully.
-SJF: at each step pick the arrived process with smallest burst.
-RR: queue of arrived processes; run min(quantum, remaining); if not finished put back at end.
-Store arrival[], burst[], remaining[] arrays; print a table with printf("%-5s%-8d%-8d%n", ...).
+Logic: Java can start OS processes like fork+exec.
+Process p = new ProcessBuilder("ls", "-l").start();
+BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream())); print each line;
+int code = p.waitFor(); System.out.println("PID " + p.pid() + " exit " + code);

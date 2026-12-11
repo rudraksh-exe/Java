@@ -1,7 +1,17 @@
 HINTS for Sat-09-Jan-2027
 ============================================================
 
-5.6.1_RestControllerGETPOST.java
+5.6.1_SingletonVsPrototypeScope.java
+WAP to compare object creation for Car and Engine beans using Spring singleton and prototype scope.
+
+Logic: singleton = one object for the app; prototype = new object each time you ask.
+@Component class Car {}   @Component @Scope("prototype") class Engine {}
+ApplicationContext ctx = ...; Car c1 = ctx.getBean(Car.class), c2 = ctx.getBean(Car.class);
+System.out.println(c1 == c2);  // true   ; same for Engine -> false
+
+------------------------------------------------------------
+
+5.6.2_RestControllerGETPOST.java
 WAP to get all students, get one student and add a student for a Student REST API using Spring Boot @RestController.
 
 Logic: @RestController returns JSON automatically.

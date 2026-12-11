@@ -1,11 +1,11 @@
 HINTS for Sat-01-May-2027
 ============================================================
 
-21.5.1_ProducerConsumerSemaphoresDiningPhilosophersFix.java
-WAP to solve producer-consumer and dining philosophers for shared resources using Semaphore.
+21.5.1_CPUSchedulingSimulatorJavaFCFSSJF.java
+WAP to calculate average waiting time and turnaround time for n processes using FCFS, SJF and Round Robin scheduling.
 
-Logic: semaphore = counter of permits; acquire() takes, release() gives back.
-Producer-consumer: Semaphore empty = new Semaphore(5), full = new Semaphore(0), mutex = new Semaphore(1);
- producer: empty.acquire(); mutex.acquire(); add; mutex.release(); full.release();
-Dining philosophers: Semaphore[] fork = new Semaphore[5]; philosopher i takes fork i and (i+1)%5;
- last philosopher takes them in reverse order -> no circular wait -> no deadlock.
+Logic: for each algorithm keep current time; WT = start - arrival, TAT = finish - arrival.
+FCFS: sort by arrival, run each fully.
+SJF: at each step pick the arrived process with smallest burst.
+RR: queue of arrived processes; run min(quantum, remaining); if not finished put back at end.
+Store arrival[], burst[], remaining[] arrays; print a table with printf("%-5s%-8d%-8d%n", ...).

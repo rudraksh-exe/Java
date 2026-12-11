@@ -1,7 +1,18 @@
 HINTS for Thu-10-Dec-2026
 ============================================================
 
-1.2.1_CustomCheckedExceptionInsufficientBalanceException.java
+1.2.1_YourOwnFunctionalInterface.java
+WAP to add, subtract, multiply and find max of two numbers for interface Operation using your own functional interface and lambda expressions.
+
+Logic: a functional interface has exactly one abstract method, so a lambda can implement it.
+1. @FunctionalInterface interface Operation { int apply(int a, int b); }
+2. Operation add = (a, b) -> a + b;   Operation max = (a, b) -> a > b ? a : b;
+3. System.out.println(add.apply(12, 5));
+Syntax: (params) -> expression. No class needed.
+
+------------------------------------------------------------
+
+1.2.2_CustomCheckedExceptionInsufficientBalanceException.java
 WAP to withdraw money from a bank account for class BankAccount using a custom checked exception InsufficientBalanceException, try-catch and finally.
 
 Logic: checked exception = compiler forces you to handle it.
@@ -11,7 +22,7 @@ Logic: checked exception = compiler forces you to handle it.
 
 ------------------------------------------------------------
 
-1.2.2_SynchronizedMethodFixingCounter.java
+1.2.3_SynchronizedMethodFixingCounter.java
 WAP to increment a shared counter from two threads for class Counter using Thread, join() and a synchronized method.
 
 Logic: count++ is 3 steps (read, add, write); two threads can overwrite each other = race condition.
@@ -23,7 +34,7 @@ Syntax: join() waits for the thread to finish; main must throws InterruptedExcep
 
 ------------------------------------------------------------
 
-1.2.3_ComparatorSortStudentsName.java
+1.2.4_ComparatorSortStudentsName.java
 WAP to sort students by name, marks and roll number for class Student using ArrayList, Comparable and Comparator.
 
 Logic: Comparable = natural order inside the class; Comparator = any extra order from outside.
@@ -35,7 +46,7 @@ Syntax: Student::getName is a method reference (short lambda).
 
 ------------------------------------------------------------
 
-1.2.4_SortedComparatorCollectList.java
+1.2.5_SortedComparatorCollectList.java
 WAP to filter, sort and convert city names to upper case for a List of cities using streams (filter, map, sorted, collect, reduce).
 
 Logic: a stream is a pipeline: source -> intermediate steps -> one terminal step.
@@ -48,7 +59,7 @@ int letters = cities.stream().map(String::length).reduce(0, Integer::sum);
 
 ------------------------------------------------------------
 
-1.2.5_SealedInterfaceShapePermitsCircleSquare.java
+1.2.6_SealedInterfaceShapePermitsCircleSquare.java
 WAP to calculate the area of shapes for Circle and Square using a sealed interface, records and switch pattern matching.
 
 Logic: sealed = only listed classes may implement; record = short immutable data class.
