@@ -1,0 +1,39 @@
+HINTS for Mon-21-Dec-2026
+============================================================
+
+3.1.1  (pause at freeCodeCamp 2:41:45, after: Blocking Queue)
+WAP to pass 20 orders from a producer thread to a consumer thread through a queue of size 5 using ArrayBlockingQueue put() and take().
+
+Logic: put() waits when the queue is full; take() waits when it is empty, so you write no wait/notify yourself.
+1. BlockingQueue<Integer> queue = new ArrayBlockingQueue<Integer>(5);
+2. producer thread: for (int i = 1; i <= 20; i++) { queue.put(i); System.out.println("Placed order " + i); }  then queue.put(-1);
+3. consumer thread: while (true) { int order = queue.take(); if (order == -1) break; System.out.println("Delivered order " + order); }
+4. put() and take() throw InterruptedException, so wrap them in try-catch inside the lambdas
+Syntax: -1 is a stop signal (a value no real order uses). offer() and poll() are the versions that don't wait.
+Main class: P3_1_1
+
+------------------------------------------------------------
+
+3.1.2  (pause at freeCodeCamp 2:54:38, after: Concurrent Map)
+WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and put(), computing a square only when it is not already in the cache.
+
+Logic: ConcurrentHashMap lets many threads read and write safely without locking the whole map.
+1. static ConcurrentHashMap<Integer, Integer> cache = new ConcurrentHashMap<Integer, Integer>();
+2. static int square(int n) { Integer value = cache.get(n);  if (value == null) { System.out.println(n + " not in cache, computing");  try { Thread.sleep(500); } catch (InterruptedException e) { System.out.println(e); }  value = n * n;  cache.put(n, value); }  return value; }
+3. start three threads that each print square(5) and square(6)
+4. later calls return straight from the cache, without "computing"
+Syntax: get() returns null when the key is not in the map.
+Main class: P3_1_2
+
+------------------------------------------------------------
+
+3.1.3  (pause at freeCodeCamp 3:09:44, after: Cyclic Barrier)
+WAP to make three runner threads wait at the start line and start together using CyclicBarrier await() and a barrier action.
+
+Logic: a barrier waits until N threads call await(), then lets all of them go; unlike a latch it can be used again.
+1. CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("GO!"));
+2. class Runner implements Runnable { String name; int delay; CyclicBarrier barrier;  (constructor sets all three)
+3.     public void run() { try { Thread.sleep(delay); System.out.println(name + " at the start line"); barrier.await(); System.out.println(name + " running"); } catch (InterruptedException | BrokenBarrierException e) { System.out.println(e); } } }
+4. start three runners with delays 300, 600 and 900
+Syntax: await() throws InterruptedException and BrokenBarrierException.
+Main class: P3_1_3

@@ -1,10 +1,10 @@
 HINTS for Sun-23-Apr-2028
 ============================================================
 
-72.5.1  (Topic: Microservices: quiz app split into services, Eureka, Feign, API gateway)
-WAP to route requests to two services for the quiz app using Spring Cloud Gateway and Eureka.
+72.5.1  (Topic: redis caching, cache aside pattern, stale cache, cache invalidation)
+WAP to fetch tickets faster for P2's ticket lookup using Redis and the cache-aside pattern.
 
-Logic: gateway is one entry point; Eureka tells it where services are.
-spring.cloud.gateway.routes[0].id=quiz, uri=lb://QUIZ-SERVICE, predicates[0]=Path=/quiz/**
-Same for QUESTION-SERVICE with /question/**. Add @EnableDiscoveryClient / eureka client dependency.
-Call http://localhost:8765/quiz/... only.
+Logic: cache-aside = app checks cache first, loads DB on miss, writes cache.
+Ticket get(id): String key = "ticket:" + id; Ticket t = redis.opsForValue().get(key);
+ if(t != null) { print "cache hit"; return t; } t = repo.findById(id).orElseThrow(); redis.opsForValue().set(key, t, Duration.ofMinutes(10)); print "cache miss";
+On update: redis.delete(key).

@@ -1,10 +1,12 @@
 HINTS for Fri-22-Jan-2027
 ============================================================
 
-7.5.1  (Topic: Spring Security: default login, users in DB, BCrypt, CSRF, stateless config)
-WAP to log in users stored in PostgreSQL for a Product API using Spring Security, UserDetailsService and BCrypt.
+7.5.1  (Topic: Spring Boot REST API)
+WAP to get all students, get one student and add a student for a Student REST API using Spring Boot @RestController.
 
-Logic: Spring Security asks UserDetailsService to load a user by username.
-@Service class MyUserDetailsService implements UserDetailsService { public UserDetails loadUserByUsername(String u){ User x = repo.findByUsername(u); return org.springframework.security.core.userdetails.User.withUsername(x.getUsername()).password(x.getPassword()).roles(x.getRole()).build(); } }
-@Bean PasswordEncoder pe(){ return new BCryptPasswordEncoder(); }
-http.authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN").anyRequest().authenticated()).httpBasic(Customizer.withDefaults());
+Logic: @RestController returns JSON automatically.
+@RestController @RequestMapping("/students") class StudentController {
+ List<Student> list = new ArrayList<>();
+ @GetMapping List<Student> all(){ return list; }
+ @GetMapping("/{id}") Student one(@PathVariable int id){ ... }
+ @PostMapping Student add(@RequestBody Student s){ list.add(s); return s; } }

@@ -1,0 +1,13 @@
+HINTS for Tue-22-Dec-2026
+============================================================
+
+3.2.1  (pause at freeCodeCamp 4:09:31, after: Reentrant Locks)
+WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two Conditions (await and signal) and unlock() in finally.
+
+Logic: a Lock does what synchronized does, but you lock and unlock it yourself; a Condition is a waiting room you await() in until someone signal()s.
+1. Lock lock = new ReentrantLock();  Condition notFull = lock.newCondition();  Condition notEmpty = lock.newCondition();  Queue<Integer> buffer = new LinkedList<Integer>();
+2. void produce(int item) throws InterruptedException { lock.lock(); try { while (buffer.size() == 3) notFull.await(); buffer.offer(item); System.out.println("Produced " + item); notEmpty.signal(); } finally { lock.unlock(); } }
+3. int consume() throws InterruptedException { lock.lock(); try { while (buffer.isEmpty()) notEmpty.await(); int item = buffer.poll(); notFull.signal(); return item; } finally { lock.unlock(); } }
+4. producer thread calls produce(1..10); consumer thread prints consume() 10 times
+Syntax: always unlock() in finally. Reentrant = the same thread may lock() again; getHoldCount() tells how many times.
+Main class: P3_2_1

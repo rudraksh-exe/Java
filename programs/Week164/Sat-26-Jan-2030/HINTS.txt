@@ -1,0 +1,10 @@
+HINTS for Sat-26-Jan-2030
+============================================================
+
+164.6.1  (Topic: LLD practice: logger)
+WAP to print log messages by level for a logger using console and file appenders.
+
+Logic: messages below the logger's level are ignored; each appender writes somewhere.
+enum Level { DEBUG, INFO, WARN, ERROR }  if(msgLevel.ordinal() >= loggerLevel.ordinal()) for(Appender a : appenders) a.append(msg);
+interface Appender { void append(String msg); }  ConsoleAppender prints; FileAppender uses Files.writeString(path, msg + "\n", CREATE, APPEND).
+Format: "[2026-12-10 10:00:00] INFO  message".

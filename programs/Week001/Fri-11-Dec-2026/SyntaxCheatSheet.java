@@ -1,5 +1,5 @@
-// Syntax cheat sheet 1.2 (Fri 11 Dec 2026): upcasting to ArrayList. Only syntax shown in the Telusko video up to 11:18:20.
-// Run: java SyntaxCheatSheet.java          (add the argument input to also try the keyboard input demo)
+// Syntax cheat sheet 1.2 (Fri 11 Dec 2026): Upcasting and downcasting, Wrapper classes, Abstract classes, Inner classes, Anonymous inner classes, Interfaces.
+// Only syntax shown in the video segments of the day: Telusko 7:22:48–8:22:56.
 import java.io.*;
 import java.util.*;
 
@@ -13,14 +13,6 @@ class SyntaxCheatSheet1_2
         innerClasses();
         anonymousInnerClass();
         interfaces();
-        enums();
-        annotations();
-        lambda();
-        exceptions();
-        if (args.length > 0)
-            userInput();
-        threads();
-        collections();
     }
 
     // 1. Upcasting and downcasting (7:22:48)
@@ -95,152 +87,6 @@ class SyntaxCheatSheet1_2
         Printer p = new Machine();                         // one class, many interfaces
         p.print();
         System.out.println(Printer.PAGES);                 // interface variables are final and static
-    }
-
-    // 7. Enums: ordinal, values, if, switch, constructor (8:22:56)
-    static void enums()
-    {
-        Status s = Status.Running;
-        System.out.println(s + " " + s.ordinal());         // Running 0
-        Status ss[] = Status.values();
-        for (Status st : ss)
-            System.out.print(st + " ");
-        System.out.println();
-        switch (s)
-        {
-            case Running:
-                System.out.println("All good");
-                break;
-            case Failed:
-                System.out.println("Try again");
-                break;
-            default:
-                System.out.println("Please wait");
-        }
-        for (Brand b : Brand.values())
-            System.out.println(b + " : " + b.getPrice());
-    }
-
-    // 8. Annotations (8:40:46)
-    static void annotations()
-    {
-        new B().show1();                                   // B.show1() is marked @Override
-    }
-
-    // 9. Functional interface and lambda expressions (8:48:15)
-    static void lambda()
-    {
-        Greet g = name -> System.out.println("Hello " + name);   // one abstract method, so a lambda fits
-        g.say("Rudraksh");
-        Adder a = (i, j) -> i + j;                         // returns the value by itself
-        System.out.println(a.add(5, 4));
-    }
-
-    // 10. Exceptions: try-catch, multiple catch, throw, custom, throws (9:06:13)
-    static void exceptions()
-    {
-        int i = 0;
-        int nums[] = new int[5];
-        try
-        {
-            int j = 18 / i;
-            System.out.println(nums[5]);
-        }
-        catch (ArithmeticException e)
-        {
-            System.out.println("Cannot divide by zero " + e);
-        }
-        catch (ArrayIndexOutOfBoundsException e)
-        {
-            System.out.println("Stay in your limit " + e);
-        }
-        catch (Exception e)
-        {
-            System.out.println("Something went wrong " + e);
-        }
-        try
-        {
-            checkAge(15);
-        }
-        catch (AgeException e)
-        {
-            System.out.println(e);
-        }
-    }
-
-    static void checkAge(int age) throws AgeException     // throws: the caller must handle it
-    {
-        if (age < 18)
-            throw new AgeException("Age must be 18 or more");
-        System.out.println("Allowed");
-    }
-
-    // 11. User input: System.in.read, BufferedReader, Scanner, try-with-resources (9:53:43)
-    static void userInput() throws IOException
-    {
-        System.out.print("Enter a number: ");
-        try (BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)))   // closed by itself
-        {
-            int num = Integer.parseInt(bf.readLine());
-            System.out.println(num * 2);
-        }
-        finally
-        {
-            System.out.println("finally always runs");
-        }
-        // Scanner sc = new Scanner(System.in);  int n = sc.nextInt();   reads an int directly
-    }
-
-    // 12. Threads: extends Thread, Runnable, lambda, sleep, priority, synchronized, join (10:13:50)
-    static void threads() throws InterruptedException
-    {
-        Hi t1 = new Hi();
-        Runnable hello = () ->
-        {
-            for (int i = 1; i <= 3; i++)
-            {
-                System.out.println("Hello");
-                try
-                {
-                    Thread.sleep(10);
-                }
-                catch (InterruptedException e)
-                {
-                    System.out.println(e);
-                }
-            }
-        };
-        Thread t2 = new Thread(hello);
-        t2.setPriority(Thread.MAX_PRIORITY);               // 1 to 10, only a suggestion
-        t1.start();
-        t2.start();
-        t1.join();                                         // main waits for t1 and t2
-        t2.join();
-        Counter c = new Counter();
-        Runnable inc = () ->
-        {
-            for (int i = 1; i <= 1000; i++)
-                c.increment();
-        };
-        Thread a = new Thread(inc);
-        Thread b = new Thread(inc);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(c.count);                       // 2000 because increment() is synchronized
-    }
-
-    // 13. Collection API, List, ArrayList, generics (11:00:10)
-    static void collections()
-    {
-        List<Integer> nums = new ArrayList<Integer>();     // <Integer>: only integers allowed
-        nums.add(6);
-        nums.add(5);
-        nums.add(8);
-        for (int n : nums)
-            System.out.print(n + " ");
-        System.out.println("| get(1) = " + nums.get(1) + ", indexOf(8) = " + nums.indexOf(8));
     }
 
     static class A
@@ -358,81 +204,6 @@ class SyntaxCheatSheet1_2
         public void copy()
         {
             System.out.println("copying");
-        }
-    }
-
-    enum Status
-    {
-        Running, Failed, Pending, Success;
-    }
-
-    enum Brand
-    {
-        Macbook(2000), XPS(2200), Surface;
-
-        private int price;
-
-        private Brand()
-        {
-            price = 500;                                   // used by Surface
-        }
-
-        private Brand(int price)
-        {
-            this.price = price;
-        }
-
-        public int getPrice()
-        {
-            return price;
-        }
-    }
-
-    @FunctionalInterface
-    interface Greet
-    {
-        void say(String name);
-    }
-
-    interface Adder
-    {
-        int add(int i, int j);
-    }
-
-    static class AgeException extends Exception
-    {
-        public AgeException(String message)
-        {
-            super(message);                                // Exception's constructor stores the message
-        }
-    }
-
-    static class Hi extends Thread
-    {
-        public void run()
-        {
-            for (int i = 1; i <= 3; i++)
-            {
-                System.out.println("Hi");
-                try
-                {
-                    Thread.sleep(10);
-                }
-                catch (InterruptedException e)
-                {
-                    System.out.println(e);
-                }
-            }
-        }
-    }
-
-    static class Counter
-    {
-        int count;
-
-        public synchronized void increment()
-        {
-            count++;
         }
     }
 }

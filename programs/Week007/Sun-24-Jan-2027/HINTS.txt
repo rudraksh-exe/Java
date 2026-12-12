@@ -1,30 +1,20 @@
 HINTS for Sun-24-Jan-2027
 ============================================================
 
-7.7.1  (Topic: OpenAPI specs and Swagger UI with springdoc)
-WAP to document and test all endpoints for a Spring Boot API using springdoc-openapi and Swagger UI.
+7.7.1  (Topic: Project: Spring Boot MVC backend with a frontend)
+WAP to create, read, update and delete products for a Product backend using Spring Boot controller, service, repository and @ControllerAdvice.
 
-Logic: springdoc reads your controllers and builds API docs automatically.
-Dependency: org.springdoc:springdoc-openapi-starter-webmvc-ui
-@Operation(summary = "Get product by id") @ApiResponse(responseCode = "404", description = "Not found")
-Open http://localhost:8080/swagger-ui.html and try each endpoint.
-
-------------------------------------------------------------
-
-7.7.2  (Topic: Unit Testing JPA Repository)
-WAP to test finding customers by email and city for CustomerRepository using @DataJpaTest.
-
-Logic: @DataJpaTest starts only JPA + an in-memory DB, fast.
-@DataJpaTest class CustomerRepositoryTest { @Autowired CustomerRepository repo;
- @Test void findByEmail(){ repo.save(new Customer("a@x.com","Pune")); assertThat(repo.findByEmail("a@x.com")).isPresent(); } }
-Add tests for findByCity count and delete.
+Logic: layers: Controller (HTTP) -> Service (rules) -> Repository (DB).
+Service: Product get(Long id){ return repo.findById(id).orElseThrow(() -> new ProductNotFoundException(id)); }
+@RestControllerAdvice class Errors { @ExceptionHandler(ProductNotFoundException.class) ResponseEntity<Map<String,String>> h(ProductNotFoundException e){ return ResponseEntity.status(404).body(Map.of("error", e.getMessage())); } }
+Inject with constructor: ProductService(ProductRepository repo){ this.repo = repo; }
 
 ------------------------------------------------------------
 
-7.7.3  (Topic: Setup Testcontainers and add DataJpaTest)
-WAP to run repository tests on real PostgreSQL for CustomerRepository using Testcontainers.
+7.7.2  (Topic: Spring Security: default login, users in DB, BCrypt, CSRF, stateless config)
+WAP to log in users stored in PostgreSQL for a Product API using Spring Security, UserDetailsService and BCrypt.
 
-Logic: test on the same DB as production by starting PostgreSQL in Docker during the test.
-@Testcontainers @DataJpaTest @AutoConfigureTestDatabase(replace = NONE)
-@Container @ServiceConnection static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:16");
-Docker must be running.
+Logic: Spring Security asks UserDetailsService to load a user by username.
+@Service class MyUserDetailsService implements UserDetailsService { public UserDetails loadUserByUsername(String u){ User x = repo.findByUsername(u); return org.springframework.security.core.userdetails.User.withUsername(x.getUsername()).password(x.getPassword()).roles(x.getRole()).build(); } }
+@Bean PasswordEncoder pe(){ return new BCryptPasswordEncoder(); }
+http.authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.DELETE, "/products/**").hasRole("ADMIN").anyRequest().authenticated()).httpBasic(Customizer.withDefaults());

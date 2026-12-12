@@ -1,9 +1,10 @@
 HINTS for Sat-29-Apr-2028
 ============================================================
 
-73.5.1  (Topic: Monitoring Microservices using Prometheus and Grafana)
-WAP (code-along) to push the project you built while watching this course to GitHub with a README.
+73.5.1  (Topic: Client as OAuth Client and Resource Server)
+WAP to allow or block endpoints by role for a Spring Boot API using Keycloak JWTs (resource server).
 
-Logic: git init (if needed), commit, create repo on GitHub, push.
-git add . ; git commit -m "code-along: <course name>" ; git remote add origin <url> ; git push -u origin main
-README: what it does, tech used, how to run.
+Logic: API checks the token's signature and roles, no login page.
+spring.security.oauth2.resourceserver.jwt.issuer-uri=http://localhost:8081/realms/srmd
+http.oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
+Map Keycloak roles (realm_access.roles) to authorities with a JwtAuthenticationConverter, then hasRole("EDITOR") on POST.

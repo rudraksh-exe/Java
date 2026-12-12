@@ -1,0 +1,10 @@
+HINTS for Tue-02-Feb-2027
+============================================================
+
+9.2.1  (Topic: Mockito Overview and perform mocking Repository on Service)
+WAP to test customer registration for CustomerService using Mockito to mock the repository.
+
+Logic: mock = fake repository so you test only the service logic.
+@ExtendWith(MockitoExtension.class) class CustomerServiceTest { @Mock CustomerRepository repo; @InjectMocks CustomerService service;
+ when(repo.existsByEmail("a@x.com")).thenReturn(true); assertThrows(DuplicateEmailException.class, () -> service.register(c));
+ when(...).thenReturn(false); service.register(c); verify(repo, times(1)).save(c); }

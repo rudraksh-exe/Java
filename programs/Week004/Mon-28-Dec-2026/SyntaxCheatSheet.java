@@ -1,80 +1,130 @@
-// Syntax cheat sheet 4.1 (Mon 28 Dec 2026): JDBC with Statement, PreparedStatement and ResultSet.
-// Only syntax shown in the JDBC part of the Telusko video (26:12:28 to 28:39:36). Needs PostgreSQL running and its JDBC driver jar added to the project.
-// Create the table first in psql: CREATE TABLE student (id INT PRIMARY KEY, name VARCHAR(50), age INT, city VARCHAR(50));
-import java.sql.*;
-import java.util.Scanner;
+// Syntax cheat sheet 4.1 (Mon 28 Dec 2026): key bindings, 2D graphics, 2D animations.
+// Only syntax shown in the video segments of the day: Bro Code 3:59:29–4:48:33.
+// Run: java SyntaxCheatSheet.java 1   (the number picks a section)
+import java.awt.*;
+import java.awt.event.*;
+import javax.swing.*;
 
 class SyntaxCheatSheet4_1
 {
-    public static void main(String[] args) throws Exception
+    public static void main(String[] args)
     {
-        Class.forName("org.postgresql.Driver");            // load the driver class; the video's MySQL one is com.mysql.cj.jdbc.Driver
-        String url = "jdbc:postgresql://localhost:5432/college";   // the video's MySQL form: jdbc:mysql://localhost:3306/college
-        Connection connection = DriverManager.getConnection(url, "postgres", "your password");
-        statementDemo(connection);
-        resultSetDemo(connection);
-        executeDemo(connection);
-        preparedStatementDemo(connection);
-        connection.close();                                // last step: close the connection
+        int section = args.length > 0 ? Integer.parseInt(args[0]) : 1;
+        if (section == 1)
+        {
+            new Game();
+            return;
+        }
+        JFrame frame = new JFrame("2D graphics");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(new MyPanel());
+        frame.pack();
+        frame.setLocationRelativeTo(null);                 // opens in the centre of the screen
+        frame.setVisible(true);
     }
 
-    // 1. Statement and executeUpdate for insert, update, delete (around 27:13:00)
-    static void statementDemo(Connection connection) throws Exception
+
+    // 1. Key bindings: InputMap, ActionMap, AbstractAction (3:59:29)
+    static class Game
     {
-        Statement statement = connection.createStatement();
-        statement.executeUpdate("delete from student");    // empties the table so the demo can run again
-        int rows = statement.executeUpdate("insert into student values (1, 'Navin', 21, 'Pune')");   // returns rows affected
-        System.out.println(rows + " row inserted");
-        rows = statement.executeUpdate("update student set age = 22 where id = 1");
-        System.out.println(rows + " row updated");
-        statement.close();
+        JFrame frame = new JFrame("KeyBinding Demo");
+        JLabel label = new JLabel();
+        Action upAction = new UpAction();
+        Action downAction = new DownAction();
+        Action leftAction = new LeftAction();
+        Action rightAction = new RightAction();
+
+        Game()
+        {
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setSize(420, 420);
+            frame.setLayout(null);
+            label.setBackground(Color.red);
+            label.setBounds(100, 100, 100, 100);
+            label.setOpaque(true);
+            label.getInputMap().put(KeyStroke.getKeyStroke("UP"), "upAction");   // key -> action name
+            label.getActionMap().put("upAction", upAction);                      // action name -> code to run
+            label.getInputMap().put(KeyStroke.getKeyStroke("DOWN"), "downAction");
+            label.getActionMap().put("downAction", downAction);
+            label.getInputMap().put(KeyStroke.getKeyStroke('a'), "leftAction");  // a character key
+            label.getActionMap().put("leftAction", leftAction);
+            label.getInputMap().put(KeyStroke.getKeyStroke('d'), "rightAction");
+            label.getActionMap().put("rightAction", rightAction);
+            frame.add(label);
+            frame.setVisible(true);
+        }
+
+        class UpAction extends AbstractAction
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                label.setLocation(label.getX(), label.getY() - 10);
+            }
+        }
+
+        class DownAction extends AbstractAction
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                label.setLocation(label.getX(), label.getY() + 10);
+            }
+        }
+
+        class LeftAction extends AbstractAction
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                label.setLocation(label.getX() - 10, label.getY());
+            }
+        }
+
+        class RightAction extends AbstractAction
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                label.setLocation(label.getX() + 10, label.getY());
+            }
+        }
     }
 
-    // 2. executeQuery and ResultSet (around 27:25:00)
-    static void resultSetDemo(Connection connection) throws Exception
+    // 2. 2D graphics: paint, Graphics2D, shapes, text, image (4:11:38)
+    static class MyPanel extends JPanel
     {
-        Statement statement = connection.createStatement();
-        ResultSet resultSet = statement.executeQuery("select * from student");   // the rows come back in a ResultSet
-        while (resultSet.next())                           // moves to the next row; false after the last one
-            System.out.println(resultSet.getInt(1) + " " + resultSet.getString("name") + " " + resultSet.getInt("age"));   // by column number or column name
-        resultSet.close();
-        statement.close();
-    }
+        Image image = new ImageIcon("image.png").getImage();
 
-    // 3. execute(): true when the SQL gives back rows (around 27:38:00)
-    static void executeDemo(Connection connection) throws Exception
-    {
-        Statement statement = connection.createStatement();
-        boolean status = statement.execute("select * from student");
-        System.out.println(status);                        // true for select, false for insert, update, delete
-        statement.close();
-    }
+        MyPanel()
+        {
+            this.setPreferredSize(new Dimension(500, 500));
+        }
 
-    // 4. PreparedStatement with ? placeholders (around 28:02:40)
-    static void preparedStatementDemo(Connection connection) throws Exception
-    {
-        PreparedStatement insert = connection.prepareStatement("insert into student values (?, ?, ?, ?)");
-        insert.setInt(1, 2);                               // placeholder number, value
-        insert.setString(2, "Laxmi");
-        insert.setInt(3, 20);
-        insert.setString(4, "Thane");
-        System.out.println(insert.executeUpdate() + " row inserted");
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter the id to search: ");
-        int id = sc.nextInt();
-        PreparedStatement select = connection.prepareStatement("select * from student where id = ?");
-        select.setInt(1, id);
-        ResultSet resultSet = select.executeQuery();
-        if (resultSet.next())
-            System.out.println(resultSet.getInt(1) + " " + resultSet.getString(2) + " " + resultSet.getInt(3) + " " + resultSet.getString(4));
-        else
-            System.out.println("There is no record with id " + id);
-        PreparedStatement delete = connection.prepareStatement("delete from student where id = ?");
-        delete.setInt(1, id);
-        System.out.println(delete.executeUpdate() + " row deleted");
-        resultSet.close();
-        insert.close();
-        select.close();
-        delete.close();
+        public void paint(Graphics g)                      // Swing calls this whenever the panel is drawn
+        {
+            Graphics2D g2D = (Graphics2D) g;               // Graphics2D has more drawing methods
+            g2D.drawImage(image, 380, 380, null);
+            g2D.setPaint(Color.blue);
+            g2D.setStroke(new BasicStroke(5));             // line thickness
+            g2D.drawLine(0, 0, 500, 500);                  // x1, y1, x2, y2
+            g2D.setPaint(Color.pink);
+            g2D.drawRect(0, 0, 100, 200);                  // outline only
+            g2D.fillRect(0, 0, 100, 200);                  // filled
+            g2D.setPaint(Color.orange);
+            g2D.drawOval(0, 0, 100, 100);
+            g2D.fillOval(0, 0, 100, 100);
+            g2D.setPaint(Color.red);
+            g2D.drawArc(0, 0, 100, 100, 0, 180);           // start angle, arc angle
+            g2D.fillArc(0, 0, 100, 100, 0, 180);
+            int[] xPoints = {150, 250, 350};
+            int[] yPoints = {300, 150, 300};
+            g2D.setPaint(Color.yellow);
+            g2D.drawPolygon(xPoints, yPoints, 3);
+            g2D.fillPolygon(xPoints, yPoints, 3);
+            g2D.setPaint(Color.magenta);
+            g2D.setFont(new Font("Ink Free", Font.BOLD, 50));
+            g2D.drawString("U R A WINNER! :D", 50, 50);    // text, x, y of the baseline
+        }
     }
 }

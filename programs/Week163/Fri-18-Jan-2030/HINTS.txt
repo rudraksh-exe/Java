@@ -1,0 +1,10 @@
+HINTS for Fri-18-Jan-2030
+============================================================
+
+163.5.1  (Topic: LLD practice: rate limiter)
+WAP to limit requests per user for an API using the token bucket and fixed window algorithms.
+
+Logic: token bucket = tokens refill over time, each request takes one; fixed window = count per minute.
+TokenBucket: double tokens; long last; allow(): refill = (now-last)/1000.0 * rate; tokens = min(cap, tokens+refill); if(tokens>=1){tokens--; return true;} return false;
+FixedWindow: Map<String, int[]{windowStart, count}>; reset when now - windowStart >= 60_000.
+Keep one bucket per userId in a ConcurrentHashMap.

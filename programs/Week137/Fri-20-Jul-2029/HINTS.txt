@@ -1,0 +1,9 @@
+HINTS for Fri-20-Jul-2029
+============================================================
+
+137.5.1  (Topic: Build ChunkEmbeddingService)
+WAP (code-along) to push the project you built while watching this course to GitHub with a README.
+
+Logic: git init (if needed), commit, create repo on GitHub, push.
+git add . ; git commit -m "code-along: <course name>" ; git remote add origin <url> ; git push -u origin main
+README: what it does, tech used, how to run.

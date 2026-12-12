@@ -1,0 +1,25 @@
+HINTS for Wed-23-Dec-2026
+============================================================
+
+3.3.1  (pause at freeCodeCamp 4:21:19, after: Read Write Locks)
+WAP to let three reader threads read a product price while one writer thread changes it using ReentrantReadWriteLock readLock() and writeLock().
+
+Logic: many threads can hold the read lock together; the write lock is held by one thread alone.
+1. static int price = 100;  static ReadWriteLock rw = new ReentrantReadWriteLock();  static Lock readLock = rw.readLock();  static Lock writeLock = rw.writeLock();
+2. static int readPrice() { readLock.lock(); try { return price; } finally { readLock.unlock(); } }
+3. static void setPrice(int p) { writeLock.lock(); try { price = p; } finally { writeLock.unlock(); } }
+4. three reader threads print readPrice() 5 times each with sleep(100); one writer thread calls setPrice(100 + i) 5 times with sleep(150)
+Syntax: use the read lock for code that only reads, the write lock for code that changes the data.
+Main class: P3_3_1
+
+------------------------------------------------------------
+
+3.3.2  (pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?)
+WAP to count 20,000 page visits from two threads correctly using AtomicInteger incrementAndGet() and get().
+
+Logic: AtomicInteger does read-add-write as one step, so no synchronized is needed.
+1. import java.util.concurrent.atomic.*;   static AtomicInteger visits = new AtomicInteger(0);
+2. Runnable visit = () -> { for (int i = 1; i <= 10000; i++) visits.incrementAndGet(); };
+3. Thread t1 = new Thread(visit);  Thread t2 = new Thread(visit);  start both, join both
+4. System.out.println("Visits: " + visits.get());   (always 20000)
+Main class: P3_3_2

@@ -1,9 +1,0 @@
-HINTS for Thu-06-Dec-2029
-============================================================
-
-157.4.1  (Topic: LLD practice: BookMyShow)
-WAP to book movie seats without double booking for BookMyShow using classes Show, Seat, Booking and locking.
-
-Logic: two users must not get the same seat; lock while checking and booking.
-class Show { Map<String, Seat> seats; synchronized boolean book(List<String> ids, User u){ if any seat booked -> false; mark all booked; return true; } }
-Test: two threads call book(["A1"]) at the same time with a CountDownLatch; exactly one returns true.

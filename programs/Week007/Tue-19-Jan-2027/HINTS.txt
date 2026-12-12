@@ -1,12 +1,10 @@
 HINTS for Tue-19-Jan-2027
 ============================================================
 
-7.2.1  (Topic: Spring Data JPA)
-WAP to save and search products by category and price for entity Product using Spring Data JpaRepository.
+7.2.1  (Topic: ORM and Hibernate: entity, session, save, fetch, mapping)
+WAP to load a department and its employees for Department and Employee entities using Hibernate eager and lazy fetching.
 
-Logic: Spring writes SQL from the method name.
-@Entity class Product { @Id @GeneratedValue Long id; String name; double price; String category; }
-interface ProductRepository extends JpaRepository<Product, Long> {
- List<Product> findByCategory(String category);
- List<Product> findByPriceLessThan(double price); }
-Use a CommandLineRunner bean to save 5 products at startup.
+Logic: EAGER loads children with parent; LAZY loads them only when you touch them.
+@OneToMany(mappedBy = "department", fetch = FetchType.LAZY) List<Employee> employees;
+@ManyToOne Department department;   (in Employee)
+hibernate.show_sql=true -> count SELECTs. Calling dept.getEmployees().size() triggers the lazy SELECT.

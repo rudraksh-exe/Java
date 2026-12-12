@@ -1,9 +1,10 @@
 HINTS for Sun-06-Jun-2027
 ============================================================
 
-26.7.1  (Topic: Building the Front end)
-WAP (code-along) to push the project you built while watching this course to GitHub with a README.
+26.7.1  (Topic: Memory Management)
+WAP to count page faults for a page reference string using FIFO and LRU page replacement.
 
-Logic: git init (if needed), commit, create repo on GitHub, push.
-git add . ; git commit -m "code-along: <course name>" ; git remote add origin <url> ; git push -u origin main
-README: what it does, tech used, how to run.
+Logic: page fault = page not in frames.
+FIFO: Queue<Integer> frames; on fault, if full remove the oldest (poll), then add.
+LRU: LinkedHashMap<Integer,Boolean>(cap, 0.75f, true) or a List where you move a used page to the end; on fault remove the first.
+Count faults and print frames after each reference.

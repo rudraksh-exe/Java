@@ -1,0 +1,10 @@
+HINTS for Sun-30-Jan-2028
+============================================================
+
+60.3.1  (Topic: Singleton Design Pattern)
+WAP to create only one object of AppConfig from 10 threads using the thread-safe Singleton pattern.
+
+Logic: only one object ever, even with many threads.
+class AppConfig { private static volatile AppConfig instance; private AppConfig(){}
+ static AppConfig getInstance(){ if(instance==null){ synchronized(AppConfig.class){ if(instance==null) instance = new AppConfig(); } } return instance; } }
+Start 10 threads printing getInstance().hashCode().

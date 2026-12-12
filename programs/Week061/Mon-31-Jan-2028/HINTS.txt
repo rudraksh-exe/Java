@@ -1,0 +1,9 @@
+HINTS for Mon-31-Jan-2028
+============================================================
+
+61.1.1  (Topic: Factory Design Pattern)
+WAP to send Email, SMS and Push notifications for a Notification interface using the Factory pattern.
+
+Logic: caller asks the factory; factory decides which class to create.
+interface Notification { void send(String msg); }  class EmailNotification implements Notification {...}
+class NotificationFactory { static Notification create(String type){ return switch(type){ case "email" -> new EmailNotification(); case "sms" -> new SmsNotification(); default -> new PushNotification(); }; } }

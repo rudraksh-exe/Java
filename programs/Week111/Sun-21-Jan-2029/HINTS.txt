@@ -1,0 +1,11 @@
+HINTS for Sun-21-Jan-2029
+============================================================
+
+111.7.1  (Topic: Jenkins)
+WAP (pipeline) to build, test and package a Maven project for Jenkins using a declarative Jenkinsfile.
+
+Logic: pipeline as code, each stage a step.
+pipeline { agent any
+ stages { stage('Build'){ steps{ sh 'mvn clean compile' } }
+  stage('Test'){ steps{ sh 'mvn test' } post{ always{ junit 'target/surefire-reports/*.xml' } } }
+  stage('Package'){ steps{ sh 'mvn package -DskipTests'; archiveArtifacts 'target/*.jar' } } } }

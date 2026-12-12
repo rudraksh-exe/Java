@@ -1,0 +1,10 @@
+HINTS for Thu-17-Jan-2030
+============================================================
+
+163.4.1  (Topic: LLD practice: LRU cache)
+WAP to store and remove least recently used items for an LRU cache using HashMap and a doubly linked list.
+
+Logic: HashMap gives O(1) lookup, doubly linked list keeps use order (most recent at head).
+class Node { K key; V val; Node prev, next; }  Map<K, Node> map; Node head, tail (dummy nodes).
+get: if absent return null; else move node to head.  put: if exists update + move to head; else add at head; if size > cap remove tail.prev.
+Quick version: extend LinkedHashMap with accessOrder=true and override removeEldestEntry.

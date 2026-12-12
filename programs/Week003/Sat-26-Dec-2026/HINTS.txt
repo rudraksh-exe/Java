@@ -1,0 +1,68 @@
+HINTS for Sat-26-Dec-2026
+============================================================
+
+3.6.1  (pause at Bro Code 0:29:35, after: labels)
+WAP to show a 'Welcome to MPC' window with a large coloured label for class MyFrame using JFrame and JLabel.
+
+Logic: JFrame is the window; JLabel shows text inside it.
+1. import javax.swing.*;  import java.awt.*;
+2. class MyFrame extends JFrame { MyFrame() { this.setTitle("MPC");  this.setSize(420, 420);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.getContentPane().setBackground(new Color(30, 30, 60));
+3.     JLabel label = new JLabel();  label.setText("Welcome to MPC");  label.setFont(new Font("Arial", Font.BOLD, 30));  label.setForeground(Color.yellow);
+4.     label.setHorizontalAlignment(JLabel.CENTER);  label.setVerticalAlignment(JLabel.CENTER);  this.add(label);  this.setVisible(true); } }
+5. main: new MyFrame();
+Syntax: call setVisible(true) last, after everything is added.
+Main class: P3_6_1
+
+------------------------------------------------------------
+
+3.6.2  (pause at Bro Code 0:56:19, after: buttons)
+WAP to count how many times a button is clicked and show the count in a label for class ClickFrame using JPanel, JButton and ActionListener.
+
+Logic: a click fires an ActionEvent; the class that implements ActionListener reacts in actionPerformed().
+1. import java.awt.event.*;   class ClickFrame extends JFrame implements ActionListener { JButton button; JLabel label; int count = 0;
+2.   ClickFrame() { button = new JButton("Click me");  button.setFocusable(false);  button.addActionListener(this);  label = new JLabel("Clicks: 0");
+3.     JPanel panel = new JPanel();  panel.setBackground(Color.lightGray);  panel.add(button);  panel.add(label);  this.add(panel);  this.setSize(300, 200);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
+4.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { count++;  label.setText("Clicks: " + count); } } }
+Syntax: addActionListener(this) works because the frame itself implements ActionListener.
+Main class: P3_6_2
+
+------------------------------------------------------------
+
+3.6.3  (pause at Bro Code 1:19:45, after: GridLayout)
+WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
+
+Logic: a layout manager decides where components go: BorderLayout = 5 areas, GridLayout = equal cells, FlowLayout = one row, left to right.
+1. JFrame frame = new JFrame();  frame.setLayout(new BorderLayout(10, 10));  frame.setSize(320, 400);
+2. JLabel display = new JLabel("0");  display.setPreferredSize(new Dimension(100, 60));  frame.add(display, BorderLayout.NORTH);
+3. JPanel keypad = new JPanel();  keypad.setLayout(new GridLayout(4, 4, 5, 5));  String keys[] = {"7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"};  for (String k : keys) keypad.add(new JButton(k));  frame.add(keypad, BorderLayout.CENTER);
+4. JPanel bottom = new JPanel();  bottom.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));  bottom.add(new JButton("Clear"));  bottom.add(new JButton("OK"));  frame.add(bottom, BorderLayout.SOUTH);
+5. frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setVisible(true);
+Syntax: setPreferredSize() is used by Border and Flow layouts; setBounds() only works with setLayout(null).
+Main class: P3_6_3
+
+------------------------------------------------------------
+
+3.6.4  (pause at Bro Code 1:38:12, after: open new window)
+WAP to open a Dashboard window when the Login button is clicked and close the login window for classes LoginPage and Dashboard.
+
+Logic: each window is its own JFrame; dispose() closes one window without ending the program.
+1. class LoginPage implements ActionListener { JFrame frame = new JFrame();  JButton loginButton = new JButton("Login");
+2.   LoginPage() { loginButton.setBounds(100, 160, 200, 40);  loginButton.setFocusable(false);  loginButton.addActionListener(this);  frame.add(loginButton);  frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); }
+3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == loginButton) { frame.dispose();  Dashboard d = new Dashboard(); } } }
+4. class Dashboard { JFrame frame = new JFrame();  JLabel label = new JLabel("Welcome!");  Dashboard() { label.setBounds(0, 0, 200, 50);  label.setFont(new Font(null, Font.PLAIN, 25));  frame.add(label);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); } }
+5. main: new LoginPage();
+Syntax: with frame.setLayout(null) you place each component yourself with setBounds(x, y, width, height).
+Main class: P3_6_4
+
+------------------------------------------------------------
+
+3.6.5  (pause at Bro Code 1:59:36, after: textfields)
+WAP to read a username from a text field and greet the user in a message dialog, or show an error dialog if it is empty, using JTextField and JOptionPane.
+
+Logic: getText() reads what was typed; JOptionPane shows ready-made pop-up dialogs.
+1. class GreetFrame extends JFrame implements ActionListener { JTextField textField; JButton button;
+2.   GreetFrame() { this.setLayout(new FlowLayout());  textField = new JTextField();  textField.setPreferredSize(new Dimension(250, 40));  button = new JButton("Submit");  button.addActionListener(this);  this.add(textField);  this.add(button);  this.pack();  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
+3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { String name = textField.getText();
+4.     if (name.equals("")) JOptionPane.showMessageDialog(null, "Please enter a name", "Error", JOptionPane.ERROR_MESSAGE);  else JOptionPane.showMessageDialog(null, "Hello " + name, "Welcome", JOptionPane.INFORMATION_MESSAGE); } } }
+Syntax: showMessageDialog(parent, message, title, message type).
+Main class: P3_6_5

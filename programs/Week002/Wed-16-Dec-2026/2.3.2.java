@@ -1,8 +1,8 @@
 /*
- * 2.3.2  |  Wed 16 Dec 2026  |  pause at Bro Code 4:11:38, after: key bindings
+ * 2.3.2  |  Wed 16 Dec 2026  |  pause at Telusko 12:16:50, after: Stream API: filter, map, reduce
  *
- * WAP to move a player box with the arrow keys using key bindings (getInputMap(),
- * getActionMap(), KeyStroke and AbstractAction).
+ * WAP to find the sum of squares of the even numbers in a list using forEach(), stream(),
+ * filter(), map() and reduce().
  *
  * Main class: P2_3_2
  */

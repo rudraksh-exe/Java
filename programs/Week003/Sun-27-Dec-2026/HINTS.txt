@@ -1,0 +1,70 @@
+HINTS for Sun-27-Dec-2026
+============================================================
+
+3.7.1  (pause at Bro Code 2:28:12, after: combo boxes)
+WAP to take a pizza order with size radio buttons, an extra-cheese checkbox and a crust combo box, and print the order when Order is clicked, using JRadioButton, ButtonGroup, JCheckBox and JComboBox.
+
+Logic: radio buttons in one ButtonGroup allow only one choice; checkboxes allow any number; a combo box is a drop-down list.
+1. JRadioButton small = new JRadioButton("Small");  JRadioButton large = new JRadioButton("Large");  ButtonGroup group = new ButtonGroup();  group.add(small);  group.add(large);
+2. JCheckBox cheese = new JCheckBox("Extra cheese");
+3. String crusts[] = {"Thin", "Thick", "Stuffed"};  JComboBox crust = new JComboBox(crusts);
+4. JButton order = new JButton("Order");  order.addActionListener(this);   add all five to a frame with FlowLayout
+5. in actionPerformed: if (e.getSource() == order) { String size = "Small";  if (large.isSelected()) size = "Large";  System.out.println(size + " pizza, " + crust.getSelectedItem() + " crust, extra cheese: " + cheese.isSelected()); }
+Syntax: isSelected() is true when the box or button is ticked.
+Main class: P3_7_1
+
+------------------------------------------------------------
+
+3.7.2  (pause at Bro Code 2:51:23, after: progress bar)
+WAP to show a temperature slider's value in a label and fill a download progress bar from 0 to 100 using JSlider with ChangeListener and JProgressBar.
+
+Logic: a slider fires a ChangeEvent while it moves; a progress bar just shows a number between its minimum and maximum.
+1. import javax.swing.event.*;   class TempAndProgress implements ChangeListener { JFrame frame = new JFrame();  JPanel panel = new JPanel();  JLabel label = new JLabel();  JSlider slider = new JSlider(0, 100, 25);  JProgressBar bar = new JProgressBar(0, 100);
+2.   constructor: slider.setPaintTicks(true);  slider.setMajorTickSpacing(25);  slider.setPaintLabels(true);  slider.addChangeListener(this);  label.setText("Temperature: " + slider.getValue());  bar.setStringPainted(true);  add slider, label and bar to the panel, the panel to the frame;  frame.setSize(420, 300);  frame.setVisible(true);  fill();
+3.   public void stateChanged(ChangeEvent e) { label.setText("Temperature: " + slider.getValue()); }
+4.   void fill() { int counter = 0;  while (counter <= 100) { bar.setValue(counter);  try { Thread.sleep(50); } catch (InterruptedException e) { System.out.println(e); }  counter++; }  bar.setString("Done!"); } }
+Syntax: stateChanged() runs every time the slider moves.
+Main class: P3_7_2
+
+------------------------------------------------------------
+
+3.7.3  (pause at Bro Code 3:21:25, after: color chooser)
+WAP to make a File menu where Open shows the chosen file's path in a label, Colour changes the label's text colour and Exit closes the program, using JMenuBar, JFileChooser and JColorChooser.
+
+Logic: JMenuBar holds JMenus, a JMenu holds JMenuItems; each item gets an ActionListener.
+1. import java.io.File;   class MenuFrame extends JFrame implements ActionListener { JMenuItem openItem, colourItem, exitItem;  JLabel label = new JLabel("No file chosen");
+2.   constructor: JMenuBar menuBar = new JMenuBar();  JMenu fileMenu = new JMenu("File");  create the 3 items, addActionListener(this) on each, fileMenu.add(...) each;  menuBar.add(fileMenu);  this.setJMenuBar(menuBar);  this.add(label);  size, close, visible
+3.   if (e.getSource() == openItem) { JFileChooser fileChooser = new JFileChooser();  fileChooser.setCurrentDirectory(new File("."));  int response = fileChooser.showOpenDialog(null);  if (response == JFileChooser.APPROVE_OPTION) label.setText(fileChooser.getSelectedFile().getAbsolutePath()); }
+4.   if (e.getSource() == colourItem) { Color color = JColorChooser.showDialog(null, "Pick a colour", Color.black);  label.setForeground(color); }
+5.   if (e.getSource() == exitItem) System.exit(0);
+Syntax: fileMenu.setMnemonic(KeyEvent.VK_F) opens the menu with Alt + F.
+Main class: P3_7_3
+
+------------------------------------------------------------
+
+3.7.4  (pause at Bro Code 3:45:12, after: MouseListener)
+WAP to move a box with the W, A, S and D keys and change its colour when the mouse is pressed and released on it using KeyListener and MouseListener.
+
+Logic: KeyListener reacts to keys, MouseListener to the mouse; the class implements both and writes all their methods.
+1. class BoxFrame extends JFrame implements KeyListener, MouseListener { JLabel box;
+2.   constructor: box = new JLabel();  box.setBounds(100, 100, 80, 80);  box.setBackground(Color.red);  box.setOpaque(true);  box.addMouseListener(this);  this.addKeyListener(this);  this.setLayout(null);  this.add(box);  size 500 x 500, close, visible
+3.   public void keyTyped(KeyEvent e) { switch (e.getKeyChar()) { case 'a': box.setLocation(box.getX() - 10, box.getY()); break;  case 'd': x + 10;  case 'w': y - 10;  case 's': y + 10 } }
+4.   public void mousePressed(MouseEvent e) { box.setBackground(Color.yellow); }   public void mouseReleased(MouseEvent e) { box.setBackground(Color.green); }
+5.   write keyPressed, keyReleased, mouseClicked, mouseEntered and mouseExited with empty bodies
+Syntax: every method of an interface must be written, even if some bodies stay empty.
+Main class: P3_7_4
+
+------------------------------------------------------------
+
+3.7.5  (pause at Bro Code 3:59:29, after: drag & drop)
+WAP to drag an image around a panel with the mouse for class DragPanel using MouseAdapter, MouseMotionAdapter, Point and paintComponent().
+
+Logic: remember where the mouse was pressed; on every drag, move the image by the distance the mouse moved, then repaint.
+1. class DragPanel extends JPanel { ImageIcon image = new ImageIcon("image.png");  Point imageCorner = new Point(0, 0);  Point prevPt;
+2.   DragPanel() { this.addMouseListener(new ClickListener());  this.addMouseMotionListener(new DragListener()); }
+3.   public void paintComponent(Graphics g) { super.paintComponent(g);  image.paintIcon(this, g, (int) imageCorner.getX(), (int) imageCorner.getY()); }
+4.   class ClickListener extends MouseAdapter { public void mousePressed(MouseEvent e) { prevPt = e.getPoint(); } }
+5.   class DragListener extends MouseMotionAdapter { public void mouseDragged(MouseEvent e) { Point currentPt = e.getPoint();  imageCorner.translate((int) (currentPt.getX() - prevPt.getX()), (int) (currentPt.getY() - prevPt.getY()));  prevPt = currentPt;  repaint(); } } }
+6. add a DragPanel to a 600 x 600 JFrame; image.png is already in this day's folder, so run the program from there
+Syntax: MouseAdapter and MouseMotionAdapter let you write only the methods you need.
+Main class: P3_7_5

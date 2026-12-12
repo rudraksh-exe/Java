@@ -1,5 +1,6 @@
 /*
- * 7.6.1  |  Sat 23 Jan 2027  |  Topic: JWT: generate, validate, filter
+ * 7.6.1  |  Sat 23 Jan 2027  |  Topic: Spring Data JPA
  *
- * WAP to generate and validate login tokens for a Spring Boot API using JWT and a JWT filter.
+ * WAP to save and search products by category and price for entity Product using Spring Data
+ * JpaRepository.
  */

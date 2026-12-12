@@ -1,9 +1,8 @@
 /*
- * 1.3.5  |  Sat 12 Dec 2026  |  pause at Telusko 12:49:28, after: Optional, method and constructor references
+ * 1.3.5  |  Sat 12 Dec 2026  |  pause at Telusko 10:13:50, after: User input: BufferedReader, Scanner, try-with-resources
  *
- * WAP to find the first name containing 'x', print all names in upper case and create Member
- * objects from the names using Optional, orElse(), method references and a constructor
- * reference.
+ * WAP to read the marks of 5 subjects from the keyboard and print the total and percentage
+ * using BufferedReader, readLine(), Integer.parseInt() and try-with-resources.
  *
  * Main class: P1_3_5
  */

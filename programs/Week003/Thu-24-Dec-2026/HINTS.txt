@@ -1,0 +1,25 @@
+HINTS for Thu-24-Dec-2026
+============================================================
+
+3.4.1  (pause at freeCodeCamp 5:19:37, after: What is Mutex?)
+WAP to let only 3 of 10 users download at the same time using Semaphore acquire() and release() with a cached thread pool.
+
+Logic: a semaphore holds N permits; acquire() takes one (and waits if none are free), release() gives it back. A semaphore with 1 permit works like a mutex.
+1. Semaphore permits = new Semaphore(3);
+2. try (ExecutorService service = Executors.newCachedThreadPool()) { for (int i = 1; i <= 10; i++) { int user = i;
+3.     service.execute(() -> { try { permits.acquire(); System.out.println("User " + user + " downloading"); Thread.sleep(1000); } catch (InterruptedException e) { System.out.println(e); } finally { System.out.println("User " + user + " done"); permits.release(); } }); } }
+Syntax: release() goes in finally, so the permit comes back even when something fails.
+Main class: P3_4_1
+
+------------------------------------------------------------
+
+3.4.2  (pause at freeCodeCamp 5:53:14, after: What is ForkJoinPool)
+WAP to count the even numbers in an array of 10,000 random numbers by splitting it into halves using ForkJoinPool, RecursiveTask, fork(), join() and invoke().
+
+Logic: divide and conquer: keep splitting until a part is small, count the small parts, then add the answers.
+1. class EvenCount extends RecursiveTask<Integer> { int arr[]; int start, end;  (constructor sets all three)
+2.     protected Integer compute() { if (end - start <= 1000) { int count = 0; for (int i = start; i <= end; i++) if (arr[i] % 2 == 0) count++; return count; }
+3.         int mid = (start + end) / 2;  EvenCount left = new EvenCount(arr, start, mid);  EvenCount right = new EvenCount(arr, mid + 1, end);  left.fork();  right.fork();  return left.join() + right.join(); } }
+4. fill arr with new Random().nextInt(100);  try (ForkJoinPool pool = new ForkJoinPool(Runtime.getRuntime().availableProcessors())) { int count = pool.invoke(new EvenCount(arr, 0, arr.length - 1)); System.out.println("Even numbers: " + count); }
+Syntax: RecursiveTask returns a value; RecursiveAction returns nothing.
+Main class: P3_4_2

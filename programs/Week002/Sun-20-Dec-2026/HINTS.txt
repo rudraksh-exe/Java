@@ -1,0 +1,52 @@
+HINTS for Sun-20-Dec-2026
+============================================================
+
+2.7.1  (pause at freeCodeCamp 1:42:18, after: Fixed Thread Pool Executor)
+WAP to process 10 orders on 3 worker threads using ExecutorService, Executors.newFixedThreadPool(), execute() and shutdown().
+
+Logic: a thread pool reuses a few threads for many tasks, so you don't create one thread per task.
+1. import java.util.concurrent.*;   ExecutorService service = Executors.newFixedThreadPool(3);
+2. for (int i = 1; i <= 10; i++) { int orderNo = i;  service.execute(() -> System.out.println("Order " + orderNo + " packed by " + Thread.currentThread().getName())); }
+3. service.shutdown();   (takes no new tasks and ends after the queued ones finish)
+Syntax: a lambda can only use a local variable that never changes, so copy i into orderNo first. Executors.newSingleThreadExecutor() gives a pool of one thread.
+Main class: P2_7_1
+
+------------------------------------------------------------
+
+2.7.2  (pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor)
+WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
+
+Logic: a scheduled pool runs a task after a delay, or again and again at a fixed rate.
+1. ScheduledExecutorService service = Executors.newScheduledThreadPool(1);
+2. service.scheduleAtFixedRate(() -> System.out.println("Checking for updates..."), 0, 2000, TimeUnit.MILLISECONDS);
+3. try { if (!service.awaitTermination(10000, TimeUnit.MILLISECONDS)) service.shutdown(); } catch (InterruptedException e) { service.shutdown(); }
+Syntax: the arguments are (task, first delay, period, time unit).
+Main class: P2_7_2
+
+------------------------------------------------------------
+
+2.7.3  (pause at freeCodeCamp 2:09:17, after: Callable & Future)
+WAP to find the factorials of 5, 10 and 15 on a thread pool for class FactorialTask (implements Callable<Long>) using submit() and Future.get().
+
+Logic: run() of Runnable returns nothing; call() of Callable returns a value, which you collect later from a Future.
+1. class FactorialTask implements Callable<Long> { int n;  FactorialTask(int n) { this.n = n; }  public Long call() { long f = 1; for (int i = 2; i <= n; i++) f = f * i; return f; } }
+2. ExecutorService service = Executors.newFixedThreadPool(3);
+3. Future<Long> f5 = service.submit(new FactorialTask(5));   same for 10 and 15
+4. System.out.println(f5.get() + " " + f10.get() + " " + f15.get());   (get() waits for the answer)
+5. service.shutdown();
+Syntax: get() throws checked exceptions, so write throws Exception after main(String[] args).
+Main class: P2_7_3
+
+------------------------------------------------------------
+
+2.7.4  (pause at freeCodeCamp 2:27:51, after: Countdown latch)
+WAP to start an app only after 3 services (database, cache, login) have loaded using CountDownLatch countDown() and await().
+
+Logic: a latch starts at a count; each countDown() lowers it by 1; await() blocks until it reaches 0.
+1. CountDownLatch latch = new CountDownLatch(3);
+2. class Service implements Runnable { String name; int loadTime; CountDownLatch latch;  (constructor sets all three)
+3.     public void run() { try { Thread.sleep(loadTime); } catch (InterruptedException e) { System.out.println(e); }  System.out.println(name + " ready");  latch.countDown(); } }
+4. new Thread(new Service("Database", 1000, latch)).start();   same for Cache (500) and Login (1500)
+5. latch.await();  System.out.println("App started");
+Syntax: a latch can't be reset; await() throws InterruptedException.
+Main class: P2_7_4

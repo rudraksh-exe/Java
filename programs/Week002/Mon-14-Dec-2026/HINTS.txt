@@ -1,142 +1,26 @@
 HINTS for Mon-14-Dec-2026
 ============================================================
 
-2.1.1  (pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor)
-WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
+2.1.1  (pause at Telusko 10:45:08, after: Thread priority, sleep, Runnable and lambda)
+WAP to print the table of 5 and the table of 7 at the same time for class TableOfFive (extends Thread) and a Runnable lambda using start(), sleep() and setPriority().
 
-Logic: a scheduled pool runs a task after a delay, or again and again at a fixed rate.
-1. ScheduledExecutorService service = Executors.newScheduledThreadPool(1);
-2. service.scheduleAtFixedRate(() -> System.out.println("Checking for updates..."), 0, 2000, TimeUnit.MILLISECONDS);
-3. try { if (!service.awaitTermination(10000, TimeUnit.MILLISECONDS)) service.shutdown(); } catch (InterruptedException e) { service.shutdown(); }
-Syntax: the arguments are (task, first delay, period, time unit).
+Logic: start() creates a new thread that runs run(); two started threads run at the same time.
+1. class TableOfFive extends Thread { public void run() { for (int i = 1; i <= 10; i++) { System.out.println("5 x " + i + " = " + (5 * i)); try { Thread.sleep(100); } catch (InterruptedException e) { System.out.println(e); } } } }
+2. Runnable tableOfSeven = () -> { for (int i = 1; i <= 10; i++) { System.out.println("7 x " + i + " = " + (7 * i)); try { Thread.sleep(100); } catch (InterruptedException e) { System.out.println(e); } } };
+3. Thread t1 = new TableOfFive();  Thread t2 = new Thread(tableOfSeven);  t2.setPriority(Thread.MAX_PRIORITY);
+4. t1.start();  t2.start();
+Syntax: priority goes from 1 to 10 (default 5) and is only a suggestion to the scheduler.
 Main class: P2_1_1
 
 ------------------------------------------------------------
 
-2.1.2  (pause at freeCodeCamp 2:09:17, after: Callable & Future)
-WAP to find the factorials of 5, 10 and 15 on a thread pool for class FactorialTask (implements Callable<Long>) using submit() and Future.get().
+2.1.2  (pause at Telusko 11:00:10, after: Race condition, synchronized, thread states)
+WAP to count website hits from two threads correctly for class Counter using a synchronized method and join().
 
-Logic: run() of Runnable returns nothing; call() of Callable returns a value, which you collect later from a Future.
-1. class FactorialTask implements Callable<Long> { int n;  FactorialTask(int n) { this.n = n; }  public Long call() { long f = 1; for (int i = 2; i <= n; i++) f = f * i; return f; } }
-2. ExecutorService service = Executors.newFixedThreadPool(3);
-3. Future<Long> f5 = service.submit(new FactorialTask(5));   same for 10 and 15
-4. System.out.println(f5.get() + " " + f10.get() + " " + f15.get());   (get() waits for the answer)
-5. service.shutdown();
-Syntax: get() throws checked exceptions, so write throws Exception after main(String[] args).
+Logic: count++ is read, add, write; two threads can overwrite each other (race condition). synchronized lets one thread in at a time.
+1. class Counter { int count;  public synchronized void increment() { count++; } }
+2. Counter c = new Counter();  Runnable hits = () -> { for (int i = 1; i <= 10000; i++) c.increment(); };
+3. Thread t1 = new Thread(hits);  Thread t2 = new Thread(hits);  t1.start();  t2.start();
+4. t1.join();  t2.join();   (main waits for both)   System.out.println("Hits: " + c.count);   (20000)
+Syntax: join() throws InterruptedException, so write throws InterruptedException after main(String[] args).
 Main class: P2_1_2
-
-------------------------------------------------------------
-
-2.1.3  (pause at freeCodeCamp 2:27:51, after: Countdown latch)
-WAP to start an app only after 3 services (database, cache, login) have loaded using CountDownLatch countDown() and await().
-
-Logic: a latch starts at a count; each countDown() lowers it by 1; await() blocks until it reaches 0.
-1. CountDownLatch latch = new CountDownLatch(3);
-2. class Service implements Runnable { String name; int loadTime; CountDownLatch latch;  (constructor sets all three)
-3.     public void run() { try { Thread.sleep(loadTime); } catch (InterruptedException e) { System.out.println(e); }  System.out.println(name + " ready");  latch.countDown(); } }
-4. new Thread(new Service("Database", 1000, latch)).start();   same for Cache (500) and Login (1500)
-5. latch.await();  System.out.println("App started");
-Syntax: a latch can't be reset; await() throws InterruptedException.
-Main class: P2_1_3
-
-------------------------------------------------------------
-
-2.1.4  (pause at freeCodeCamp 2:41:45, after: Blocking Queue)
-WAP to pass 20 orders from a producer thread to a consumer thread through a queue of size 5 using ArrayBlockingQueue put() and take().
-
-Logic: put() waits when the queue is full; take() waits when it is empty, so you write no wait/notify yourself.
-1. BlockingQueue<Integer> queue = new ArrayBlockingQueue<Integer>(5);
-2. producer thread: for (int i = 1; i <= 20; i++) { queue.put(i); System.out.println("Placed order " + i); }  then queue.put(-1);
-3. consumer thread: while (true) { int order = queue.take(); if (order == -1) break; System.out.println("Delivered order " + order); }
-4. put() and take() throw InterruptedException, so wrap them in try-catch inside the lambdas
-Syntax: -1 is a stop signal (a value no real order uses). offer() and poll() are the versions that don't wait.
-Main class: P2_1_4
-
-------------------------------------------------------------
-
-2.1.5  (pause at freeCodeCamp 2:54:38, after: Concurrent Map)
-WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and put(), computing a square only when it is not already in the cache.
-
-Logic: ConcurrentHashMap lets many threads read and write safely without locking the whole map.
-1. static ConcurrentHashMap<Integer, Integer> cache = new ConcurrentHashMap<Integer, Integer>();
-2. static int square(int n) { Integer value = cache.get(n);  if (value == null) { System.out.println(n + " not in cache, computing");  try { Thread.sleep(500); } catch (InterruptedException e) { System.out.println(e); }  value = n * n;  cache.put(n, value); }  return value; }
-3. start three threads that each print square(5) and square(6)
-4. later calls return straight from the cache, without "computing"
-Syntax: get() returns null when the key is not in the map.
-Main class: P2_1_5
-
-------------------------------------------------------------
-
-2.1.6  (pause at freeCodeCamp 3:09:44, after: Cyclic Barrier)
-WAP to make three runner threads wait at the start line and start together using CyclicBarrier await() and a barrier action.
-
-Logic: a barrier waits until N threads call await(), then lets all of them go; unlike a latch it can be used again.
-1. CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("GO!"));
-2. class Runner implements Runnable { String name; int delay; CyclicBarrier barrier;  (constructor sets all three)
-3.     public void run() { try { Thread.sleep(delay); System.out.println(name + " at the start line"); barrier.await(); System.out.println(name + " running"); } catch (InterruptedException | BrokenBarrierException e) { System.out.println(e); } } }
-4. start three runners with delays 300, 600 and 900
-Syntax: await() throws InterruptedException and BrokenBarrierException.
-Main class: P2_1_6
-
-------------------------------------------------------------
-
-2.1.7  (pause at freeCodeCamp 4:09:31, after: Reentrant Locks)
-WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two Conditions (await and signal) and unlock() in finally.
-
-Logic: a Lock does what synchronized does, but you lock and unlock it yourself; a Condition is a waiting room you await() in until someone signal()s.
-1. Lock lock = new ReentrantLock();  Condition notFull = lock.newCondition();  Condition notEmpty = lock.newCondition();  Queue<Integer> buffer = new LinkedList<Integer>();
-2. void produce(int item) throws InterruptedException { lock.lock(); try { while (buffer.size() == 3) notFull.await(); buffer.offer(item); System.out.println("Produced " + item); notEmpty.signal(); } finally { lock.unlock(); } }
-3. int consume() throws InterruptedException { lock.lock(); try { while (buffer.isEmpty()) notEmpty.await(); int item = buffer.poll(); notFull.signal(); return item; } finally { lock.unlock(); } }
-4. producer thread calls produce(1..10); consumer thread prints consume() 10 times
-Syntax: always unlock() in finally. Reentrant = the same thread may lock() again; getHoldCount() tells how many times.
-Main class: P2_1_7
-
-------------------------------------------------------------
-
-2.1.8  (pause at freeCodeCamp 4:21:19, after: Read Write Locks)
-WAP to let three reader threads read a product price while one writer thread changes it using ReentrantReadWriteLock readLock() and writeLock().
-
-Logic: many threads can hold the read lock together; the write lock is held by one thread alone.
-1. static int price = 100;  static ReadWriteLock rw = new ReentrantReadWriteLock();  static Lock readLock = rw.readLock();  static Lock writeLock = rw.writeLock();
-2. static int readPrice() { readLock.lock(); try { return price; } finally { readLock.unlock(); } }
-3. static void setPrice(int p) { writeLock.lock(); try { price = p; } finally { writeLock.unlock(); } }
-4. three reader threads print readPrice() 5 times each with sleep(100); one writer thread calls setPrice(100 + i) 5 times with sleep(150)
-Syntax: use the read lock for code that only reads, the write lock for code that changes the data.
-Main class: P2_1_8
-
-------------------------------------------------------------
-
-2.1.9  (pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?)
-WAP to count 20,000 page visits from two threads correctly using AtomicInteger incrementAndGet() and get().
-
-Logic: AtomicInteger does read-add-write as one step, so no synchronized is needed.
-1. import java.util.concurrent.atomic.*;   static AtomicInteger visits = new AtomicInteger(0);
-2. Runnable visit = () -> { for (int i = 1; i <= 10000; i++) visits.incrementAndGet(); };
-3. Thread t1 = new Thread(visit);  Thread t2 = new Thread(visit);  start both, join both
-4. System.out.println("Visits: " + visits.get());   (always 20000)
-Main class: P2_1_9
-
-------------------------------------------------------------
-
-2.1.10  (pause at freeCodeCamp 5:19:37, after: What is Mutex?)
-WAP to let only 3 of 10 users download at the same time using Semaphore acquire() and release() with a cached thread pool.
-
-Logic: a semaphore holds N permits; acquire() takes one (and waits if none are free), release() gives it back. A semaphore with 1 permit works like a mutex.
-1. Semaphore permits = new Semaphore(3);
-2. try (ExecutorService service = Executors.newCachedThreadPool()) { for (int i = 1; i <= 10; i++) { int user = i;
-3.     service.execute(() -> { try { permits.acquire(); System.out.println("User " + user + " downloading"); Thread.sleep(1000); } catch (InterruptedException e) { System.out.println(e); } finally { System.out.println("User " + user + " done"); permits.release(); } }); } }
-Syntax: release() goes in finally, so the permit comes back even when something fails.
-Main class: P2_1_10
-
-------------------------------------------------------------
-
-2.1.11  (pause at freeCodeCamp 5:53:14, after: What is ForkJoinPool)
-WAP to count the even numbers in an array of 10,000 random numbers by splitting it into halves using ForkJoinPool, RecursiveTask, fork(), join() and invoke().
-
-Logic: divide and conquer: keep splitting until a part is small, count the small parts, then add the answers.
-1. class EvenCount extends RecursiveTask<Integer> { int arr[]; int start, end;  (constructor sets all three)
-2.     protected Integer compute() { if (end - start <= 1000) { int count = 0; for (int i = start; i <= end; i++) if (arr[i] % 2 == 0) count++; return count; }
-3.         int mid = (start + end) / 2;  EvenCount left = new EvenCount(arr, start, mid);  EvenCount right = new EvenCount(arr, mid + 1, end);  left.fork();  right.fork();  return left.join() + right.join(); } }
-4. fill arr with new Random().nextInt(100);  try (ForkJoinPool pool = new ForkJoinPool(Runtime.getRuntime().availableProcessors())) { int count = pool.invoke(new EvenCount(arr, 0, arr.length - 1)); System.out.println("Even numbers: " + count); }
-Syntax: RecursiveTask returns a value; RecursiveAction returns nothing.
-Main class: P2_1_11

@@ -1,0 +1,11 @@
+HINTS for Sat-01-Jul-2028
+============================================================
+
+82.6.1  (Topic: Spring Boot + Kafka)
+WAP to send and receive orders for an order system using Spring Boot, Kafka producer and consumer.
+
+Logic: producer writes to a topic, consumer reads from it.
+kafkaTemplate.send("orders", order.getId(), order);
+@KafkaListener(topics = "orders", groupId = "order-group") void listen(Order o){ System.out.println(o); }
+application.yml: bootstrap-servers localhost:9092, JsonSerializer / JsonDeserializer.
+Run Kafka with docker compose (bitnami/kafka or apache/kafka image).

@@ -1,6 +1,6 @@
 /*
- * 7.2.1  |  Tue 19 Jan 2027  |  Topic: Spring Data JPA
+ * 7.2.1  |  Tue 19 Jan 2027  |  Topic: ORM and Hibernate: entity, session, save, fetch, mapping
  *
- * WAP to save and search products by category and price for entity Product using Spring Data
- * JpaRepository.
+ * WAP to load a department and its employees for Department and Employee entities using
+ * Hibernate eager and lazy fetching.
  */

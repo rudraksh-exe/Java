@@ -1,0 +1,20 @@
+HINTS for Sat-30-Jan-2027
+============================================================
+
+8.2.1  (Topic: JWT: generate, validate, filter)
+WAP to generate and validate login tokens for a Spring Boot API using JWT and a JWT filter.
+
+Logic: login -> server gives signed token -> client sends it in every request header.
+Jwts.builder().subject(username).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+30*60*1000)).signWith(key).compact();
+Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload().getSubject();
+Filter (OncePerRequestFilter): read header "Authorization", strip "Bearer ", validate, set SecurityContextHolder.
+
+------------------------------------------------------------
+
+8.2.2  (Topic: OAuth2 login with Google and GitHub)
+WAP to log in with a Google account for a Spring Boot app using OAuth2 login.
+
+Logic: Google confirms who the user is; your app trusts Google.
+application.yml: spring.security.oauth2.client.registration.google.client-id / client-secret
+http.oauth2Login(Customizer.withDefaults());
+@GetMapping("/me") Map<String,Object> me(@AuthenticationPrincipal OAuth2User u){ return Map.of("name", u.getAttribute("name"), "email", u.getAttribute("email")); }

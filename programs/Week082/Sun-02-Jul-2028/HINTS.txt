@@ -1,0 +1,10 @@
+HINTS for Sun-02-Jul-2028
+============================================================
+
+82.7.1  (Topic: Spring Boot with MongoDB)
+WAP to create, read and search job posts by skill for JobPost using Spring Boot and MongoRepository.
+
+Logic: MongoDB stores JSON-like documents, no tables.
+@Document("jobs") class JobPost { @Id String id; String title; List<String> skills; int salary; }
+interface JobPostRepository extends MongoRepository<JobPost, String> { List<JobPost> findBySkillsContaining(String skill); }
+spring.data.mongodb.uri=mongodb://localhost:27017/jobs

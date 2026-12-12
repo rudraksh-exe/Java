@@ -1,0 +1,23 @@
+HINTS for Sat-05-Feb-2028
+============================================================
+
+61.6.1  (Topic: Entities)
+WAP to park and unpark vehicles and calculate the fee for a parking lot using classes Lot, Floor, Spot, Vehicle and Ticket.
+
+Logic: model real things as classes; find a free spot that fits.
+enum SpotSize { SMALL, MEDIUM, LARGE }  abstract class Vehicle { abstract SpotSize needs(); }
+class Floor { List<Spot> spots; Optional<Spot> findFree(SpotSize s) }  class Ticket { Vehicle v; Spot spot; LocalDateTime in; }
+fee: long hours = Math.max(1, Duration.between(in, LocalDateTime.now()).toHours()); fee = hours * 20;
+
+------------------------------------------------------------
+
+61.6.2  (Topic: UML Diagram)
+WAP (diagram) to draw the class diagram for the parking lot using PlantUML.
+
+Logic: PlantUML turns text into a diagram.
+@startuml
+class ParkingLot { +park(v: Vehicle): Ticket }
+ParkingLot "1" *-- "many" Floor
+Vehicle <|-- Car
+@enduml
+Render with the PlantUML IntelliJ plugin or plantuml.com, export PNG.

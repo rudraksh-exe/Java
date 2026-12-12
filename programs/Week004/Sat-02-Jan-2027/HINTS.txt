@@ -1,0 +1,16 @@
+HINTS for Sat-02-Jan-2027
+============================================================
+
+4.6.1  (Topic: JDBC: execute, PreparedStatement, CRUD)
+WAP to insert, read, update and delete students in a student table using JDBC with Statement, PreparedStatement and ResultSet.
+
+Logic: connect once, then run one SQL command for each operation; a SELECT gives its rows back in a ResultSet.
+Create the table in psql first: CREATE TABLE student (id INT PRIMARY KEY, name VARCHAR(50), marks INT);
+Class.forName("org.postgresql.Driver");
+Connection con = DriverManager.getConnection("jdbc:postgresql://localhost:5432/college", "postgres", "your password");
+PreparedStatement ps = con.prepareStatement("insert into student values (?, ?, ?)");
+ps.setInt(1, 1);  ps.setString(2, "Rudraksh");  ps.setInt(3, 85);  int rows = ps.executeUpdate();
+Statement st = con.createStatement();  ResultSet rs = st.executeQuery("select * from student");
+while (rs.next()) System.out.println(rs.getInt(1) + " " + rs.getString("name") + " " + rs.getInt("marks"));
+Update and delete: same prepareStatement, set and executeUpdate steps with "update student set marks = ? where id = ?" and "delete from student where id = ?".
+Close rs, st, ps and con at the end.

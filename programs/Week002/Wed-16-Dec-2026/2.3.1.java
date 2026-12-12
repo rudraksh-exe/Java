@@ -1,8 +1,8 @@
 /*
- * 2.3.1  |  Wed 16 Dec 2026  |  pause at Bro Code 3:59:29, after: drag & drop
+ * 2.3.1  |  Wed 16 Dec 2026  |  pause at Telusko 11:48:15, after: Sorting: Comparator and Comparable
  *
- * WAP to drag an image around a panel with the mouse for class DragPanel using MouseAdapter,
- * MouseMotionAdapter, Point and paintComponent().
+ * WAP to sort students by roll number and by marks (highest first) for class Learner using
+ * ArrayList, Comparable (compareTo), Comparator (compare) and Collections.sort().
  *
  * Main class: P2_3_1
  */

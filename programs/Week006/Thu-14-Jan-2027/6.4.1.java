@@ -1,6 +1,5 @@
 /*
- * 6.4.1  |  Thu 14 Jan 2027  |  Topic: REST APIs and web services: JSON, HTTP methods, status codes
+ * 6.4.1  |  Thu 14 Jan 2027  |  Topic: Servlets: Tomcat, web.xml, life cycle, doGet and doPost
  *
- * WAP to add, update and delete books for a Book REST API using POST, PUT and DELETE methods
- * with proper status codes.
+ * WAP to accept name and email from a form for a servlet using doGet() and doPost().
  */

@@ -1,0 +1,53 @@
+HINTS for Sat-19-Dec-2026
+============================================================
+
+2.6.1  (pause at freeCodeCamp 0:25:46, after: Difference between two approaches of creating threads)
+WAP to show three files downloading at the same time for class FileDownload (implements Runnable), class VideoDownload (extends Thread) and a Runnable lambda.
+
+Logic: a thread runs the code inside run(); implementing Runnable is usually better because your class can still extend another class.
+1. class FileDownload implements Runnable { public void run() { for (int p = 0; p <= 100; p = p + 25) { System.out.println("notes.pdf " + p + "%"); try { Thread.sleep(200); } catch (InterruptedException e) { System.out.println(e); } } } }
+2. class VideoDownload extends Thread { public void run() { the same loop, printing "lecture.mp4 " + p + "%" } }
+3. Runnable song = () -> { the same loop, printing "song.mp3 " + p + "%" };
+4. new Thread(new FileDownload()).start();   new VideoDownload().start();   new Thread(song).start();
+Syntax: always call start(); calling run() yourself runs the code on the main thread.
+Main class: P2_6_1
+
+------------------------------------------------------------
+
+2.6.2  (pause at freeCodeCamp 0:33:35, after: Join method in Java)
+WAP to add the numbers from 1 to 3000 using three threads that add 1000 numbers each, and print the total only after all of them finish, using join().
+
+Logic: join() makes the calling thread wait until that thread has finished.
+1. class PartSum implements Runnable { int from, to; long sum;  PartSum(int from, int to) { this.from = from; this.to = to; }  public void run() { for (int i = from; i <= to; i++) sum = sum + i; } }
+2. PartSum p1 = new PartSum(1, 1000);  PartSum p2 = new PartSum(1001, 2000);  PartSum p3 = new PartSum(2001, 3000);
+3. Thread t1 = new Thread(p1);  Thread t2 = new Thread(p2);  Thread t3 = new Thread(p3);  start all three
+4. t1.join();  t2.join();  t3.join();
+5. System.out.println("Total: " + (p1.sum + p2.sum + p3.sum));   (4501500)
+Syntax: join() throws InterruptedException, so main needs throws InterruptedException.
+Main class: P2_6_2
+
+------------------------------------------------------------
+
+2.6.3  (pause at freeCodeCamp 1:05:35, after: Problems of using synchronised blocks)
+WAP to count the likes and views of a post from four threads for class PostStats using synchronized blocks on two separate lock objects.
+
+Logic: one shared lock blocks everything; separate lock objects let two unrelated counters change at the same time.
+1. class PostStats { static int likes, views;  static final Object likeLock = new Object();  static final Object viewLock = new Object();
+2.     static void like() { synchronized (likeLock) { likes++; } }   static void view() { synchronized (viewLock) { views++; } } }
+3. two threads call PostStats.like() 10000 times each; two threads call PostStats.view() 10000 times each
+4. start all four, join all four, then print likes and views (both 20000)
+Syntax: synchronized (lockObject) { ... } locks only that block, not the whole method.
+Main class: P2_6_3
+
+------------------------------------------------------------
+
+2.6.4  (pause at freeCodeCamp 1:26:31, after: Producer & Consumer using wait & notify)
+WAP to produce and consume numbers 1 to 10 for a shared Buffer using two threads, wait() and notify().
+
+Logic: the producer waits while the buffer is full, the consumer waits while it is empty; notify() wakes the other one.
+1. class Buffer { int value; boolean full;  final Object lock = new Object();
+2.     void put(int v) throws InterruptedException { synchronized (lock) { while (full) lock.wait(); value = v; full = true; lock.notify(); } }
+3.     int take() throws InterruptedException { synchronized (lock) { while (!full) lock.wait(); full = false; lock.notify(); return value; } } }
+4. producer thread: for i = 1 to 10 call buffer.put(i);   consumer thread: 10 times print buffer.take();   (both inside try-catch)
+Syntax: wait() and notify() are called on the lock object, inside synchronized (lock) { }.
+Main class: P2_6_4

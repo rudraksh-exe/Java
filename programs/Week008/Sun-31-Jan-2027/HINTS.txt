@@ -1,0 +1,20 @@
+HINTS for Sun-31-Jan-2027
+============================================================
+
+8.3.1  (Topic: OpenAPI specs and Swagger UI with springdoc)
+WAP to document and test all endpoints for a Spring Boot API using springdoc-openapi and Swagger UI.
+
+Logic: springdoc reads your controllers and builds API docs automatically.
+Dependency: org.springdoc:springdoc-openapi-starter-webmvc-ui
+@Operation(summary = "Get product by id") @ApiResponse(responseCode = "404", description = "Not found")
+Open http://localhost:8080/swagger-ui.html and try each endpoint.
+
+------------------------------------------------------------
+
+8.3.2  (Topic: Unit Testing JPA Repository)
+WAP to test finding customers by email and city for CustomerRepository using @DataJpaTest.
+
+Logic: @DataJpaTest starts only JPA + an in-memory DB, fast.
+@DataJpaTest class CustomerRepositoryTest { @Autowired CustomerRepository repo;
+ @Test void findByEmail(){ repo.save(new Customer("a@x.com","Pune")); assertThat(repo.findByEmail("a@x.com")).isPresent(); } }
+Add tests for findByCity count and delete.

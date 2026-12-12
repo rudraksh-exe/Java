@@ -1,0 +1,20 @@
+HINTS for Tue-01-Feb-2028
+============================================================
+
+61.2.1  (Topic: Abstract Factory Design Pattern)
+WAP to create light and dark buttons and checkboxes for UI themes using the Abstract Factory pattern.
+
+Logic: a factory of related objects; all parts match one theme.
+interface UIFactory { Button createButton(); Checkbox createCheckbox(); }
+class DarkThemeFactory implements UIFactory { public Button createButton(){ return new DarkButton(); } ... }
+UIFactory f = dark ? new DarkThemeFactory() : new LightThemeFactory(); f.createButton().render();
+
+------------------------------------------------------------
+
+61.2.2  (Topic: Builder Design Pattern)
+WAP to build different pizzas for class Pizza using the Builder pattern.
+
+Logic: builder sets optional fields step by step, then build() makes the object.
+class Pizza { private final String size; private final boolean cheese, olives; private Pizza(Builder b){ size=b.size; cheese=b.cheese; ... }
+ static class Builder { String size; boolean cheese, olives; Builder(String size){ this.size=size; } Builder cheese(boolean v){ cheese=v; return this; } Pizza build(){ return new Pizza(this); } } }
+new Pizza.Builder("Large").cheese(true).olives(true).build();

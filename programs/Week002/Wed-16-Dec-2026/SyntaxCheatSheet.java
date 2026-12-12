@@ -1,180 +1,99 @@
-// Syntax cheat sheet 2.3 (Wed 16 Dec 2026): Swing drag and drop, key bindings and 2D graphics.
-// Only syntax shown in the Bro Code Swing course up to 4:31:15. Run: java SyntaxCheatSheet.java 1   (the number picks a section)
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
+// Syntax cheat sheet 2.3 (Wed 16 Dec 2026): Sorting: Comparator and Comparable, forEach and why the Stream API, Stream API: filter, map, reduce.
+// Only syntax shown in the video segments of the day: Telusko 11:33:25–12:16:50.
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.*;
 
 class SyntaxCheatSheet2_3
 {
-    public static void main(String[] args)
+    public static void main(String[] args) throws InterruptedException
     {
-        int section = args.length > 0 ? Integer.parseInt(args[0]) : 1;
-        if (section == 2)
-        {
-            new Game();
-            return;
-        }
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        if (section == 1)
-        {
-            frame.setTitle("Drag and drop");
-            frame.add(new DragPanel());
-            frame.setSize(600, 600);
-        }
-        else
-        {
-            frame.setTitle("2D graphics");
-            frame.add(new MyPanel());
-            frame.pack();
-        }
-        frame.setLocationRelativeTo(null);                 // opens in the centre of the screen
-        frame.setVisible(true);
+        sorting();
+        forEachMethod();
+        streamApi();
     }
 
-    // 1. Drag and drop: MouseAdapter, MouseMotionAdapter, Point, paintComponent (3:45:12)
-    static class DragPanel extends JPanel
+    // 1. Sorting: Collections.sort, Comparator, Comparable (11:33:25)
+    static void sorting()
     {
-        ImageIcon image = new ImageIcon("image.png");      // image file in the folder you run from
-        Point imageCorner;
-        Point prevPt;
-
-        DragPanel()
+        List<Integer> nums = new ArrayList<Integer>();
+        nums.add(43);
+        nums.add(31);
+        nums.add(72);
+        nums.add(29);
+        Collections.sort(nums);                            // natural order
+        System.out.println(nums);
+        Comparator<Integer> com = new Comparator<Integer>()
         {
-            imageCorner = new Point(0, 0);
-            ClickListener clickListener = new ClickListener();
-            DragListener dragListener = new DragListener();
-            this.addMouseListener(clickListener);
-            this.addMouseMotionListener(dragListener);
-        }
-
-        public void paintComponent(Graphics g)
-        {
-            super.paintComponent(g);                       // clears the old frame first
-            image.paintIcon(this, g, (int) imageCorner.getX(), (int) imageCorner.getY());
-        }
-
-        private class ClickListener extends MouseAdapter   // adapter: override only the methods you need
-        {
-            public void mousePressed(MouseEvent e)
+            public int compare(Integer i, Integer j)
             {
-                prevPt = e.getPoint();
+                if (i % 10 > j % 10)
+                    return 1;                              // 1 means swap the two values
+                else
+                    return -1;
             }
-        }
-
-        private class DragListener extends MouseMotionAdapter
-        {
-            public void mouseDragged(MouseEvent e)
-            {
-                Point currentPt = e.getPoint();
-                imageCorner.translate((int) (currentPt.getX() - prevPt.getX()), (int) (currentPt.getY() - prevPt.getY()));   // move by the drag distance
-                prevPt = currentPt;
-                repaint();                                 // calls paintComponent() again
-            }
-        }
+        };
+        Collections.sort(nums, com);                       // sorted by last digit
+        System.out.println(nums);
+        List<Student> studs = new ArrayList<Student>();
+        studs.add(new Student(21, "Navin"));
+        studs.add(new Student(12, "John"));
+        studs.add(new Student(18, "Parul"));
+        Collections.sort(studs);                           // uses Student.compareTo()
+        System.out.println(studs);
+        Comparator<Student> byAgeDescending = (i, j) -> i.age < j.age ? 1 : -1;   // lambda comparator
+        Collections.sort(studs, byAgeDescending);
+        System.out.println(studs.get(0));
     }
 
-    // 2. Key bindings: InputMap, ActionMap, AbstractAction (3:59:29)
-    static class Game
+    // 2. forEach method (11:48:15)
+    static void forEachMethod()
     {
-        JFrame frame = new JFrame("KeyBinding Demo");
-        JLabel label = new JLabel();
-        Action upAction = new UpAction();
-        Action downAction = new DownAction();
-        Action leftAction = new LeftAction();
-        Action rightAction = new RightAction();
-
-        Game()
-        {
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(420, 420);
-            frame.setLayout(null);
-            label.setBackground(Color.red);
-            label.setBounds(100, 100, 100, 100);
-            label.setOpaque(true);
-            label.getInputMap().put(KeyStroke.getKeyStroke("UP"), "upAction");   // key -> action name
-            label.getActionMap().put("upAction", upAction);                      // action name -> code to run
-            label.getInputMap().put(KeyStroke.getKeyStroke("DOWN"), "downAction");
-            label.getActionMap().put("downAction", downAction);
-            label.getInputMap().put(KeyStroke.getKeyStroke('a'), "leftAction");  // a character key
-            label.getActionMap().put("leftAction", leftAction);
-            label.getInputMap().put(KeyStroke.getKeyStroke('d'), "rightAction");
-            label.getActionMap().put("rightAction", rightAction);
-            frame.add(label);
-            frame.setVisible(true);
-        }
-
-        class UpAction extends AbstractAction
-        {
-            @Override
-            public void actionPerformed(ActionEvent e)
-            {
-                label.setLocation(label.getX(), label.getY() - 10);
-            }
-        }
-
-        class DownAction extends AbstractAction
-        {
-            @Override
-            public void actionPerformed(ActionEvent e)
-            {
-                label.setLocation(label.getX(), label.getY() + 10);
-            }
-        }
-
-        class LeftAction extends AbstractAction
-        {
-            @Override
-            public void actionPerformed(ActionEvent e)
-            {
-                label.setLocation(label.getX() - 10, label.getY());
-            }
-        }
-
-        class RightAction extends AbstractAction
-        {
-            @Override
-            public void actionPerformed(ActionEvent e)
-            {
-                label.setLocation(label.getX() + 10, label.getY());
-            }
-        }
+        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);   // list straight from values
+        nums.forEach(n -> System.out.print(n + " "));     // lambda runs once for every element
+        System.out.println();
     }
 
-    // 3. 2D graphics: paint, Graphics2D, shapes, text, image (4:11:38)
-    static class MyPanel extends JPanel
+    // 3. Stream API: filter, map, reduce (11:59:50)
+    static void streamApi()
     {
-        Image image = new ImageIcon("image.png").getImage();
+        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
+        Stream<Integer> s1 = nums.stream();                // a stream can be used only once
+        Stream<Integer> s2 = s1.filter(n -> n % 2 == 0);   // keeps even numbers
+        Stream<Integer> s3 = s2.map(n -> n * 2);           // doubles each number
+        int result = s3.reduce(0, (c, e) -> c + e);        // adds all, starting from 0
+        System.out.println(result);
+        int oddSum = nums.stream().filter(n -> n % 2 == 1).map(n -> n * 2).reduce(0, (c, e) -> c + e);
+        System.out.println(oddSum);
+    }
 
-        MyPanel()
+    static class Student implements Comparable<Student>
+    {
+        int age;
+        String name;
+
+        public Student(int age, String name)
         {
-            this.setPreferredSize(new Dimension(500, 500));
+            this.age = age;
+            this.name = name;
         }
 
-        public void paint(Graphics g)                      // Swing calls this whenever the panel is drawn
+        public Student(String name)
         {
-            Graphics2D g2D = (Graphics2D) g;               // Graphics2D has more drawing methods
-            g2D.drawImage(image, 380, 380, null);
-            g2D.setPaint(Color.blue);
-            g2D.setStroke(new BasicStroke(5));             // line thickness
-            g2D.drawLine(0, 0, 500, 500);                  // x1, y1, x2, y2
-            g2D.setPaint(Color.pink);
-            g2D.drawRect(0, 0, 100, 200);                  // outline only
-            g2D.fillRect(0, 0, 100, 200);                  // filled
-            g2D.setPaint(Color.orange);
-            g2D.drawOval(0, 0, 100, 100);
-            g2D.fillOval(0, 0, 100, 100);
-            g2D.setPaint(Color.red);
-            g2D.drawArc(0, 0, 100, 100, 0, 180);           // start angle, arc angle
-            g2D.fillArc(0, 0, 100, 100, 0, 180);
-            int[] xPoints = {150, 250, 350};
-            int[] yPoints = {300, 150, 300};
-            g2D.setPaint(Color.yellow);
-            g2D.drawPolygon(xPoints, yPoints, 3);
-            g2D.fillPolygon(xPoints, yPoints, 3);
-            g2D.setPaint(Color.magenta);
-            g2D.setFont(new Font("Ink Free", Font.BOLD, 50));
-            g2D.drawString("U R A WINNER! :D", 50, 50);    // text, x, y of the baseline
+            this.name = name;                              // used by Student::new
+        }
+
+        public String toString()
+        {
+            return "Student [age=" + age + ", name=" + name + "]";
+        }
+
+        public int compareTo(Student that)
+        {
+            if (this.age > that.age)
+                return 1;
+            else
+                return -1;
         }
     }
 }

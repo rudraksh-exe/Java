@@ -1,8 +1,8 @@
 /*
- * 1.3.1  |  Sat 12 Dec 2026  |  pause at Telusko 11:33:25, after: Set and Map
+ * 1.3.1  |  Sat 12 Dec 2026  |  pause at Telusko 8:40:46, after: Enums
  *
- * WAP to store students' marks with their names and print every student and the distinct marks
- * in sorted order using HashMap (put, get, keySet) and a TreeSet with an Iterator.
+ * WAP to print a coffee menu and calculate the bill for 2 medium and 1 large coffee for enum
+ * CoffeeSize using an enum constructor, values(), ordinal() and switch.
  *
  * Main class: P1_3_1
  */

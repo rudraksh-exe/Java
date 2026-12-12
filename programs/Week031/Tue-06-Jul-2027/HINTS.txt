@@ -1,0 +1,10 @@
+HINTS for Tue-06-Jul-2027
+============================================================
+
+31.2.1  (Topic: Server-Sent Events and long/short polling)
+WAP to send the current time to the browser every second for a Spring Boot endpoint using Server-Sent Events (SseEmitter).
+
+Logic: SSE = server keeps the connection open and pushes text events.
+@GetMapping("/time-stream") SseEmitter stream(){ SseEmitter e = new SseEmitter(60_000L);
+ Executors.newSingleThreadScheduledExecutor().scheduleAtFixedRate(() -> { try { e.send(LocalTime.now().toString()); } catch(IOException ex){ e.complete(); } }, 0, 1, TimeUnit.SECONDS); return e; }
+Comment: SSE one-way server->client, WebSocket two-way, long polling = fallback.

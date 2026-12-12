@@ -1,6 +1,6 @@
 /*
- * 7.5.1  |  Fri 22 Jan 2027  |  Topic: Spring Security: default login, users in DB, BCrypt, CSRF, stateless config
+ * 7.5.1  |  Fri 22 Jan 2027  |  Topic: Spring Boot REST API
  *
- * WAP to log in users stored in PostgreSQL for a Product API using Spring Security,
- * UserDetailsService and BCrypt.
+ * WAP to get all students, get one student and add a student for a Student REST API using
+ * Spring Boot @RestController.
  */

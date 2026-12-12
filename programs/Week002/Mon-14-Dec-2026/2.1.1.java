@@ -1,8 +1,8 @@
 /*
- * 2.1.1  |  Mon 14 Dec 2026  |  pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor
+ * 2.1.1  |  Mon 14 Dec 2026  |  pause at Telusko 10:45:08, after: Thread priority, sleep, Runnable and lambda
  *
- * WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a
- * ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
+ * WAP to print the table of 5 and the table of 7 at the same time for class TableOfFive
+ * (extends Thread) and a Runnable lambda using start(), sleep() and setPriority().
  *
  * Main class: P2_1_1
  */

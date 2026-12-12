@@ -1,22 +1,11 @@
 HINTS for Sun-17-Jan-2027
 ============================================================
 
-6.7.1  (Topic: Spring framework: IoC, dependency injection, beans, autowiring, scopes)
-WAP to compare object creation for Car and Engine beans using Spring singleton and prototype scope.
+6.7.1  (Topic: REST APIs and web services: JSON, HTTP methods, status codes)
+WAP to add, update and delete books for a Book REST API using POST, PUT and DELETE methods with proper status codes.
 
-Logic: singleton = one object for the app; prototype = new object each time you ask.
-@Component class Car {}   @Component @Scope("prototype") class Engine {}
-ApplicationContext ctx = ...; Car c1 = ctx.getBean(Car.class), c2 = ctx.getBean(Car.class);
-System.out.println(c1 == c2);  // true   ; same for Engine -> false
-
-------------------------------------------------------------
-
-6.7.2  (Topic: Spring Boot REST API)
-WAP to get all students, get one student and add a student for a Student REST API using Spring Boot @RestController.
-
-Logic: @RestController returns JSON automatically.
-@RestController @RequestMapping("/students") class StudentController {
- List<Student> list = new ArrayList<>();
- @GetMapping List<Student> all(){ return list; }
- @GetMapping("/{id}") Student one(@PathVariable int id){ ... }
- @PostMapping Student add(@RequestBody Student s){ list.add(s); return s; } }
+Logic: each HTTP method has a meaning and a status code.
+@PostMapping("/books") ResponseEntity<Book> add(@RequestBody Book b) -> ResponseEntity.status(201).body(b)
+@PutMapping("/books/{id}") ... return ok or ResponseEntity.notFound().build()
+@DeleteMapping("/books/{id}") ... return ResponseEntity.noContent().build()   // 204
+Test with Postman, set Content-Type: application/json.

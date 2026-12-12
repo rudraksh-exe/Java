@@ -1,0 +1,20 @@
+HINTS for Sun-20-Jan-2030
+============================================================
+
+163.7.1  (Topic: LLD practice: splitwise)
+WAP to split expenses and show who owes whom for a group of friends using classes User, Group and Expense.
+
+Logic: track each person's net balance, then match biggest debtor with biggest creditor.
+Map<String, Double> balance; for each expense: payer += amount; each member -= share.
+Two PriorityQueues (creditors max-heap, debtors max-heap by amount owed); settle min(credit, debt) until empty.
+Split types: EQUAL = amount/n, EXACT = given amounts, PERCENT = amount * p / 100.
+
+------------------------------------------------------------
+
+163.7.2  (Topic: LLD practice: library management)
+WAP to issue and return books with late fine for a library using classes Book, Member and Library.
+
+Logic: Library holds books and rules; Member holds borrowed books.
+issueBook: if member.books.size() >= 3 or book.copies == 0 -> throw; else copies--, record issue date.
+returnBook: days = ChronoUnit.DAYS.between(issueDate, today); fine = max(0, days - 14) * 5; copies++.
+JUnit: test limit of 3, no copies, and fine for 20 days late = 30.
