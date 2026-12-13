@@ -1,6 +1,6 @@
 /*
- * 6.7.1  |  Sun 17 Jan 2027  |  Topic: REST APIs and web services: JSON, HTTP methods, status codes
+ * 6.7.1  |  Sun 17 Jan 2027  |  Topic: Spring Security: default login, users in DB, BCrypt, CSRF, stateless config
  *
- * WAP to add, update and delete books for a Book REST API using POST, PUT and DELETE methods
- * with proper status codes.
+ * WAP to log in users stored in PostgreSQL for a Product API using Spring Security,
+ * UserDetailsService and BCrypt.
  */

@@ -1,5 +1,5 @@
-// Syntax cheat sheet 2.1 (Mon 14 Dec 2026): Threads and multiple threads, Thread priority, sleep, Runnable and lambda, Race condition, synchronized, thread states.
-// Only syntax shown in the video segments of the day: Telusko 10:13:50–11:00:10.
+// Syntax cheat sheet 2.1 (Mon 14 Dec 2026): Errors, exceptions and try-catch, Multiple catch and exception hierarchy, throw and custom exceptions, throws (ducking exceptions), Start Here: install Python and VS Code, first file, Python Basics: variables, print, comments, Operators: arithmetic, comparison, logical, ternary, Strings: methods, indexes and slices.
+// Only syntax shown in the video segments of the day: Telusko 9:10:41–9:55:29; Dave Gray 0:00:00–1:10:48.
 import java.io.*;
 import java.util.*;
 
@@ -7,75 +7,53 @@ class SyntaxCheatSheet2_1
 {
     public static void main(String[] args) throws Exception
     {
-        threads();
+        exceptions();
     }
 
-    // 1. Threads: extends Thread, Runnable, lambda, sleep, priority, synchronized, join (10:13:50)
-    static void threads() throws InterruptedException
+    // 1. Exceptions: try-catch, multiple catch, throw, custom, throws (9:10:41)
+    static void exceptions()
     {
-        Hi t1 = new Hi();
-        Runnable hello = () ->
+        int i = 0;
+        int nums[] = new int[5];
+        try
         {
-            for (int i = 1; i <= 3; i++)
-            {
-                System.out.println("Hello");
-                try
-                {
-                    Thread.sleep(10);
-                }
-                catch (InterruptedException e)
-                {
-                    System.out.println(e);
-                }
-            }
-        };
-        Thread t2 = new Thread(hello);
-        t2.setPriority(Thread.MAX_PRIORITY);               // 1 to 10, only a suggestion
-        t1.start();
-        t2.start();
-        t1.join();                                         // main waits for t1 and t2
-        t2.join();
-        Counter c = new Counter();
-        Runnable inc = () ->
+            int j = 18 / i;
+            System.out.println(nums[5]);
+        }
+        catch (ArithmeticException e)
         {
-            for (int i = 1; i <= 1000; i++)
-                c.increment();
-        };
-        Thread a = new Thread(inc);
-        Thread b = new Thread(inc);
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println(c.count);                       // 2000 because increment() is synchronized
-    }
-
-    static class Hi extends Thread
-    {
-        public void run()
+            System.out.println("Cannot divide by zero " + e);
+        }
+        catch (ArrayIndexOutOfBoundsException e)
         {
-            for (int i = 1; i <= 3; i++)
-            {
-                System.out.println("Hi");
-                try
-                {
-                    Thread.sleep(10);
-                }
-                catch (InterruptedException e)
-                {
-                    System.out.println(e);
-                }
-            }
+            System.out.println("Stay in your limit " + e);
+        }
+        catch (Exception e)
+        {
+            System.out.println("Something went wrong " + e);
+        }
+        try
+        {
+            checkAge(15);
+        }
+        catch (AgeException e)
+        {
+            System.out.println(e);
         }
     }
 
-    static class Counter
+    static void checkAge(int age) throws AgeException     // throws: the caller must handle it
     {
-        int count;
+        if (age < 18)
+            throw new AgeException("Age must be 18 or more");
+        System.out.println("Allowed");
+    }
 
-        public synchronized void increment()
+    static class AgeException extends Exception
+    {
+        public AgeException(String message)
         {
-            count++;
+            super(message);                                // Exception's constructor stores the message
         }
     }
 }

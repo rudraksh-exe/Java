@@ -1,7 +1,7 @@
-// Syntax cheat sheet 4.5 (Fri 01 Jan 2027): JDBC: driver, connection, Statement, ResultSet.
-// Only syntax shown in the video segments of the day: Telusko 26:12:28–27:25:00.
+// Syntax cheat sheet 4.5 (Fri 01 Jan 2027): JDBC: execute, PreparedStatement, CRUD (continued), Adding New Table And Data Using Mockaroo, Calculating Min, Max & Average, Sum, Basics of Arithmetic Operators, Arithmetic Operators (ROUND), Alias, Coalesce, NULLIF, Timestamps And Dates Course, Adding And Subtracting With Dates, Extracting Fields From Timestamp, Age Function, What Are Primary Keys, Understanding Primary Keys, Adding Primary Key, Unique Constraints, Check Constraints, How to Delete Records, How to Update Records, On Conflict Do Nothing, Upsert, What Is A Relationship/Foreign Keys, Adding Relationship Between Tables, Updating Foreign Keys Columns, Inner Joins.
+// Only syntax shown in the video segments of the day: Telusko 28:09:13–28:39:36; freeCodeCamp 1:52:08–3:35:17.
 // Needs PostgreSQL running and its JDBC driver jar added to the project.
-// Create the table first in psql: CREATE TABLE student (id INT PRIMARY KEY, name VARCHAR(50), age INT, city VARCHAR(50));
+// Create the table first in psql: CREATE TABLE student (id INT PRIMARY KEY, name VARCHAR(50), marks INT);
 import java.sql.*;
 import java.util.Scanner;
 
@@ -12,31 +12,35 @@ class SyntaxCheatSheet4_5
         Class.forName("org.postgresql.Driver");            // load the driver class; the video's MySQL one is com.mysql.cj.jdbc.Driver
         String url = "jdbc:postgresql://localhost:5432/college";   // the video's MySQL form: jdbc:mysql://localhost:3306/college
         Connection connection = DriverManager.getConnection(url, "postgres", "your password");
-        statementDemo(connection);
-        resultSetDemo(connection);
+        preparedStatementDemo(connection);
         connection.close();                                // last step: close the connection
     }
 
-    // 1. Statement and executeUpdate for insert, update, delete (around 27:13:00)
-    static void statementDemo(Connection connection) throws Exception
+    // 1. PreparedStatement with ? placeholders (around 28:02:40)
+    static void preparedStatementDemo(Connection connection) throws Exception
     {
-        Statement statement = connection.createStatement();
-        statement.executeUpdate("delete from student");    // empties the table so the demo can run again
-        int rows = statement.executeUpdate("insert into student values (1, 'Navin', 21, 'Pune')");   // returns rows affected
-        System.out.println(rows + " row inserted");
-        rows = statement.executeUpdate("update student set age = 22 where id = 1");
-        System.out.println(rows + " row updated");
-        statement.close();
-    }
-
-    // 2. executeQuery and ResultSet (around 27:25:00)
-    static void resultSetDemo(Connection connection) throws Exception
-    {
-        Statement statement = connection.createStatement();
-        ResultSet resultSet = statement.executeQuery("select * from student");   // the rows come back in a ResultSet
-        while (resultSet.next())                           // moves to the next row; false after the last one
-            System.out.println(resultSet.getInt(1) + " " + resultSet.getString("name") + " " + resultSet.getInt("age"));   // by column number or column name
+        PreparedStatement insert = connection.prepareStatement("insert into student values (?, ?, ?, ?)");
+        insert.setInt(1, 2);                               // placeholder number, value
+        insert.setString(2, "Laxmi");
+        insert.setInt(3, 20);
+        insert.setString(4, "Thane");
+        System.out.println(insert.executeUpdate() + " row inserted");
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter the id to search: ");
+        int id = sc.nextInt();
+        PreparedStatement select = connection.prepareStatement("select * from student where id = ?");
+        select.setInt(1, id);
+        ResultSet resultSet = select.executeQuery();
+        if (resultSet.next())
+            System.out.println(resultSet.getInt(1) + " " + resultSet.getString(2) + " " + resultSet.getInt(3) + " " + resultSet.getString(4));
+        else
+            System.out.println("There is no record with id " + id);
+        PreparedStatement delete = connection.prepareStatement("delete from student where id = ?");
+        delete.setInt(1, id);
+        System.out.println(delete.executeUpdate() + " row deleted");
         resultSet.close();
-        statement.close();
+        insert.close();
+        select.close();
+        delete.close();
     }
 }

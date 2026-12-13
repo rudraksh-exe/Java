@@ -1,11 +1,24 @@
 HINTS for Thu-14-Jan-2027
 ============================================================
 
-6.4.1  (Topic: Servlets: Tomcat, web.xml, life cycle, doGet and doPost)
-WAP to accept name and email from a form for a servlet using doGet() and doPost().
+6.4.1  (Topic: Spring Boot REST API)
+WAP to get all students, get one student and add a student for a Student REST API using Spring Boot @RestController.
 
-Logic: GET shows the form, POST receives the data.
-@WebServlet("/register") class RegisterServlet extends HttpServlet {
- doGet: resp.getWriter().println("<form method='post'>Name <input name='name'> Email <input name='email'><button>Send</button></form>");
- doPost: String name = req.getParameter("name"); resp.getWriter().println("Thank you, " + name); }
-Comment: GET puts data in the URL, POST in the body.
+Logic: @RestController returns JSON automatically.
+@RestController @RequestMapping("/students") class StudentController {
+ List<Student> list = new ArrayList<>();
+ @GetMapping List<Student> all(){ return list; }
+ @GetMapping("/{id}") Student one(@PathVariable int id){ ... }
+ @PostMapping Student add(@RequestBody Student s){ list.add(s); return s; } }
+
+------------------------------------------------------------
+
+6.4.2  (Topic: Spring Data JPA)
+WAP to save and search products by category and price for entity Product using Spring Data JpaRepository.
+
+Logic: Spring writes SQL from the method name.
+@Entity class Product { @Id @GeneratedValue Long id; String name; double price; String category; }
+interface ProductRepository extends JpaRepository<Product, Long> {
+ List<Product> findByCategory(String category);
+ List<Product> findByPriceLessThan(double price); }
+Use a CommandLineRunner bean to save 5 products at startup.

@@ -1,5 +1,6 @@
 /*
- * 6.4.1  |  Thu 14 Jan 2027  |  Topic: Servlets: Tomcat, web.xml, life cycle, doGet and doPost
+ * 6.4.1  |  Thu 14 Jan 2027  |  Topic: Spring Boot REST API
  *
- * WAP to accept name and email from a form for a servlet using doGet() and doPost().
+ * WAP to get all students, get one student and add a student for a Student REST API using
+ * Spring Boot @RestController.
  */

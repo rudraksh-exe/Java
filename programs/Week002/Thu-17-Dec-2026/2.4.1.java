@@ -1,8 +1,8 @@
 /*
- * 2.4.1  |  Thu 17 Dec 2026  |  pause at Telusko 12:32:15, after: sorted and parallel streams
+ * 2.4.1  |  Thu 17 Dec 2026  |  pause at Telusko 11:53:15, after: Sorting: Comparator and Comparable
  *
- * WAP to fill a list with 10 random marks, print the even marks in sorted order and find the
- * sum of all marks doubled using Random, sorted(), parallelStream(), mapToInt() and sum().
+ * WAP to sort students by roll number and by marks (highest first) for class Learner using
+ * ArrayList, Comparable (compareTo), Comparator (compare) and Collections.sort().
  *
  * Main class: P2_4_1
  */

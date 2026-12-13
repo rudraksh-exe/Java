@@ -1,0 +1,5 @@
+/*
+ * 26.1.1  |  Mon 31 May 2027  |  Topic: Process Synchronization
+ *
+ * WAP to solve producer-consumer and dining philosophers for shared resources using Semaphore.
+ */

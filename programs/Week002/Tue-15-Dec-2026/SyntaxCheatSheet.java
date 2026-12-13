@@ -1,5 +1,5 @@
-// Syntax cheat sheet 2.2 (Tue 15 Dec 2026): Collection API, List and ArrayList, Set and Map.
-// Only syntax shown in the video segments of the day: Telusko 11:00:10–11:33:25.
+// Syntax cheat sheet 2.2 (Tue 15 Dec 2026): User input: BufferedReader, Scanner, try-with-resources, Threads and multiple threads, Thread priority, sleep, Runnable and lambda, Booleans and numbers: int, float, round, math, User input and control flow: if, else if, else.
+// Only syntax shown in the video segments of the day: Telusko 9:55:29–10:47:45; Dave Gray 1:10:48–1:42:15.
 import java.io.*;
 import java.util.*;
 
@@ -7,18 +7,23 @@ class SyntaxCheatSheet2_2
 {
     public static void main(String[] args) throws Exception
     {
-        collections();
+        if (args.length > 0)
+            userInput();
     }
 
-    // 1. Collection API, List, ArrayList, generics (11:00:10)
-    static void collections()
+    // 1. User input: System.in.read, BufferedReader, Scanner, try-with-resources (9:55:29)
+    static void userInput() throws IOException
     {
-        List<Integer> nums = new ArrayList<Integer>();     // <Integer>: only integers allowed
-        nums.add(6);
-        nums.add(5);
-        nums.add(8);
-        for (int n : nums)
-            System.out.print(n + " ");
-        System.out.println("| get(1) = " + nums.get(1) + ", indexOf(8) = " + nums.indexOf(8));
+        System.out.print("Enter a number: ");
+        try (BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)))   // closed by itself
+        {
+            int num = Integer.parseInt(bf.readLine());
+            System.out.println(num * 2);
+        }
+        finally
+        {
+            System.out.println("finally always runs");
+        }
+        // Scanner sc = new Scanner(System.in);  int n = sc.nextInt();   reads an int directly
     }
 }

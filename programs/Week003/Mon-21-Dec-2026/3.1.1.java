@@ -1,8 +1,8 @@
 /*
- * 3.1.1  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 2:41:45, after: Blocking Queue
+ * 3.1.1  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:26:31, after: Producer & Consumer using wait & notify
  *
- * WAP to pass 20 orders from a producer thread to a consumer thread through a queue of size 5
- * using ArrayBlockingQueue put() and take().
+ * WAP to produce and consume numbers 1 to 10 for a shared Buffer using two threads, wait() and
+ * notify().
  *
  * Main class: P3_1_1
  */

@@ -1,8 +1,8 @@
 /*
- * 3.3.2  |  Wed 23 Dec 2026  |  pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?
+ * 3.3.2  |  Wed 23 Dec 2026  |  pause at freeCodeCamp 3:09:44, after: Cyclic Barrier
  *
- * WAP to count 20,000 page visits from two threads correctly using AtomicInteger
- * incrementAndGet() and get().
+ * WAP to make three runner threads wait at the start line and start together using
+ * CyclicBarrier await() and a barrier action.
  *
  * Main class: P3_3_2
  */

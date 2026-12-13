@@ -1,0 +1,20 @@
+HINTS for Sun-13-Feb-2028
+============================================================
+
+62.7.1  (Topic: Monitoring Microservices using Prometheus and Grafana)
+WAP (code-along) to push the project you built while watching this course to GitHub with a README.
+
+Logic: git init (if needed), commit, create repo on GitHub, push.
+git add . ; git commit -m "code-along: <course name>" ; git remote add origin <url> ; git push -u origin main
+README: what it does, tech used, how to run.
+
+------------------------------------------------------------
+
+62.7.2  (Topic: Spring Boot + Kafka)
+WAP to send and receive orders for an order system using Spring Boot, Kafka producer and consumer.
+
+Logic: producer writes to a topic, consumer reads from it.
+kafkaTemplate.send("orders", order.getId(), order);
+@KafkaListener(topics = "orders", groupId = "order-group") void listen(Order o){ System.out.println(o); }
+application.yml: bootstrap-servers localhost:9092, JsonSerializer / JsonDeserializer.
+Run Kafka with docker compose (bitnami/kafka or apache/kafka image).

@@ -1,8 +1,8 @@
 /*
- * 3.1.2  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 2:54:38, after: Concurrent Map
+ * 3.1.2  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:42:18, after: Fixed Thread Pool Executor
  *
- * WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and
- * put(), computing a square only when it is not already in the cache.
+ * WAP to process 10 orders on 3 worker threads using ExecutorService,
+ * Executors.newFixedThreadPool(), execute() and shutdown().
  *
  * Main class: P3_1_2
  */

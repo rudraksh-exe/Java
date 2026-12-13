@@ -1,8 +1,8 @@
 /*
- * 4.1.2  |  Mon 28 Dec 2026  |  pause at Bro Code 4:48:33, after: 2D animations
+ * 4.1.2  |  Mon 28 Dec 2026  |  pause at Bro Code 1:19:45, after: GridLayout
  *
- * WAP to draw a ball that bounces off the edges of a panel using paint(), Graphics2D, Timer
- * and ActionListener.
+ * WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the
+ * centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
  *
  * Main class: P4_1_2
  */

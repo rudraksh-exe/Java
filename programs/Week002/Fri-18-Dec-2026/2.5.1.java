@@ -1,8 +1,8 @@
 /*
- * 2.5.1  |  Fri 18 Dec 2026  |  pause at Telusko 13:09:24, after: Sealed classes
+ * 2.5.1  |  Fri 18 Dec 2026  |  pause at Telusko 12:40:32, after: Parallel streams
  *
- * WAP to calculate the area of a circle and a square for sealed abstract class Shape that
- * permits only Circle and Square, using var for local variables.
+ * WAP to fill a list with 10 random marks, print the even marks in sorted order and find the
+ * sum of all marks doubled using Random, sorted(), parallelStream(), mapToInt() and sum().
  *
  * Main class: P2_5_1
  */

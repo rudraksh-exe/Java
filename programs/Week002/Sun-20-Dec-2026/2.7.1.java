@@ -1,8 +1,8 @@
 /*
- * 2.7.1  |  Sun 20 Dec 2026  |  pause at freeCodeCamp 1:42:18, after: Fixed Thread Pool Executor
+ * 2.7.1  |  Sun 20 Dec 2026  |  pause at freeCodeCamp 0:33:35, after: Join method in Java
  *
- * WAP to process 10 orders on 3 worker threads using ExecutorService,
- * Executors.newFixedThreadPool(), execute() and shutdown().
+ * WAP to add the numbers from 1 to 3000 using three threads that add 1000 numbers each, and
+ * print the total only after all of them finish, using join().
  *
  * Main class: P2_7_1
  */

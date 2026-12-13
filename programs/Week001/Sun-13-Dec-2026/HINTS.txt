@@ -1,0 +1,27 @@
+HINTS for Sun-13-Dec-2026
+============================================================
+
+1.3.1  (pause at Telusko 8:45:45, after: Enums)
+WAP to print a coffee menu and calculate the bill for 2 medium and 1 large coffee for enum CoffeeSize using an enum constructor, values(), ordinal() and switch.
+
+Logic: an enum is a fixed set of named constants; each constant is an object, so it can have a field, a constructor and methods.
+1. enum CoffeeSize { SMALL(100), MEDIUM(150), LARGE(200);
+2.     private int price;  private CoffeeSize(int price) { this.price = price; }  public int getPrice() { return price; } }
+3. menu: for (CoffeeSize c : CoffeeSize.values()) System.out.println((c.ordinal() + 1) + ". " + c + " Rs " + c.getPrice());
+4. int bill = 2 * CoffeeSize.MEDIUM.getPrice() + CoffeeSize.LARGE.getPrice();  System.out.println("Bill: " + bill);
+5. CoffeeSize s = CoffeeSize.LARGE;  switch (s) { case SMALL: System.out.println("Quick sip"); break; case MEDIUM: System.out.println("Regular cup"); break; case LARGE: System.out.println("Big cup"); break; }
+Syntax: inside switch write SMALL, not CoffeeSize.SMALL. The constants come first and end with ;
+Main class: P1_3_1
+
+------------------------------------------------------------
+
+1.3.2  (pause at Telusko 9:10:41, after: Lambda expressions · Types of interfaces)
+WAP to add, subtract, multiply and find max of two numbers for interface Operation using your own functional interface and lambda expressions.
+
+Logic: a functional interface has exactly one abstract method, so a lambda can implement it.
+1. @FunctionalInterface interface Operation { int apply(int a, int b); }
+2. first with an anonymous class:  Operation sub = new Operation() { public int apply(int a, int b) { return a - b; } };
+3. then lambdas:  Operation add = (a, b) -> a + b;   Operation mul = (a, b) -> a * b;   Operation max = (a, b) -> a > b ? a : b;
+4. System.out.println(add.apply(12, 5));   same for sub, mul and max
+Syntax: (parameters) -> expression returns the value by itself; with { } you write return yourself.
+Main class: P1_3_2

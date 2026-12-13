@@ -1,9 +1,8 @@
 /*
- * 2.4.2  |  Thu 17 Dec 2026  |  pause at Telusko 12:49:28, after: Optional, method and constructor references
+ * 2.4.2  |  Thu 17 Dec 2026  |  pause at Telusko 12:25:17, after: Stream API: filter, map, reduce, sorted
  *
- * WAP to find the first name containing 'x', print all names in upper case and create Member
- * objects from the names using Optional, orElse(), method references and a constructor
- * reference.
+ * WAP to find the sum of squares of the even numbers in a list using forEach(), stream(),
+ * filter(), map() and reduce().
  *
  * Main class: P2_4_2
  */

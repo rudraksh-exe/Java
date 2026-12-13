@@ -1,8 +1,8 @@
 /*
- * 2.2.2  |  Tue 15 Dec 2026  |  pause at Telusko 11:33:25, after: Set and Map
+ * 2.2.2  |  Tue 15 Dec 2026  |  pause at Telusko 10:47:45, after: Thread priority, sleep, Runnable and lambda
  *
- * WAP to store students' marks with their names and print every student and the distinct marks
- * in sorted order using HashMap (put, get, keySet) and a TreeSet with an Iterator.
+ * WAP to print the table of 5 and the table of 7 at the same time for class TableOfFive
+ * (extends Thread) and a Runnable lambda using start(), sleep() and setPriority().
  *
  * Main class: P2_2_2
  */

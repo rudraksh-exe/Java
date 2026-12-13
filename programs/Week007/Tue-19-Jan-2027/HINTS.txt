@@ -1,10 +1,20 @@
 HINTS for Tue-19-Jan-2027
 ============================================================
 
-7.2.1  (Topic: ORM and Hibernate: entity, session, save, fetch, mapping)
-WAP to load a department and its employees for Department and Employee entities using Hibernate eager and lazy fetching.
+7.2.1  (Topic: OpenAPI specs and Swagger UI with springdoc)
+WAP to document and test all endpoints for a Spring Boot API using springdoc-openapi and Swagger UI.
 
-Logic: EAGER loads children with parent; LAZY loads them only when you touch them.
-@OneToMany(mappedBy = "department", fetch = FetchType.LAZY) List<Employee> employees;
-@ManyToOne Department department;   (in Employee)
-hibernate.show_sql=true -> count SELECTs. Calling dept.getEmployees().size() triggers the lazy SELECT.
+Logic: springdoc reads your controllers and builds API docs automatically.
+Dependency: org.springdoc:springdoc-openapi-starter-webmvc-ui
+@Operation(summary = "Get product by id") @ApiResponse(responseCode = "404", description = "Not found")
+Open http://localhost:8080/swagger-ui.html and try each endpoint.
+
+------------------------------------------------------------
+
+7.2.2  (Topic: Unit Testing JPA Repository)
+WAP to test finding customers by email and city for CustomerRepository using @DataJpaTest.
+
+Logic: @DataJpaTest starts only JPA + an in-memory DB, fast.
+@DataJpaTest class CustomerRepositoryTest { @Autowired CustomerRepository repo;
+ @Test void findByEmail(){ repo.save(new Customer("a@x.com","Pune")); assertThat(repo.findByEmail("a@x.com")).isPresent(); } }
+Add tests for findByCity count and delete.

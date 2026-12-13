@@ -1,99 +1,94 @@
-// Syntax cheat sheet 2.3 (Wed 16 Dec 2026): Sorting: Comparator and Comparable, forEach and why the Stream API, Stream API: filter, map, reduce.
-// Only syntax shown in the video segments of the day: Telusko 11:33:25–12:16:50.
+// Syntax cheat sheet 2.3 (Wed 16 Dec 2026): Race condition, synchronized, thread states, Collection API, List and ArrayList, Set and Map, Lists, Tuples, Dictionaries.
+// Only syntax shown in the video segments of the day: Telusko 10:47:45–11:37:32; Dave Gray 1:42:15–2:32:55.
+import java.io.*;
 import java.util.*;
-import java.util.concurrent.*;
-import java.util.stream.*;
 
 class SyntaxCheatSheet2_3
 {
-    public static void main(String[] args) throws InterruptedException
+    public static void main(String[] args) throws Exception
     {
-        sorting();
-        forEachMethod();
-        streamApi();
+        threads();
+        collections();
     }
 
-    // 1. Sorting: Collections.sort, Comparator, Comparable (11:33:25)
-    static void sorting()
+    // 1. Threads: extends Thread, Runnable, lambda, sleep, priority, synchronized, join (10:15:25)
+    static void threads() throws InterruptedException
     {
-        List<Integer> nums = new ArrayList<Integer>();
-        nums.add(43);
-        nums.add(31);
-        nums.add(72);
-        nums.add(29);
-        Collections.sort(nums);                            // natural order
-        System.out.println(nums);
-        Comparator<Integer> com = new Comparator<Integer>()
+        Hi t1 = new Hi();
+        Runnable hello = () ->
         {
-            public int compare(Integer i, Integer j)
+            for (int i = 1; i <= 3; i++)
             {
-                if (i % 10 > j % 10)
-                    return 1;                              // 1 means swap the two values
-                else
-                    return -1;
+                System.out.println("Hello");
+                try
+                {
+                    Thread.sleep(10);
+                }
+                catch (InterruptedException e)
+                {
+                    System.out.println(e);
+                }
             }
         };
-        Collections.sort(nums, com);                       // sorted by last digit
-        System.out.println(nums);
-        List<Student> studs = new ArrayList<Student>();
-        studs.add(new Student(21, "Navin"));
-        studs.add(new Student(12, "John"));
-        studs.add(new Student(18, "Parul"));
-        Collections.sort(studs);                           // uses Student.compareTo()
-        System.out.println(studs);
-        Comparator<Student> byAgeDescending = (i, j) -> i.age < j.age ? 1 : -1;   // lambda comparator
-        Collections.sort(studs, byAgeDescending);
-        System.out.println(studs.get(0));
+        Thread t2 = new Thread(hello);
+        t2.setPriority(Thread.MAX_PRIORITY);               // 1 to 10, only a suggestion
+        t1.start();
+        t2.start();
+        t1.join();                                         // main waits for t1 and t2
+        t2.join();
+        Counter c = new Counter();
+        Runnable inc = () ->
+        {
+            for (int i = 1; i <= 1000; i++)
+                c.increment();
+        };
+        Thread a = new Thread(inc);
+        Thread b = new Thread(inc);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println(c.count);                       // 2000 because increment() is synchronized
     }
 
-    // 2. forEach method (11:48:15)
-    static void forEachMethod()
+    // 2. Collection API, List, ArrayList, generics (11:05:55)
+    static void collections()
     {
-        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);   // list straight from values
-        nums.forEach(n -> System.out.print(n + " "));     // lambda runs once for every element
-        System.out.println();
+        List<Integer> nums = new ArrayList<Integer>();     // <Integer>: only integers allowed
+        nums.add(6);
+        nums.add(5);
+        nums.add(8);
+        for (int n : nums)
+            System.out.print(n + " ");
+        System.out.println("| get(1) = " + nums.get(1) + ", indexOf(8) = " + nums.indexOf(8));
     }
 
-    // 3. Stream API: filter, map, reduce (11:59:50)
-    static void streamApi()
+    static class Hi extends Thread
     {
-        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
-        Stream<Integer> s1 = nums.stream();                // a stream can be used only once
-        Stream<Integer> s2 = s1.filter(n -> n % 2 == 0);   // keeps even numbers
-        Stream<Integer> s3 = s2.map(n -> n * 2);           // doubles each number
-        int result = s3.reduce(0, (c, e) -> c + e);        // adds all, starting from 0
-        System.out.println(result);
-        int oddSum = nums.stream().filter(n -> n % 2 == 1).map(n -> n * 2).reduce(0, (c, e) -> c + e);
-        System.out.println(oddSum);
+        public void run()
+        {
+            for (int i = 1; i <= 3; i++)
+            {
+                System.out.println("Hi");
+                try
+                {
+                    Thread.sleep(10);
+                }
+                catch (InterruptedException e)
+                {
+                    System.out.println(e);
+                }
+            }
+        }
     }
 
-    static class Student implements Comparable<Student>
+    static class Counter
     {
-        int age;
-        String name;
+        int count;
 
-        public Student(int age, String name)
+        public synchronized void increment()
         {
-            this.age = age;
-            this.name = name;
-        }
-
-        public Student(String name)
-        {
-            this.name = name;                              // used by Student::new
-        }
-
-        public String toString()
-        {
-            return "Student [age=" + age + ", name=" + name + "]";
-        }
-
-        public int compareTo(Student that)
-        {
-            if (this.age > that.age)
-                return 1;
-            else
-                return -1;
+            count++;
         }
     }
 }

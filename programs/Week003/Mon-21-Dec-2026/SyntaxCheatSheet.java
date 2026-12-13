@@ -1,34 +1,29 @@
-// Syntax cheat sheet 3.1 (Mon 21 Dec 2026): Blocking Queue, Concurrent Map, Cyclic Barrier.
-// Only syntax shown in the video segments of the day: freeCodeCamp 2:27:51–3:09:44.
+// Syntax cheat sheet 3.1 (Mon 21 Dec 2026): Producer & Consumer using wait & notify, Introducing Executor Service, Single Thread Executor, Fixed Thread Pool Executor, Cached Thread Pool Executor, Scheduled Thread Pool Executor, Lambda and higher-order functions: map, filter, reduce, Classes and objects: init, methods, inheritance, super.
+// Only syntax shown in the video segments of the day: freeCodeCamp 1:14:58–1:55:00; Dave Gray 5:32:43–6:12:28.
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.*;
-import java.util.concurrent.locks.*;
+import java.util.stream.*;
 
 class SyntaxCheatSheet3_1
 {
-    public static void main(String[] args) throws Exception
+    public static void main(String[] args) throws InterruptedException
     {
-        blockingQueue();
-        concurrentMap();
-        cyclicBarrier();
+        producerConsumer();
+        singleThreadExecutor();
+        fixedThreadPool();
     }
 
-    static final Map<String, String> cache = new ConcurrentHashMap<String, String>();
+    static final Object lock = new Object();
 
-    // 1. BlockingQueue: put, take, offer, poll, peek (2:27:51)
-    static void blockingQueue() throws InterruptedException
+    // 1. Producer and consumer with wait and notify (1:14:58)
+    static void producerConsumer() throws InterruptedException
     {
-        BlockingQueue<Integer> taskQueue = new ArrayBlockingQueue<Integer>(2);   // holds at most 2
+        Worker worker = new Worker(2, 0);                  // container holds at most 2 numbers
         Thread producer = new Thread(() ->
         {
             try
             {
-                for (int i = 1; i <= 4; i++)
-                {
-                    taskQueue.put(i);                      // waits while the queue is full
-                    System.out.println("Task produced: " + i);
-                }
+                worker.produce();
             }
             catch (InterruptedException e)
             {
@@ -39,12 +34,7 @@ class SyntaxCheatSheet3_1
         {
             try
             {
-                for (int i = 1; i <= 4; i++)
-                {
-                    int task = taskQueue.take();           // waits while the queue is empty
-                    System.out.println("Task consumed: " + task);
-                    Thread.sleep(50);
-                }
+                worker.consume();
             }
             catch (InterruptedException e)
             {
@@ -55,52 +45,88 @@ class SyntaxCheatSheet3_1
         consumer.start();
         producer.join();
         consumer.join();
-        System.out.println(taskQueue.offer(7) + " " + taskQueue.peek() + " " + taskQueue.poll() + " " + taskQueue.poll());   // never wait
     }
 
-    // 2. ConcurrentHashMap as a cache (2:41:45)
-    static String compute(String key)
+    // 2. ExecutorService: single thread executor (1:30:20)
+    static void singleThreadExecutor()
     {
-        return key + "-value";                             // stands for slow work
-    }
-
-    static String getCachedValue(String key)
-    {
-        String value = cache.get(key);
-        if (value == null)                                 // not cached yet
+        try (ExecutorService service = Executors.newSingleThreadExecutor())   // closed by itself after the tasks
         {
-            value = compute(key);
-            cache.put(key, value);
+            for (int i = 0; i < 3; i++)
+                service.execute(new Task(i));              // tasks run one after another on one thread
         }
-        return value;
+        // without try-with-resources: call service.shutdown(); when done
     }
 
-    static void concurrentMap() throws InterruptedException
+    // 3. Fixed thread pool (1:36:32)
+    static void fixedThreadPool()
     {
-        Thread[] threads = new Thread[3];
-        for (int i = 0; i < 3; i++)
+        try (ExecutorService service = Executors.newFixedThreadPool(2))   // 2 threads share all the tasks
         {
-            String key = "key" + (i % 2);
-            threads[i] = new Thread(() -> System.out.println(key + " -> " + getCachedValue(key)));
-            threads[i].start();
+            for (int i = 0; i < 5; i++)
+                service.execute(new Task(i));
         }
-        for (int i = 0; i < 3; i++)
-            threads[i].join();
     }
 
-    // 3. CyclicBarrier (2:54:38)
-    static void cyclicBarrier() throws InterruptedException
+    static class Worker
     {
-        int groupSize = 3;
-        CyclicBarrier barrier = new CyclicBarrier(groupSize, () -> System.out.println("All tourists arrived, next stage"));   // runs once all arrive
-        Thread[] tourists = new Thread[groupSize];
-        for (int i = 0; i < groupSize; i++)
+        private int sequence = 0;
+        private final int top;
+        private final int bottom;
+        private final List<Integer> container;
+        private final Object lock = new Object();
+
+        public Worker(int top, int bottom)
         {
-            tourists[i] = new Thread(new Tourist(i, barrier));
-            tourists[i].start();
+            this.top = top;
+            this.bottom = bottom;
+            this.container = new ArrayList<Integer>();
         }
-        for (int i = 0; i < groupSize; i++)
-            tourists[i].join();
+
+        public void produce() throws InterruptedException
+        {
+            synchronized (lock)
+            {
+                while (sequence < 6)                       // the course uses while (true)
+                {
+                    if (container.size() == top)
+                    {
+                        System.out.println("Container full, waiting for items to be removed");
+                        lock.wait();
+                    }
+                    else
+                    {
+                        System.out.println(sequence + " added to the container");
+                        container.add(sequence++);
+                        lock.notify();
+                    }
+                    Thread.sleep(50);
+                }
+            }
+        }
+
+        public void consume() throws InterruptedException
+        {
+            synchronized (lock)
+            {
+                int consumed = 0;
+                while (consumed < 6)
+                {
+                    if (container.size() == bottom)
+                    {
+                        System.out.println("Container empty, waiting for items to be added");
+                        lock.wait();
+                    }
+                    else
+                    {
+                        System.out.println(container.remove(0) + " removed from the container");
+                        consumed++;
+                        lock.notify();
+                    }
+                    Thread.sleep(50);
+                }
+            }
+        }
     }
 
     static class Task implements Runnable
@@ -122,34 +148,7 @@ class SyntaxCheatSheet3_1
             }
             catch (InterruptedException e)
             {
-                throw new RuntimeException(e);
-            }
-        }
-    }
-
-    static class Tourist implements Runnable
-    {
-        private final int touristId;
-        private final CyclicBarrier barrier;
-
-        public Tourist(int touristId, CyclicBarrier barrier)
-        {
-            this.touristId = touristId;
-            this.barrier = barrier;
-        }
-
-        @Override
-        public void run()
-        {
-            try
-            {
-                Thread.sleep(touristId * 100);
-                System.out.println("Tourist " + touristId + " arrived");
-                barrier.await();                           // waits for the whole group; then the barrier resets
-            }
-            catch (InterruptedException | BrokenBarrierException e)
-            {
-                throw new RuntimeException(e);
+                throw new RuntimeException(e);             // wraps the checked exception
             }
         }
     }

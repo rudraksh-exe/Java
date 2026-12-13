@@ -1,8 +1,8 @@
 /*
- * 3.1.3  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 3:09:44, after: Cyclic Barrier
+ * 3.1.3  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor
  *
- * WAP to make three runner threads wait at the start line and start together using
- * CyclicBarrier await() and a barrier action.
+ * WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a
+ * ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
  *
  * Main class: P3_1_3
  */

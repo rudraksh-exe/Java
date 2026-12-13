@@ -1,8 +1,8 @@
 /*
- * 3.4.1  |  Thu 24 Dec 2026  |  pause at freeCodeCamp 5:19:37, after: What is Mutex?
+ * 3.4.1  |  Thu 24 Dec 2026  |  pause at freeCodeCamp 4:09:31, after: Reentrant Locks
  *
- * WAP to let only 3 of 10 users download at the same time using Semaphore acquire() and
- * release() with a cached thread pool.
+ * WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two
+ * Conditions (await and signal) and unlock() in finally.
  *
  * Main class: P3_4_1
  */

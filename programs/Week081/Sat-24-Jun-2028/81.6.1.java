@@ -1,6 +1,6 @@
 /*
- * 81.6.1  |  Sat 24 Jun 2028  |  Topic: Tactical DDD: repositories, domain events, modules
+ * 81.6.1  |  Sat 24 Jun 2028  |  Topic: Jenkins
  *
- * WAP (design) to map P3's contexts and their events for Catalog, Stock, Orders and Payments
- * using DDD bounded contexts.
+ * WAP (pipeline) to build, test and package a Maven project for Jenkins using a declarative
+ * Jenkinsfile.
  */

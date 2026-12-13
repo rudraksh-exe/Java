@@ -1,0 +1,19 @@
+HINTS for Mon-15-Jan-2029
+============================================================
+
+111.1.1  (Topic: LLD practice: BookMyShow)
+WAP to book movie seats without double booking for BookMyShow using classes Show, Seat, Booking and locking.
+
+Logic: two users must not get the same seat; lock while checking and booking.
+class Show { Map<String, Seat> seats; synchronized boolean book(List<String> ids, User u){ if any seat booked -> false; mark all booked; return true; } }
+Test: two threads call book(["A1"]) at the same time with a CountDownLatch; exactly one returns true.
+
+------------------------------------------------------------
+
+111.1.2  (Topic: LLD practice: logger)
+WAP to print log messages by level for a logger using console and file appenders.
+
+Logic: messages below the logger's level are ignored; each appender writes somewhere.
+enum Level { DEBUG, INFO, WARN, ERROR }  if(msgLevel.ordinal() >= loggerLevel.ordinal()) for(Appender a : appenders) a.append(msg);
+interface Appender { void append(String msg); }  ConsoleAppender prints; FileAppender uses Files.writeString(path, msg + "\n", CREATE, APPEND).
+Format: "[2026-12-10 10:00:00] INFO  message".

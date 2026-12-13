@@ -1,27 +1,26 @@
 HINTS for Tue-15-Dec-2026
 ============================================================
 
-2.2.1  (pause at Telusko 11:18:20, after: Collection API, List and ArrayList)
-WAP to store the marks of 5 students and find the highest marks and its position for an ArrayList<Integer> using add(), get(), indexOf() and an enhanced for loop.
+2.2.1  (pause at Telusko 10:15:25, after: User input: BufferedReader, Scanner, try-with-resources)
+WAP to read the marks of 5 subjects from the keyboard and print the total and percentage using BufferedReader, readLine(), Integer.parseInt() and try-with-resources.
 
-Logic: an ArrayList grows by itself and keeps the order you add in; the generic type <Integer> lets it hold only integers.
-1. import java.util.*;   List<Integer> marks = new ArrayList<Integer>();
-2. marks.add(72);  marks.add(88);  marks.add(65);  marks.add(91);  marks.add(79);
-3. int highest = marks.get(0);  for (int m : marks) { if (m > highest) highest = m; }
-4. System.out.println("Highest: " + highest + " at position " + marks.indexOf(highest));
-5. System.out.println("Third student: " + marks.get(2));
-Syntax: a collection stores objects, so the int values are auto-boxed into Integer.
+Logic: readLine() gives the typed line as a String; Integer.parseInt() turns it into an int. try-with-resources closes the reader for you.
+1. import java.io.*;   public static void main(String[] args) throws IOException
+2. try (BufferedReader br = new BufferedReader(new InputStreamReader(System.in))) {
+3.     int total = 0;  for (int i = 1; i <= 5; i++) { System.out.print("Marks " + i + ": "); total = total + Integer.parseInt(br.readLine()); }
+4.     System.out.println("Total: " + total + " Percentage: " + total / 5.0); }
+Syntax: the Scanner way (also taught): import java.util.Scanner;  Scanner sc = new Scanner(System.in);  int m = sc.nextInt();
 Main class: P2_2_1
 
 ------------------------------------------------------------
 
-2.2.2  (pause at Telusko 11:33:25, after: Set and Map)
-WAP to store students' marks with their names and print every student and the distinct marks in sorted order using HashMap (put, get, keySet) and a TreeSet with an Iterator.
+2.2.2  (pause at Telusko 10:47:45, after: Thread priority, sleep, Runnable and lambda)
+WAP to print the table of 5 and the table of 7 at the same time for class TableOfFive (extends Thread) and a Runnable lambda using start(), sleep() and setPriority().
 
-Logic: a Map stores key -> value pairs; a Set keeps only unique values; a TreeSet also keeps them sorted.
-1. import java.util.*;   Map<String, Integer> marks = new HashMap<String, Integer>();   Set<Integer> distinct = new TreeSet<Integer>();
-2. marks.put("Riya", 88);  distinct.add(88);   do the same for 4 more students (give two of them the same marks)
-3. for (String name : marks.keySet()) System.out.println(name + " : " + marks.get(name));
-4. Iterator<Integer> values = distinct.iterator();  while (values.hasNext()) System.out.println(values.next());
-Syntax: HashMap and HashSet keep no order; TreeSet keeps sorted order; put() with an existing key replaces its value.
+Logic: start() creates a new thread that runs run(); two started threads run at the same time.
+1. class TableOfFive extends Thread { public void run() { for (int i = 1; i <= 10; i++) { System.out.println("5 x " + i + " = " + (5 * i)); try { Thread.sleep(100); } catch (InterruptedException e) { System.out.println(e); } } } }
+2. Runnable tableOfSeven = () -> { for (int i = 1; i <= 10; i++) { System.out.println("7 x " + i + " = " + (7 * i)); try { Thread.sleep(100); } catch (InterruptedException e) { System.out.println(e); } } };
+3. Thread t1 = new TableOfFive();  Thread t2 = new Thread(tableOfSeven);  t2.setPriority(Thread.MAX_PRIORITY);
+4. t1.start();  t2.start();
+Syntax: priority goes from 1 to 10 (default 5) and is only a suggestion to the scheduler.
 Main class: P2_2_2

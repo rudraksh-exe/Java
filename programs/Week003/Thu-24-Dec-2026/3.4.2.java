@@ -1,8 +1,8 @@
 /*
- * 3.4.2  |  Thu 24 Dec 2026  |  pause at freeCodeCamp 5:53:14, after: What is ForkJoinPool
+ * 3.4.2  |  Thu 24 Dec 2026  |  pause at freeCodeCamp 4:21:19, after: Read Write Locks
  *
- * WAP to count the even numbers in an array of 10,000 random numbers by splitting it into
- * halves using ForkJoinPool, RecursiveTask, fork(), join() and invoke().
+ * WAP to let three reader threads read a product price while one writer thread changes it
+ * using ReentrantReadWriteLock readLock() and writeLock().
  *
  * Main class: P3_4_2
  */

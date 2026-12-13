@@ -1,5 +1,5 @@
-// Syntax cheat sheet 2.4 (Thu 17 Dec 2026): sorted and parallel streams, Optional, method and constructor references.
-// Only syntax shown in the video segments of the day: Telusko 12:16:50–12:49:28.
+// Syntax cheat sheet 2.4 (Thu 17 Dec 2026): Sorting: Comparator and Comparable, forEach and why the Stream API, Stream API: filter, map, reduce, sorted, Sets, Loops: while, for, range, break, continue.
+// Only syntax shown in the video segments of the day: Telusko 11:37:32–12:25:17; Dave Gray 2:32:55–3:05:48.
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.*;
@@ -8,41 +8,63 @@ class SyntaxCheatSheet2_4
 {
     public static void main(String[] args) throws InterruptedException
     {
-        sortedAndParallel();
-        optionalAndReferences();
+        sorting();
+        forEachMethod();
+        streamApi();
     }
 
-    // 1. sorted and parallel streams (12:16:50)
-    static void sortedAndParallel()
+    // 1. Sorting: Collections.sort, Comparator, Comparable (11:37:32)
+    static void sorting()
+    {
+        List<Integer> nums = new ArrayList<Integer>();
+        nums.add(43);
+        nums.add(31);
+        nums.add(72);
+        nums.add(29);
+        Collections.sort(nums);                            // natural order
+        System.out.println(nums);
+        Comparator<Integer> com = new Comparator<Integer>()
+        {
+            public int compare(Integer i, Integer j)
+            {
+                if (i % 10 > j % 10)
+                    return 1;                              // 1 means swap the two values
+                else
+                    return -1;
+            }
+        };
+        Collections.sort(nums, com);                       // sorted by last digit
+        System.out.println(nums);
+        List<Student> studs = new ArrayList<Student>();
+        studs.add(new Student(21, "Navin"));
+        studs.add(new Student(12, "John"));
+        studs.add(new Student(18, "Parul"));
+        Collections.sort(studs);                           // uses Student.compareTo()
+        System.out.println(studs);
+        Comparator<Student> byAgeDescending = (i, j) -> i.age < j.age ? 1 : -1;   // lambda comparator
+        Collections.sort(studs, byAgeDescending);
+        System.out.println(studs.get(0));
+    }
+
+    // 2. forEach method (11:53:15)
+    static void forEachMethod()
+    {
+        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);   // list straight from values
+        nums.forEach(n -> System.out.print(n + " "));     // lambda runs once for every element
+        System.out.println();
+    }
+
+    // 3. Stream API: filter, map, reduce (12:05:01)
+    static void streamApi()
     {
         List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
-        Stream<Integer> sortedValues = nums.stream().filter(n -> n % 2 == 0).sorted();
-        sortedValues.forEach(n -> System.out.print(n + " "));
-        System.out.println();
-        int size = 10000;
-        List<Integer> values = new ArrayList<Integer>();
-        Random ran = new Random();
-        for (int i = 1; i <= size; i++)
-            values.add(ran.nextInt(100));                  // random number 0 to 99
-        long startSeq = System.currentTimeMillis();
-        int sum1 = values.stream().map(i -> i * 2).mapToInt(i -> i).sum();
-        long endSeq = System.currentTimeMillis();
-        long startPara = System.currentTimeMillis();
-        int sum2 = values.parallelStream().map(i -> i * 2).mapToInt(i -> i).sum();   // work split across threads
-        long endPara = System.currentTimeMillis();
-        System.out.println(sum1 + " " + sum2 + " | seq " + (endSeq - startSeq) + " ms, parallel " + (endPara - startPara) + " ms");
-    }
-
-    // 2. Optional, method reference, constructor reference (12:32:15)
-    static void optionalAndReferences()
-    {
-        List<String> names = Arrays.asList("Navin", "Laxmi", "John", "Kishor");
-        Optional<String> name = names.stream().filter(str -> str.contains("x")).findFirst();
-        System.out.println(name.orElse("Not found"));      // default value when nothing matches
-        List<String> upperNames = names.stream().map(String::toUpperCase).toList();   // method reference
-        upperNames.forEach(System.out::println);
-        List<Student> studs = names.stream().map(Student::new).toList();             // constructor reference
-        System.out.println(studs);
+        Stream<Integer> s1 = nums.stream();                // a stream can be used only once
+        Stream<Integer> s2 = s1.filter(n -> n % 2 == 0);   // keeps even numbers
+        Stream<Integer> s3 = s2.map(n -> n * 2);           // doubles each number
+        int result = s3.reduce(0, (c, e) -> c + e);        // adds all, starting from 0
+        System.out.println(result);
+        int oddSum = nums.stream().filter(n -> n % 2 == 1).map(n -> n * 2).reduce(0, (c, e) -> c + e);
+        System.out.println(oddSum);
     }
 
     static class Student implements Comparable<Student>

@@ -1,8 +1,9 @@
 /*
- * 2.6.1  |  Sat 19 Dec 2026  |  pause at freeCodeCamp 0:25:46, after: Difference between two approaches of creating threads
+ * 2.6.1  |  Sat 19 Dec 2026  |  pause at Telusko 13:32:51, after: Records
  *
- * WAP to show three files downloading at the same time for class FileDownload (implements
- * Runnable), class VideoDownload (extends Thread) and a Runnable lambda.
+ * WAP to store and compare students' details for record Student(int rollNo, String name, int
+ * marks) using a compact constructor that rejects marks above 100, accessor methods and
+ * equals().
  *
  * Main class: P2_6_1
  */

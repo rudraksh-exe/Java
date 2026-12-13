@@ -1,0 +1,20 @@
+HINTS for Wed-20-Jan-2027
+============================================================
+
+7.3.1  (Topic: Setup Testcontainers and add DataJpaTest)
+WAP to run repository tests on real PostgreSQL for CustomerRepository using Testcontainers.
+
+Logic: test on the same DB as production by starting PostgreSQL in Docker during the test.
+@Testcontainers @DataJpaTest @AutoConfigureTestDatabase(replace = NONE)
+@Container @ServiceConnection static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:16");
+Docker must be running.
+
+------------------------------------------------------------
+
+7.3.2  (Topic: Mockito Overview and perform mocking Repository on Service)
+WAP to test customer registration for CustomerService using Mockito to mock the repository.
+
+Logic: mock = fake repository so you test only the service logic.
+@ExtendWith(MockitoExtension.class) class CustomerServiceTest { @Mock CustomerRepository repo; @InjectMocks CustomerService service;
+ when(repo.existsByEmail("a@x.com")).thenReturn(true); assertThrows(DuplicateEmailException.class, () -> service.register(c));
+ when(...).thenReturn(false); service.register(c); verify(repo, times(1)).save(c); }

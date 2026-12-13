@@ -1,8 +1,8 @@
 /*
- * 2.1.1  |  Mon 14 Dec 2026  |  pause at Telusko 10:45:08, after: Thread priority, sleep, Runnable and lambda
+ * 2.1.1  |  Mon 14 Dec 2026  |  pause at Telusko 9:36:30, after: Multiple catch and exception hierarchy
  *
- * WAP to print the table of 5 and the table of 7 at the same time for class TableOfFive
- * (extends Thread) and a Runnable lambda using start(), sleep() and setPriority().
+ * WAP to calculate the average marks and show a student's marks by position for an int array
+ * using try with multiple catch blocks.
  *
  * Main class: P2_1_1
  */

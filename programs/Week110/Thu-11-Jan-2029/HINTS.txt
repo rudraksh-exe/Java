@@ -1,0 +1,20 @@
+HINTS for Thu-11-Jan-2029
+============================================================
+
+110.4.1  (Topic: LLD practice: elevator)
+WAP to move two elevators to requested floors for an elevator system using classes Elevator and ElevatorController.
+
+Logic: controller picks the elevator with the smallest distance that is idle or going that way.
+class Elevator { int current; Direction dir; TreeSet<Integer> stops; void step() moves one floor toward next stop. }
+class ElevatorController { List<Elevator> lifts; void request(int floor){ pick min |current - floor| ... } }
+Simulate with a loop calling step() and printing each lift's floor.
+
+------------------------------------------------------------
+
+110.4.2  (Topic: LLD practice: splitwise)
+WAP to split expenses and show who owes whom for a group of friends using classes User, Group and Expense.
+
+Logic: track each person's net balance, then match biggest debtor with biggest creditor.
+Map<String, Double> balance; for each expense: payer += amount; each member -= share.
+Two PriorityQueues (creditors max-heap, debtors max-heap by amount owed); settle min(credit, debt) until empty.
+Split types: EQUAL = amount/n, EXACT = given amounts, PERCENT = amount * p / 100.

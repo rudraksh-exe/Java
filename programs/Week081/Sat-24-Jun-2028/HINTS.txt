@@ -1,11 +1,11 @@
 HINTS for Sat-24-Jun-2028
 ============================================================
 
-81.6.1  (Topic: Tactical DDD: repositories, domain events, modules)
-WAP (design) to map P3's contexts and their events for Catalog, Stock, Orders and Payments using DDD bounded contexts.
+81.6.1  (Topic: Jenkins)
+WAP (pipeline) to build, test and package a Maven project for Jenkins using a declarative Jenkinsfile.
 
-Logic: each bounded context owns its own data and talks through events.
-Make a markdown table: Context | Owns | Publishes | Listens to
-Catalog | products | ProductAdded | -
-Stock | quantities | StockReserved | OrderPlaced
-Draw arrows in a diagram (draw.io or PlantUML).
+Logic: pipeline as code, each stage a step.
+pipeline { agent any
+ stages { stage('Build'){ steps{ sh 'mvn clean compile' } }
+  stage('Test'){ steps{ sh 'mvn test' } post{ always{ junit 'target/surefire-reports/*.xml' } } }
+  stage('Package'){ steps{ sh 'mvn package -DskipTests'; archiveArtifacts 'target/*.jar' } } } }

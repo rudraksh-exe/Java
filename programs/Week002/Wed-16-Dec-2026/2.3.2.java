@@ -1,8 +1,8 @@
 /*
- * 2.3.2  |  Wed 16 Dec 2026  |  pause at Telusko 12:16:50, after: Stream API: filter, map, reduce
+ * 2.3.2  |  Wed 16 Dec 2026  |  pause at Telusko 11:20:23, after: Collection API, List and ArrayList
  *
- * WAP to find the sum of squares of the even numbers in a list using forEach(), stream(),
- * filter(), map() and reduce().
+ * WAP to store the marks of 5 students and find the highest marks and its position for an
+ * ArrayList<Integer> using add(), get(), indexOf() and an enhanced for loop.
  *
  * Main class: P2_3_2
  */

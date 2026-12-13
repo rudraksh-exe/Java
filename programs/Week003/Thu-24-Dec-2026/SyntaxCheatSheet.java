@@ -1,5 +1,5 @@
-// Syntax cheat sheet 3.4 (Thu 24 Dec 2026): What are Semaphores?, What is Mutex?, What is ForkJoinPool.
-// Only syntax shown in the video segments of the day: freeCodeCamp 5:00:34–5:53:14.
+// Syntax cheat sheet 3.4 (Thu 24 Dec 2026): Copy on write array, Why do we need Locks?, Condition on Locks, Reentrant Locks, Read Write Locks, Logging, Testing 1, Testing 2, List Mutability, Generators, Generators Case Study.
+// Only syntax shown in the video segments of the day: freeCodeCamp 3:22:52–4:21:19; recluze 0:07:39–1:04:47.
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
@@ -9,105 +9,201 @@ class SyntaxCheatSheet3_4
 {
     public static void main(String[] args) throws Exception
     {
-        semaphores();
-        forkJoinPool();
+        copyOnWriteArray();
+        conditionOnLocks();
+        reentrantLocks();
+        readWriteLocks();
     }
 
-    static final Semaphore semaphore = new Semaphore(2);
+    static final Queue<Integer> buffer = new LinkedList<Integer>();
 
-    static String compute(String key)
-    {
-        return key + "-value";                             // stands for slow work
-    }
+    static final int CAPACITY = 2;
 
-    // 1. Semaphore: acquire, release (5:00:34)
-    static void semaphores()
-    {
-        try (ExecutorService service = Executors.newCachedThreadPool())
-        {
-            for (int i = 1; i <= 4; i++)
-                service.execute(new ScrapeTask(i));
-        }
-    }
+    static final Lock bufferLock = new ReentrantLock();
 
-    // 2. ForkJoinPool and RecursiveTask: fork, join, compute, invoke (5:19:37)
-    static void forkJoinPool()
+    static final Condition bufferNotFull = bufferLock.newCondition();
+
+    static final Condition bufferNotEmpty = bufferLock.newCondition();
+
+    static final ReentrantLock nestedLock = new ReentrantLock();
+
+    static int sharedCount = 0;
+
+    static final ReadWriteLock readWriteLock = new ReentrantReadWriteLock();
+
+    static final Lock readLock = readWriteLock.readLock();
+
+    static final Lock writeLock = readWriteLock.writeLock();
+
+    // 1. CopyOnWriteArrayList (3:22:52)
+    static void copyOnWriteArray() throws InterruptedException
     {
-        int[] arr = new int[100];
+        List<Integer> list = new CopyOnWriteArrayList<Integer>(Arrays.asList(0, 0, 0, 0));   // every write makes a new copy
         Random random = new Random();
-        for (int i = 0; i < arr.length; i++)
-            arr[i] = random.nextInt(10) + 1;               // values 1 to 10
-        int searchElement = random.nextInt(10) + 1;
-        try (ForkJoinPool pool = new ForkJoinPool(Runtime.getRuntime().availableProcessors()))
+        Thread writer = new Thread(() ->
         {
-            SearchOccurrenceTask task = new SearchOccurrenceTask(arr, 0, arr.length - 1, searchElement);
-            int occurrence = pool.invoke(task);            // runs the task and waits for its result
-            System.out.println(searchElement + " found " + occurrence + " times");
+            for (int i = 0; i < 3; i++)
+                list.set(random.nextInt(list.size()), random.nextInt(10));   // random index, random value 0 to 9
+        });
+        Thread reader = new Thread(() -> System.out.println("Reader sees " + list));   // reads safely while writes happen
+        writer.start();
+        reader.start();
+        writer.join();
+        reader.join();
+        System.out.println("Final " + list);
+    }
+
+    // 2. Lock and Condition: lock, unlock, newCondition, await, signal (3:36:58)
+    static void produce(int value) throws InterruptedException
+    {
+        bufferLock.lock();
+        try
+        {
+            while (buffer.size() == CAPACITY)
+                bufferNotFull.await();                     // releases the lock and waits for a signal
+            buffer.offer(value);
+            System.out.println("Produced " + value);
+            bufferNotEmpty.signal();                       // wakes one waiting consumer
+        }
+        finally
+        {
+            bufferLock.unlock();                           // always unlock in finally
         }
     }
 
-    static class ScrapeTask implements Runnable
+    static void consume() throws InterruptedException
     {
-        private final int taskId;
-
-        public ScrapeTask(int taskId)
+        bufferLock.lock();
+        try
         {
-            this.taskId = taskId;
+            while (buffer.isEmpty())
+                bufferNotEmpty.await();
+            int value = buffer.poll();
+            System.out.println("Consumed " + value);
+            bufferNotFull.signal();
         }
+        finally
+        {
+            bufferLock.unlock();
+        }
+    }
 
-        @Override
-        public void run()
+    static void conditionOnLocks() throws InterruptedException
+    {
+        Thread producer = new Thread(() ->
         {
             try
             {
-                semaphore.acquire();                       // takes a permit, or waits until one is free
-                System.out.println("Scraping data, task " + taskId);
-                Thread.sleep(100);
+                for (int i = 1; i <= 4; i++)
+                    produce(i);
             }
             catch (InterruptedException e)
             {
                 throw new RuntimeException(e);
             }
-            finally
+        });
+        Thread consumer = new Thread(() ->
+        {
+            try
             {
-                semaphore.release();                       // gives the permit back
+                for (int i = 1; i <= 4; i++)
+                    consume();
             }
+            catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
+            }
+        });
+        producer.start();
+        consumer.start();
+        producer.join();
+        consumer.join();
+    }
+
+    // 3. ReentrantLock: lock again, getHoldCount, tryLock (3:58:58)
+    static void outerMethod()
+    {
+        nestedLock.lock();
+        try
+        {
+            System.out.println("Outer method, hold count " + nestedLock.getHoldCount());
+            innerMethod();                                 // same thread can take the same lock again
+        }
+        finally
+        {
+            nestedLock.unlock();
         }
     }
 
-    static class SearchOccurrenceTask extends RecursiveTask<Integer>
+    static void innerMethod()
     {
-        int[] arr;
-        int start;
-        int end;
-        int searchElement;
-
-        public SearchOccurrenceTask(int[] arr, int start, int end, int searchElement)
+        nestedLock.lock();
+        try
         {
-            this.arr = arr;
-            this.start = start;
-            this.end = end;
-            this.searchElement = searchElement;
+            System.out.println("Inner method, hold count " + nestedLock.getHoldCount());
         }
-
-        @Override
-        protected Integer compute()
+        finally
         {
-            int size = end - start + 1;
-            if (size <= 25)                                // small enough: count directly
+            nestedLock.unlock();
+        }
+    }
+
+    static void reentrantLocks() throws InterruptedException
+    {
+        outerMethod();
+        if (nestedLock.tryLock(100, TimeUnit.MILLISECONDS))   // gives up after 100 ms instead of waiting forever
+        {
+            try
             {
-                int count = 0;
-                for (int i = start; i <= end; i++)
-                    if (arr[i] == searchElement)
-                        count++;
-                return count;
+                System.out.println("Got the lock with tryLock");
             }
-            int middle = start + (end - start) / 2;
-            SearchOccurrenceTask task1 = new SearchOccurrenceTask(arr, start, middle, searchElement);
-            SearchOccurrenceTask task2 = new SearchOccurrenceTask(arr, middle + 1, end, searchElement);
-            task1.fork();                                  // runs in parallel on the pool
-            task2.fork();
-            return task1.join() + task2.join();            // waits for both results
+            finally
+            {
+                nestedLock.unlock();
+            }
         }
+        // new ReentrantLock(true) makes a fair lock: the longest waiting thread goes first
+    }
+
+    // 4. ReadWriteLock (4:09:31)
+    static void incrementShared()
+    {
+        writeLock.lock();                                  // one writer, and no readers meanwhile
+        try
+        {
+            sharedCount++;
+        }
+        finally
+        {
+            writeLock.unlock();
+        }
+    }
+
+    static int readShared()
+    {
+        readLock.lock();                                   // many readers can hold it together
+        try
+        {
+            return sharedCount;
+        }
+        finally
+        {
+            readLock.unlock();
+        }
+    }
+
+    static void readWriteLocks() throws InterruptedException
+    {
+        Thread writer = new Thread(() ->
+        {
+            for (int i = 0; i < 1000; i++)
+                incrementShared();
+        });
+        Thread reader = new Thread(() -> System.out.println("Reader sees " + readShared()));
+        writer.start();
+        reader.start();
+        writer.join();
+        reader.join();
+        System.out.println("Shared count: " + readShared());
     }
 }
