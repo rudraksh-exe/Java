@@ -1,0 +1,27 @@
+HINTS for 19-12
+============================================================
+
+P1  (pause at Telusko 13:32:51, after: Records)
+WAP to store and compare students' details for record Student(int rollNo, String name, int marks) using a compact constructor that rejects marks above 100, accessor methods and equals().
+
+Logic: a record is a short class that only carries data; its fields are private final, and Java writes the constructor, accessors, toString(), equals() and hashCode().
+1. record Student(int rollNo, String name, int marks) { public Student { if (marks > 100) throw new IllegalArgumentException("Marks cannot be above 100"); } }
+2. Student s1 = new Student(1, "Riya", 88);  Student s2 = new Student(1, "Riya", 88);
+3. System.out.println(s1);  System.out.println(s1.name() + " scored " + s1.marks());
+4. System.out.println(s1.equals(s2));   (true: same data)
+5. create new Student(2, "Om", 120) inside try-catch and print the exception
+Syntax: read a field with s1.name(), not s1.getName(); there are no setters because the data can't change.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at freeCodeCamp 0:25:46, after: Difference between two approaches of creating threads)
+WAP to show three files downloading at the same time for class FileDownload (implements Runnable), class VideoDownload (extends Thread) and a Runnable lambda.
+
+Logic: a thread runs the code inside run(); implementing Runnable is usually better because your class can still extend another class.
+1. class FileDownload implements Runnable { public void run() { for (int p = 0; p <= 100; p = p + 25) { System.out.println("notes.pdf " + p + "%"); try { Thread.sleep(200); } catch (InterruptedException e) { System.out.println(e); } } } }
+2. class VideoDownload extends Thread { public void run() { the same loop, printing "lecture.mp4 " + p + "%" } }
+3. Runnable song = () -> { the same loop, printing "song.mp3 " + p + "%" };
+4. new Thread(new FileDownload()).start();   new VideoDownload().start();   new Thread(song).start();
+Syntax: always call start(); calling run() yourself runs the code on the main thread.
+Main class: P2

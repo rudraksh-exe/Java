@@ -1,0 +1,29 @@
+HINTS for 14-12
+============================================================
+
+P1  (pause at Telusko 9:36:30, after: Multiple catch and exception hierarchy)
+WAP to calculate the average marks and show a student's marks by position for an int array using try with multiple catch blocks.
+
+Logic: risky code goes in try; the first matching catch runs; catch the child exceptions before their parent Exception.
+1. int marks[] = {70, 80, 90};  int students = 0;  int position = 5;
+2. try { System.out.println("Average: " + (marks[0] + marks[1] + marks[2]) / students);  System.out.println("Marks: " + marks[position]); }
+3. catch (ArithmeticException e) { System.out.println("Number of students cannot be zero"); }
+4. catch (ArrayIndexOutOfBoundsException e) { System.out.println("No student at that position"); }
+5. catch (Exception e) { System.out.println("Something went wrong: " + e); }
+6. run it, then set students = 3 and run again to reach the second error
+Syntax: Throwable splits into Exception and Error; RuntimeException (unchecked) is a child of Exception.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at Telusko 9:55:29, after: throws (ducking exceptions))
+WAP to withdraw money from a wallet for class Wallet using a custom checked exception InsufficientBalanceException, throw and throws.
+
+Logic: a checked exception must be caught with try-catch or passed on to the caller with throws.
+1. class InsufficientBalanceException extends Exception { public InsufficientBalanceException(String message) { super(message); } }
+2. class Wallet { double balance = 500;
+3.     void withdraw(double amount) throws InsufficientBalanceException { if (amount > balance) throw new InsufficientBalanceException("Balance is only " + balance); balance = balance - amount; } }
+4. main: Wallet w = new Wallet();  try { w.withdraw(200); w.withdraw(800); } catch (InsufficientBalanceException e) { System.out.println(e); }
+5. after the try-catch print w.balance   (300.0)
+Syntax: throw raises one exception object; throws in the method header says the caller must handle it.
+Main class: P2

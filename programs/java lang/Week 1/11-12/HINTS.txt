@@ -1,0 +1,52 @@
+HINTS for 11-12
+============================================================
+
+P1  (pause at Telusko 7:44:51, after: Upcasting and downcasting · Wrapper classes)
+WAP to find the total and average of marks stored as text for a String array using Integer.parseInt(), autoboxing and intValue().
+
+Logic: a wrapper class (Integer, Double ...) keeps a primitive value inside an object; Integer.parseInt() turns text into an int.
+1. String marksText[] = {"78", "85", "92"};
+2. int total = 0;  for (String m : marksText) { int mark = Integer.parseInt(m); total = total + mark; }
+3. Integer boxedTotal = total;   (autoboxing: int to Integer object)
+4. int back = boxedTotal.intValue();   (unboxing: Integer to int)
+5. System.out.println("Total: " + back + " Average: " + back / 3.0);
+Syntax: the text given to parseInt must contain only digits.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at Telusko 7:56:58, after: Abstract classes)
+WAP to calculate the area of a circle and a rectangle for abstract class Shape using an abstract method area().
+
+Logic: an abstract class can't be created with new; it forces every child class to write the abstract method.
+1. abstract class Shape { abstract double area();  void show() { System.out.println("Area = " + area()); } }
+2. class Circle extends Shape { double r;  Circle(double r) { this.r = r; }  double area() { return 3.14 * r * r; } }
+3. class Rect extends Shape { double l, b;  Rect(double l, double b) { this.l = l; this.b = b; }  double area() { return l * b; } }
+4. main: Shape s1 = new Circle(2);  s1.show();   Shape s2 = new Rect(4, 5);  s2.show();
+Syntax: a child must write every abstract method, or be declared abstract itself.
+Main class: P2
+
+------------------------------------------------------------
+
+P3  (pause at Telusko 8:07:22, after: Anonymous inner classes)
+WAP to calculate the bill after discount for a regular and a premium customer for abstract class Customer using anonymous inner classes.
+
+Logic: an anonymous inner class is a one-time child class with no name, written right where the object is created.
+1. abstract class Customer { abstract double discount(double bill); }
+2. Customer regular = new Customer() { double discount(double bill) { return bill * 0.05; } };
+3. Customer premium = new Customer() { double discount(double bill) { return bill * 0.10; } };
+4. double bill = 2000;  System.out.println("Regular pays: " + (bill - regular.discount(bill)));   same for premium
+Syntax: the ; after the closing } of the anonymous class is needed, because the whole thing is one statement.
+Main class: P3
+
+------------------------------------------------------------
+
+P4  (pause at Telusko 8:27:11, after: Interfaces)
+WAP to print a document and scan a page for class AllInOneMachine using two interfaces Printer and PageScanner.
+
+Logic: a class can implement many interfaces (Java's way of multiple inheritance).
+1. interface Printer { void print(String document); }   interface PageScanner { void scan(String page); }
+2. class AllInOneMachine implements Printer, PageScanner { public void print(String document) {...}  public void scan(String page) {...} }
+3. Printer p = machine;  p.print("Notes.pdf");   PageScanner s = machine;  s.scan("Page 2");
+Syntax: interface methods are public abstract by default, so implement them as public. Scanner is Java's input class, so the interface is named PageScanner.
+Main class: P4

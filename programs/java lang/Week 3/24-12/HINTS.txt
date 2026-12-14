@@ -1,0 +1,26 @@
+HINTS for 24-12
+============================================================
+
+P1  (pause at freeCodeCamp 4:09:31, after: Reentrant Locks)
+WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two Conditions (await and signal) and unlock() in finally.
+
+Logic: a Lock does what synchronized does, but you lock and unlock it yourself; a Condition is a waiting room you await() in until someone signal()s.
+1. Lock lock = new ReentrantLock();  Condition notFull = lock.newCondition();  Condition notEmpty = lock.newCondition();  Queue<Integer> buffer = new LinkedList<Integer>();
+2. void produce(int item) throws InterruptedException { lock.lock(); try { while (buffer.size() == 3) notFull.await(); buffer.offer(item); System.out.println("Produced " + item); notEmpty.signal(); } finally { lock.unlock(); } }
+3. int consume() throws InterruptedException { lock.lock(); try { while (buffer.isEmpty()) notEmpty.await(); int item = buffer.poll(); notFull.signal(); return item; } finally { lock.unlock(); } }
+4. producer thread calls produce(1..10); consumer thread prints consume() 10 times
+Syntax: always unlock() in finally. Reentrant = the same thread may lock() again; getHoldCount() tells how many times.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at freeCodeCamp 4:21:19, after: Read Write Locks)
+WAP to let three reader threads read a product price while one writer thread changes it using ReentrantReadWriteLock readLock() and writeLock().
+
+Logic: many threads can hold the read lock together; the write lock is held by one thread alone.
+1. static int price = 100;  static ReadWriteLock rw = new ReentrantReadWriteLock();  static Lock readLock = rw.readLock();  static Lock writeLock = rw.writeLock();
+2. static int readPrice() { readLock.lock(); try { return price; } finally { readLock.unlock(); } }
+3. static void setPrice(int p) { writeLock.lock(); try { price = p; } finally { writeLock.unlock(); } }
+4. three reader threads print readPrice() 5 times each with sleep(100); one writer thread calls setPrice(100 + i) 5 times with sleep(150)
+Syntax: use the read lock for code that only reads, the write lock for code that changes the data.
+Main class: P2

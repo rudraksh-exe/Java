@@ -1,0 +1,40 @@
+HINTS for 16-12
+============================================================
+
+P1  (pause at Telusko 11:05:55, after: Race condition, synchronized, thread states)
+WAP to count website hits from two threads correctly for class Counter using a synchronized method and join().
+
+Logic: count++ is read, add, write; two threads can overwrite each other (race condition). synchronized lets one thread in at a time.
+1. class Counter { int count;  public synchronized void increment() { count++; } }
+2. Counter c = new Counter();  Runnable hits = () -> { for (int i = 1; i <= 10000; i++) c.increment(); };
+3. Thread t1 = new Thread(hits);  Thread t2 = new Thread(hits);  t1.start();  t2.start();
+4. t1.join();  t2.join();   (main waits for both)   System.out.println("Hits: " + c.count);   (20000)
+Syntax: join() throws InterruptedException, so write throws InterruptedException after main(String[] args).
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at Telusko 11:20:23, after: Collection API, List and ArrayList)
+WAP to store the marks of 5 students and find the highest marks and its position for an ArrayList<Integer> using add(), get(), indexOf() and an enhanced for loop.
+
+Logic: an ArrayList grows by itself and keeps the order you add in; the generic type <Integer> lets it hold only integers.
+1. import java.util.*;   List<Integer> marks = new ArrayList<Integer>();
+2. marks.add(72);  marks.add(88);  marks.add(65);  marks.add(91);  marks.add(79);
+3. int highest = marks.get(0);  for (int m : marks) { if (m > highest) highest = m; }
+4. System.out.println("Highest: " + highest + " at position " + marks.indexOf(highest));
+5. System.out.println("Third student: " + marks.get(2));
+Syntax: a collection stores objects, so the int values are auto-boxed into Integer.
+Main class: P2
+
+------------------------------------------------------------
+
+P3  (pause at Telusko 11:37:32, after: Set and Map)
+WAP to store students' marks with their names and print every student and the distinct marks in sorted order using HashMap (put, get, keySet) and a TreeSet with an Iterator.
+
+Logic: a Map stores key -> value pairs; a Set keeps only unique values; a TreeSet also keeps them sorted.
+1. import java.util.*;   Map<String, Integer> marks = new HashMap<String, Integer>();   Set<Integer> distinct = new TreeSet<Integer>();
+2. marks.put("Riya", 88);  distinct.add(88);   do the same for 4 more students (give two of them the same marks)
+3. for (String name : marks.keySet()) System.out.println(name + " : " + marks.get(name));
+4. Iterator<Integer> values = distinct.iterator();  while (values.hasNext()) System.out.println(values.next());
+Syntax: HashMap and HashSet keep no order; TreeSet keeps sorted order; put() with an existing key replaces its value.
+Main class: P3

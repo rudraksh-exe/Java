@@ -1,5 +1,0 @@
-/*
- * Question 3
- * Middle of the Linked List (https://leetcode.com/problems/middle-of-the-linked-list/) `leetcode`
- * Credit: https://github.com/kunal-kushwaha/DSA-Bootcamp-Java/blob/main/assignments/15-linkedlist.md
- */

@@ -1,5 +1,0 @@
-/*
- * Question 20
- * Total Surface Area Of Cube
- * Credit: https://github.com/kunal-kushwaha/DSA-Bootcamp-Java/blob/main/assignments/03-conditionals-loops.md
- */

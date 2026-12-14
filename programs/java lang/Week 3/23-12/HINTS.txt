@@ -1,0 +1,26 @@
+HINTS for 23-12
+============================================================
+
+P1  (pause at freeCodeCamp 2:54:38, after: Concurrent Map)
+WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and put(), computing a square only when it is not already in the cache.
+
+Logic: ConcurrentHashMap lets many threads read and write safely without locking the whole map.
+1. static ConcurrentHashMap<Integer, Integer> cache = new ConcurrentHashMap<Integer, Integer>();
+2. static int square(int n) { Integer value = cache.get(n);  if (value == null) { System.out.println(n + " not in cache, computing");  try { Thread.sleep(500); } catch (InterruptedException e) { System.out.println(e); }  value = n * n;  cache.put(n, value); }  return value; }
+3. start three threads that each print square(5) and square(6)
+4. later calls return straight from the cache, without "computing"
+Syntax: get() returns null when the key is not in the map.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at freeCodeCamp 3:09:44, after: Cyclic Barrier)
+WAP to make three runner threads wait at the start line and start together using CyclicBarrier await() and a barrier action.
+
+Logic: a barrier waits until N threads call await(), then lets all of them go; unlike a latch it can be used again.
+1. CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("GO!"));
+2. class Runner implements Runnable { String name; int delay; CyclicBarrier barrier;  (constructor sets all three)
+3.     public void run() { try { Thread.sleep(delay); System.out.println(name + " at the start line"); barrier.await(); System.out.println(name + " running"); } catch (InterruptedException | BrokenBarrierException e) { System.out.println(e); } } }
+4. start three runners with delays 300, 600 and 900
+Syntax: await() throws InterruptedException and BrokenBarrierException.
+Main class: P2

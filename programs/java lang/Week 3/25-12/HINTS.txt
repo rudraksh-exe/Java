@@ -1,0 +1,12 @@
+HINTS for 25-12
+============================================================
+
+P1  (pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?)
+WAP to count 20,000 page visits from two threads correctly using AtomicInteger incrementAndGet() and get().
+
+Logic: AtomicInteger does read-add-write as one step, so no synchronized is needed.
+1. import java.util.concurrent.atomic.*;   static AtomicInteger visits = new AtomicInteger(0);
+2. Runnable visit = () -> { for (int i = 1; i <= 10000; i++) visits.incrementAndGet(); };
+3. Thread t1 = new Thread(visit);  Thread t2 = new Thread(visit);  start both, join both
+4. System.out.println("Visits: " + visits.get());   (always 20000)
+Main class: P1

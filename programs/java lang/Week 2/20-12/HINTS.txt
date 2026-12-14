@@ -1,0 +1,27 @@
+HINTS for 20-12
+============================================================
+
+P1  (pause at freeCodeCamp 0:33:35, after: Join method in Java)
+WAP to add the numbers from 1 to 3000 using three threads that add 1000 numbers each, and print the total only after all of them finish, using join().
+
+Logic: join() makes the calling thread wait until that thread has finished.
+1. class PartSum implements Runnable { int from, to; long sum;  PartSum(int from, int to) { this.from = from; this.to = to; }  public void run() { for (int i = from; i <= to; i++) sum = sum + i; } }
+2. PartSum p1 = new PartSum(1, 1000);  PartSum p2 = new PartSum(1001, 2000);  PartSum p3 = new PartSum(2001, 3000);
+3. Thread t1 = new Thread(p1);  Thread t2 = new Thread(p2);  Thread t3 = new Thread(p3);  start all three
+4. t1.join();  t2.join();  t3.join();
+5. System.out.println("Total: " + (p1.sum + p2.sum + p3.sum));   (4501500)
+Syntax: join() throws InterruptedException, so main needs throws InterruptedException.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at freeCodeCamp 1:05:35, after: Problems of using synchronised blocks)
+WAP to count the likes and views of a post from four threads for class PostStats using synchronized blocks on two separate lock objects.
+
+Logic: one shared lock blocks everything; separate lock objects let two unrelated counters change at the same time.
+1. class PostStats { static int likes, views;  static final Object likeLock = new Object();  static final Object viewLock = new Object();
+2.     static void like() { synchronized (likeLock) { likes++; } }   static void view() { synchronized (viewLock) { views++; } } }
+3. two threads call PostStats.like() 10000 times each; two threads call PostStats.view() 10000 times each
+4. start all four, join all four, then print likes and views (both 20000)
+Syntax: synchronized (lockObject) { ... } locks only that block, not the whole method.
+Main class: P2

@@ -1,0 +1,14 @@
+HINTS for 27-12
+============================================================
+
+P1  (pause at Bro Code 0:29:35, after: labels)
+WAP to show a 'Welcome to MPC' window with a large coloured label for class MyFrame using JFrame and JLabel.
+
+Logic: JFrame is the window; JLabel shows text inside it.
+1. import javax.swing.*;  import java.awt.*;
+2. class MyFrame extends JFrame { MyFrame() { this.setTitle("MPC");  this.setSize(420, 420);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.getContentPane().setBackground(new Color(30, 30, 60));
+3.     JLabel label = new JLabel();  label.setText("Welcome to MPC");  label.setFont(new Font("Arial", Font.BOLD, 30));  label.setForeground(Color.yellow);
+4.     label.setHorizontalAlignment(JLabel.CENTER);  label.setVerticalAlignment(JLabel.CENTER);  this.add(label);  this.setVisible(true); } }
+5. main: new MyFrame();
+Syntax: call setVisible(true) last, after everything is added.
+Main class: P1
