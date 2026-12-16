@@ -1,5 +1,5 @@
-// Syntax cheat sheet 4.1 (Mon 28 Dec 2026): panels, buttons, BorderLayout, FlowLayout, GridLayout, JLayeredPane, open new window, JOptionPane, textfields, checkboxes, radio buttons.
-// Only syntax shown in the video segments of the day: Bro Code 0:29:35–2:18:16.
+// Syntax cheat sheet 4.1 (Mon 28 Dec 2026): color chooser, KeyListener, MouseListener, drag & drop, key bindings.
+// Only syntax shown in the video segments of the day: Bro Code: Java Swing GUI Full Course ☕ from 3:15:03 till 4:11:38.
 // Run: java SyntaxCheatSheet.java 1   (the number picks a section)
 import java.awt.*;
 import java.awt.event.*;
@@ -16,70 +16,19 @@ class SyntaxCheatSheet4_1
         switch (section)
         {
             case 1:
-                panels();
+                new ColorFrame();
                 break;
             case 2:
-                new ButtonFrame();
+                new KeyFrame();
                 break;
             case 3:
-                borderLayout();
-                break;
-            case 4:
-                flowLayout();
-                break;
-            case 5:
-                gridLayout();
-                break;
-            case 6:
-                layeredPane();
-                break;
-            case 7:
-                new LaunchPage();
-                break;
-            case 8:
-                optionPane();
-                break;
-            case 9:
-                new TextFieldFrame();
-                break;
-            case 10:
-                new CheckBoxFrame();
-                break;
-            case 11:
-                new RadioFrame();
+                new MouseFrame();
                 break;
             default:
-                System.out.println("Pick a section from 1 to 11");
+                System.out.println("Pick a section from 1 to 3");
         }
     }
 
-    // 1. Panels (0:29:35)
-    static void panels()
-    {
-        JLabel label = new JLabel("Hi");
-        label.setBounds(100, 100, 75, 75);                 // x, y, width, height inside the panel
-        JPanel redPanel = new JPanel();
-        redPanel.setBackground(Color.red);
-        redPanel.setBounds(0, 0, 250, 250);
-        redPanel.setLayout(null);
-        redPanel.add(label);
-        JPanel bluePanel = new JPanel();
-        bluePanel.setBackground(Color.blue);
-        bluePanel.setBounds(250, 0, 250, 250);
-        JPanel greenPanel = new JPanel();
-        greenPanel.setBackground(Color.green);
-        greenPanel.setBounds(0, 250, 500, 250);
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLayout(null);                             // no layout manager, so setBounds decides
-        frame.setSize(750, 750);
-        frame.add(redPanel);
-        frame.add(bluePanel);
-        frame.add(greenPanel);
-        frame.setVisible(true);
-    }
-
-    // 2. Buttons and ActionListener (0:42:27)
     static class ButtonFrame extends JFrame implements ActionListener
     {
         JButton button;
@@ -123,85 +72,6 @@ class SyntaxCheatSheet4_1
         }
     }
 
-    // 3. BorderLayout (0:56:19)
-    static JPanel colouredPanel(Color color)
-    {
-        JPanel panel = new JPanel();
-        panel.setBackground(color);
-        panel.setPreferredSize(new Dimension(100, 100));   // layout managers use this, not setBounds
-        return panel;
-    }
-
-    static void borderLayout()
-    {
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(500, 500);
-        frame.setLayout(new BorderLayout(10, 10));         // gaps between the 5 areas
-        frame.add(colouredPanel(Color.red), BorderLayout.NORTH);
-        frame.add(colouredPanel(Color.green), BorderLayout.WEST);
-        frame.add(colouredPanel(Color.yellow), BorderLayout.EAST);
-        frame.add(colouredPanel(Color.magenta), BorderLayout.SOUTH);
-        frame.add(colouredPanel(Color.blue), BorderLayout.CENTER);   // centre takes the space left
-        frame.setVisible(true);
-    }
-
-    // 4. FlowLayout (1:07:25)
-    static void flowLayout()
-    {
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(500, 500);
-        frame.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));   // left to right, wraps to the next row
-        JPanel panel = new JPanel();
-        panel.setPreferredSize(new Dimension(250, 250));
-        panel.setBackground(Color.lightGray);
-        panel.setLayout(new FlowLayout());
-        for (int i = 1; i <= 9; i++)
-            panel.add(new JButton("" + i));
-        frame.add(panel);
-        frame.setVisible(true);
-    }
-
-    // 5. GridLayout (1:14:53)
-    static void gridLayout()
-    {
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(500, 500);
-        frame.setLayout(new GridLayout(3, 3, 10, 10));     // rows, columns, gaps; every cell the same size
-        for (int i = 1; i <= 9; i++)
-            frame.add(new JButton("" + i));
-        frame.setVisible(true);
-    }
-
-    // 6. JLayeredPane (1:19:45)
-    static JLabel colouredLabel(Color color, int position)
-    {
-        JLabel label = new JLabel();
-        label.setOpaque(true);
-        label.setBackground(color);
-        label.setBounds(position, position, 200, 200);
-        return label;
-    }
-
-    static void layeredPane()
-    {
-        JLayeredPane layeredPane = new JLayeredPane();
-        layeredPane.setBounds(0, 0, 500, 500);
-        layeredPane.add(colouredLabel(Color.red, 50), Integer.valueOf(0));    // higher layer number is drawn on top
-        layeredPane.add(colouredLabel(Color.green, 100), Integer.valueOf(2));
-        layeredPane.add(colouredLabel(Color.blue, 150), Integer.valueOf(1));
-        // named layers also work: JLayeredPane.DEFAULT_LAYER, PALETTE_LAYER, DRAG_LAYER
-        JFrame frame = new JFrame("JLayeredPane");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(new Dimension(500, 500));
-        frame.setLayout(null);
-        frame.add(layeredPane);
-        frame.setVisible(true);
-    }
-
-    // 7. Open a new window (1:27:54)
     static class LaunchPage implements ActionListener
     {
         JFrame frame = new JFrame();
@@ -247,18 +117,6 @@ class SyntaxCheatSheet4_1
         }
     }
 
-    // 8. JOptionPane dialogs (1:38:12)
-    static void optionPane()
-    {
-        JOptionPane.showMessageDialog(null, "This is some useless info", "title", JOptionPane.INFORMATION_MESSAGE);   // also PLAIN, QUESTION, WARNING, ERROR
-        int answer = JOptionPane.showConfirmDialog(null, "bro, do you even code?", "title", JOptionPane.YES_NO_CANCEL_OPTION);   // 0 yes, 1 no, 2 cancel
-        String name = JOptionPane.showInputDialog("What is your name?");
-        String[] responses = {"No, you're awesome!", "thank you!", "*blush*"};
-        int choice = JOptionPane.showOptionDialog(null, "You are awesome!", "secret message", JOptionPane.YES_NO_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE, null, responses, responses[0]);
-        System.out.println(answer + " " + name + " " + choice);
-    }
-
-    // 9. Text fields (1:50:03)
     static class TextFieldFrame extends JFrame implements ActionListener
     {
         JButton button = new JButton("Submit");
@@ -293,7 +151,6 @@ class SyntaxCheatSheet4_1
         }
     }
 
-    // 10. Check boxes (1:59:36)
     static class CheckBoxFrame extends JFrame implements ActionListener
     {
         JButton button = new JButton("Submit");
@@ -322,7 +179,6 @@ class SyntaxCheatSheet4_1
         }
     }
 
-    // 11. Radio buttons (2:07:58)
     static class RadioFrame extends JFrame implements ActionListener
     {
         JRadioButton pizzaButton = new JRadioButton("pizza");
@@ -492,6 +348,7 @@ class SyntaxCheatSheet4_1
         }
     }
 
+    // 1. Colour chooser (3:15:03)
     static class ColorFrame extends JFrame implements ActionListener
     {
         JButton button = new JButton("Pick a color");
@@ -522,6 +379,7 @@ class SyntaxCheatSheet4_1
         }
     }
 
+    // 2. KeyListener (3:21:25)
     static class KeyFrame extends JFrame implements KeyListener
     {
         JLabel label = new JLabel();
@@ -587,6 +445,7 @@ class SyntaxCheatSheet4_1
         }
     }
 
+    // 3. MouseListener (3:34:01)
     static class MouseFrame extends JFrame implements MouseListener
     {
         JLabel label = new JLabel();

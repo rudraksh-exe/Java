@@ -1,8 +1,8 @@
 /*
- * P1  |  Wed 23 Dec 2026  |  pause at freeCodeCamp 2:54:38, after: Concurrent Map
+ * P1  |  Wed 23 Dec 2026  |  pause at freeCodeCamp 4:09:31, after: Reentrant Locks
  *
- * WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and
- * put(), computing a square only when it is not already in the cache.
+ * WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two
+ * Conditions (await and signal) and unlock() in finally.
  *
  * Main class: P1
  */

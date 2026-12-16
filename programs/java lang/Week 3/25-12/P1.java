@@ -1,8 +1,8 @@
 /*
- * P1  |  Fri 25 Dec 2026  |  pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?
+ * P1  |  Fri 25 Dec 2026  |  pause at Bro Code 0:29:35, after: labels
  *
- * WAP to count 20,000 page visits from two threads correctly using AtomicInteger
- * incrementAndGet() and get().
+ * WAP to show a 'Welcome to MPC' window with a large coloured label for class MyFrame using
+ * JFrame and JLabel.
  *
  * Main class: P1
  */

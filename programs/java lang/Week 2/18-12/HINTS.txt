@@ -1,7 +1,20 @@
 HINTS for 18-12
 ============================================================
 
-P1  (pause at Telusko 12:40:32, after: Parallel streams)
+P1  (pause at Telusko 12:25:17, after: Stream API: filter, map, reduce, sorted)
+WAP to find the sum of squares of the even numbers in a list using forEach(), stream(), filter(), map() and reduce().
+
+Logic: a stream is a pipeline: source -> filter -> map -> one final step. A stream can be used only once.
+1. List<Integer> nums = Arrays.asList(4, 7, 2, 9, 6);
+2. nums.forEach(n -> System.out.println(n));
+3. int sum = nums.stream().filter(n -> n % 2 == 0).map(n -> n * n).reduce(0, (c, e) -> c + e);
+4. System.out.println(sum);   (16 + 4 + 36 = 56)
+Syntax: filter takes a Predicate, map takes a Function, forEach takes a Consumer.
+Main class: P1
+
+------------------------------------------------------------
+
+P2  (pause at Telusko 12:40:32, after: Parallel streams)
 WAP to fill a list with 10 random marks, print the even marks in sorted order and find the sum of all marks doubled using Random, sorted(), parallelStream(), mapToInt() and sum().
 
 Logic: sorted() returns the stream in order; parallelStream() splits the work over many threads.
@@ -10,11 +23,11 @@ Logic: sorted() returns the stream in order; parallelStream() splits the work ov
 3. marks.stream().filter(n -> n % 2 == 0).sorted().forEach(n -> System.out.println(n));
 4. int sum = marks.parallelStream().map(n -> n * 2).mapToInt(n -> n).sum();   System.out.println("Sum of doubled marks: " + sum);
 Syntax: don't use parallelStream() when the order of the output matters.
-Main class: P1
+Main class: P2
 
 ------------------------------------------------------------
 
-P2  (pause at Telusko 12:55:40, after: Optional, method and constructor references)
+P3  (pause at Telusko 12:55:40, after: Optional, method and constructor references)
 WAP to find the first name containing 'x', print all names in upper case and create Member objects from the names using Optional, orElse(), method references and a constructor reference.
 
 Logic: Optional is a box that may be empty, so you don't get null by mistake.
@@ -24,11 +37,11 @@ Logic: Optional is a box that may be empty, so you don't get null by mistake.
 4. class Member { String name;  Member(String name) { this.name = name; }  public String toString() { return "Member: " + name; } }
 5. List<Member> members = names.stream().map(Member::new).toList();  System.out.println(members);
 Syntax: Class::method is a method reference; Class::new is a constructor reference (it calls new Member(name) for each name).
-Main class: P2
+Main class: P3
 
 ------------------------------------------------------------
 
-P3  (pause at Telusko 13:12:10, after: Sealed classes)
+P4  (pause at Telusko 13:12:10, after: Sealed classes)
 WAP to calculate the area of a circle and a square for sealed abstract class Shape that permits only Circle and Square, using var for local variables.
 
 Logic: sealed = only the classes named after permits may extend it; each of them must be final, sealed or non-sealed.
@@ -37,4 +50,4 @@ Logic: sealed = only the classes named after permits may extend it; each of them
 3. non-sealed class Square extends Shape { double side;  Square(double side) { this.side = side; }  double area() { return side * side; } }
 4. main: var c = new Circle(2);  var s = new Square(3);  System.out.println("Circle: " + c.area());  System.out.println("Square: " + s.area());
 Syntax: var works only for local variables that get a value straight away.
-Main class: P3
+Main class: P4

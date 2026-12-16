@@ -1,8 +1,9 @@
 /*
- * P1  |  Sun 27 Dec 2026  |  pause at Bro Code 0:29:35, after: labels
+ * P1  |  Sun 27 Dec 2026  |  pause at Bro Code 2:28:12, after: combo boxes
  *
- * WAP to show a 'Welcome to MPC' window with a large coloured label for class MyFrame using
- * JFrame and JLabel.
+ * WAP to take a pizza order with size radio buttons, an extra-cheese checkbox and a crust
+ * combo box, and print the order when Order is clicked, using JRadioButton, ButtonGroup,
+ * JCheckBox and JComboBox.
  *
  * Main class: P1
  */

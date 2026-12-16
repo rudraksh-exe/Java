@@ -1,29 +1,120 @@
-// Syntax cheat sheet 3.1 (Mon 21 Dec 2026): Producer & Consumer using wait & notify, Introducing Executor Service, Single Thread Executor, Fixed Thread Pool Executor, Cached Thread Pool Executor, Scheduled Thread Pool Executor, Lambda and higher-order functions: map, filter, reduce, Classes and objects: init, methods, inheritance, super.
-// Only syntax shown in the video segments of the day: freeCodeCamp 1:14:58–1:55:00; Dave Gray 5:32:43–6:12:28.
+// Syntax cheat sheet 3.1 (Mon 21 Dec 2026): Cached Thread Pool Executor, Scheduled Thread Pool Executor, What's the Ideal Pool size?, Callable & Future, Introducing synchronised collections, Countdown latch, Blocking Queue.
+// Only syntax shown in the video segments of the day: freeCodeCamp: Multithreading for Beginners from 1:42:18 till 2:41:45.
 import java.util.*;
 import java.util.concurrent.*;
-import java.util.stream.*;
+import java.util.concurrent.atomic.*;
+import java.util.concurrent.locks.*;
 
 class SyntaxCheatSheet3_1
 {
-    public static void main(String[] args) throws InterruptedException
+    public static void main(String[] args) throws Exception
     {
-        producerConsumer();
-        singleThreadExecutor();
-        fixedThreadPool();
+        cachedThreadPool();
+        scheduledThreadPool();
+        idealPoolSize();
+        callableAndFuture();
+        synchronizedCollections();
+        countDownLatch();
+        blockingQueue();
     }
 
-    static final Object lock = new Object();
-
-    // 1. Producer and consumer with wait and notify (1:14:58)
-    static void producerConsumer() throws InterruptedException
+    // 1. Cached thread pool (1:42:18)
+    static void cachedThreadPool()
     {
-        Worker worker = new Worker(2, 0);                  // container holds at most 2 numbers
+        try (ExecutorService service = Executors.newCachedThreadPool())   // makes threads as needed, reuses idle ones
+        {
+            for (int i = 0; i < 4; i++)
+                service.execute(new Task(i));
+        }
+    }
+
+    // 2. Scheduled thread pool, awaitTermination, shutdownNow (1:47:56)
+    static void scheduledThreadPool()
+    {
+        ScheduledExecutorService service = Executors.newScheduledThreadPool(1);
+        service.scheduleAtFixedRate(new ProbeTask(), 100, 200, TimeUnit.MILLISECONDS);   // task, first delay, period, unit
+        try
+        {
+            if (!service.awaitTermination(700, TimeUnit.MILLISECONDS))   // false if tasks still run after 700 ms
+                service.shutdownNow();                     // stops running tasks too, unlike shutdown()
+        }
+        catch (InterruptedException e)
+        {
+            service.shutdownNow();
+        }
+    }
+
+    // 3. Ideal pool size (1:55:00)
+    static void idealPoolSize()
+    {
+        int cores = Runtime.getRuntime().availableProcessors();   // CPU-heavy work: pool size = number of cores
+        System.out.println("Cores: " + cores);
+        try (ExecutorService service = Executors.newFixedThreadPool(cores))
+        {
+            for (int i = 0; i < 3; i++)
+                service.execute(new Task(i));
+        }
+    }
+
+    // 4. Callable and Future (2:00:01)
+    static void callableAndFuture() throws Exception
+    {
+        try (ExecutorService service = Executors.newFixedThreadPool(2))
+        {
+            Future<Integer> result = service.submit(new ReturnValueTask());   // submit() gives a Future
+            System.out.println("Result: " + result.get()); // get() waits until the value is ready
+            Future<Integer> second = service.submit(new ReturnValueTask());
+            second.cancel(true);                           // true: interrupt it if already running
+            System.out.println(second.isCancelled() + " " + second.isDone());
+        }
+    }
+
+    // 5. Synchronized collections (2:09:17)
+    static void synchronizedCollections() throws InterruptedException
+    {
+        List<Integer> list = Collections.synchronizedList(new ArrayList<Integer>());   // every method locks the list
+        Thread one = new Thread(() ->
+        {
+            for (int i = 0; i < 1000; i++)
+                list.add(i);
+        });
+        Thread two = new Thread(() ->
+        {
+            for (int i = 0; i < 1000; i++)
+                list.add(i);
+        });
+        one.start();
+        two.start();
+        one.join();
+        two.join();
+        System.out.println("Size: " + list.size());        // always 2000
+    }
+
+    // 6. CountDownLatch (2:15:42)
+    static void countDownLatch() throws InterruptedException
+    {
+        int numberOfChefs = 3;
+        CountDownLatch latch = new CountDownLatch(numberOfChefs);   // count starts at 3
+        new Thread(new Chef("Chef A", "Pizza", latch)).start();
+        new Thread(new Chef("Chef B", "Pasta", latch)).start();
+        new Thread(new Chef("Chef C", "Salad", latch)).start();
+        latch.await();                                     // waits until the count reaches 0
+        System.out.println("All dishes are ready, start serving");
+    }
+
+    // 7. BlockingQueue: put, take, offer, poll, peek (2:27:51)
+    static void blockingQueue() throws InterruptedException
+    {
+        BlockingQueue<Integer> taskQueue = new ArrayBlockingQueue<Integer>(2);   // holds at most 2
         Thread producer = new Thread(() ->
         {
             try
             {
-                worker.produce();
+                for (int i = 1; i <= 4; i++)
+                {
+                    taskQueue.put(i);                      // waits while the queue is full
+                    System.out.println("Task produced: " + i);
+                }
             }
             catch (InterruptedException e)
             {
@@ -34,7 +125,12 @@ class SyntaxCheatSheet3_1
         {
             try
             {
-                worker.consume();
+                for (int i = 1; i <= 4; i++)
+                {
+                    int task = taskQueue.take();           // waits while the queue is empty
+                    System.out.println("Task consumed: " + task);
+                    Thread.sleep(50);
+                }
             }
             catch (InterruptedException e)
             {
@@ -45,88 +141,7 @@ class SyntaxCheatSheet3_1
         consumer.start();
         producer.join();
         consumer.join();
-    }
-
-    // 2. ExecutorService: single thread executor (1:30:20)
-    static void singleThreadExecutor()
-    {
-        try (ExecutorService service = Executors.newSingleThreadExecutor())   // closed by itself after the tasks
-        {
-            for (int i = 0; i < 3; i++)
-                service.execute(new Task(i));              // tasks run one after another on one thread
-        }
-        // without try-with-resources: call service.shutdown(); when done
-    }
-
-    // 3. Fixed thread pool (1:36:32)
-    static void fixedThreadPool()
-    {
-        try (ExecutorService service = Executors.newFixedThreadPool(2))   // 2 threads share all the tasks
-        {
-            for (int i = 0; i < 5; i++)
-                service.execute(new Task(i));
-        }
-    }
-
-    static class Worker
-    {
-        private int sequence = 0;
-        private final int top;
-        private final int bottom;
-        private final List<Integer> container;
-        private final Object lock = new Object();
-
-        public Worker(int top, int bottom)
-        {
-            this.top = top;
-            this.bottom = bottom;
-            this.container = new ArrayList<Integer>();
-        }
-
-        public void produce() throws InterruptedException
-        {
-            synchronized (lock)
-            {
-                while (sequence < 6)                       // the course uses while (true)
-                {
-                    if (container.size() == top)
-                    {
-                        System.out.println("Container full, waiting for items to be removed");
-                        lock.wait();
-                    }
-                    else
-                    {
-                        System.out.println(sequence + " added to the container");
-                        container.add(sequence++);
-                        lock.notify();
-                    }
-                    Thread.sleep(50);
-                }
-            }
-        }
-
-        public void consume() throws InterruptedException
-        {
-            synchronized (lock)
-            {
-                int consumed = 0;
-                while (consumed < 6)
-                {
-                    if (container.size() == bottom)
-                    {
-                        System.out.println("Container empty, waiting for items to be added");
-                        lock.wait();
-                    }
-                    else
-                    {
-                        System.out.println(container.remove(0) + " removed from the container");
-                        consumed++;
-                        lock.notify();
-                    }
-                    Thread.sleep(50);
-                }
-            }
-        }
+        System.out.println(taskQueue.offer(7) + " " + taskQueue.peek() + " " + taskQueue.poll() + " " + taskQueue.poll());   // never wait
     }
 
     static class Task implements Runnable
@@ -148,7 +163,56 @@ class SyntaxCheatSheet3_1
             }
             catch (InterruptedException e)
             {
-                throw new RuntimeException(e);             // wraps the checked exception
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    static class ProbeTask implements Runnable
+    {
+        @Override
+        public void run()
+        {
+            System.out.println("Probing endpoint for updates");
+        }
+    }
+
+    static class ReturnValueTask implements Callable<Integer>
+    {
+        @Override
+        public Integer call() throws Exception            // like run(), but returns a value and can throw
+        {
+            Thread.sleep(200);
+            return 12;
+        }
+    }
+
+    static class Chef implements Runnable
+    {
+        private final String name;
+        private final String dish;
+        private final CountDownLatch latch;
+
+        public Chef(String name, String dish, CountDownLatch latch)
+        {
+            this.name = name;
+            this.dish = dish;
+            this.latch = latch;
+        }
+
+        @Override
+        public void run()
+        {
+            try
+            {
+                System.out.println(name + " is preparing " + dish);
+                Thread.sleep(200);
+                System.out.println(name + " has finished preparing " + dish);
+                latch.countDown();                         // count goes down by 1
+            }
+            catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
             }
         }
     }

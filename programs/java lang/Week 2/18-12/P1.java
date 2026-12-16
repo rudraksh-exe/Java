@@ -1,8 +1,8 @@
 /*
- * P1  |  Fri 18 Dec 2026  |  pause at Telusko 12:40:32, after: Parallel streams
+ * P1  |  Fri 18 Dec 2026  |  pause at Telusko 12:25:17, after: Stream API: filter, map, reduce, sorted
  *
- * WAP to fill a list with 10 random marks, print the even marks in sorted order and find the
- * sum of all marks doubled using Random, sorted(), parallelStream(), mapToInt() and sum().
+ * WAP to find the sum of squares of the even numbers in a list using forEach(), stream(),
+ * filter(), map() and reduce().
  *
  * Main class: P1
  */

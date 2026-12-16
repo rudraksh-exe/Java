@@ -1,8 +1,8 @@
 /*
- * P2  |  Mon 28 Dec 2026  |  pause at Bro Code 1:19:45, after: GridLayout
+ * P2  |  Mon 28 Dec 2026  |  pause at Bro Code 3:45:12, after: MouseListener
  *
- * WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the
- * centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
+ * WAP to move a box with the W, A, S and D keys and change its colour when the mouse is
+ * pressed and released on it using KeyListener and MouseListener.
  *
  * Main class: P2
  */

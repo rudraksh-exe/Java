@@ -25,3 +25,17 @@ Logic: a thread runs the code inside run(); implementing Runnable is usually bet
 4. new Thread(new FileDownload()).start();   new VideoDownload().start();   new Thread(song).start();
 Syntax: always call start(); calling run() yourself runs the code on the main thread.
 Main class: P2
+
+------------------------------------------------------------
+
+P3  (pause at freeCodeCamp 0:33:35, after: Join method in Java)
+WAP to add the numbers from 1 to 3000 using three threads that add 1000 numbers each, and print the total only after all of them finish, using join().
+
+Logic: join() makes the calling thread wait until that thread has finished.
+1. class PartSum implements Runnable { int from, to; long sum;  PartSum(int from, int to) { this.from = from; this.to = to; }  public void run() { for (int i = from; i <= to; i++) sum = sum + i; } }
+2. PartSum p1 = new PartSum(1, 1000);  PartSum p2 = new PartSum(1001, 2000);  PartSum p3 = new PartSum(2001, 3000);
+3. Thread t1 = new Thread(p1);  Thread t2 = new Thread(p2);  Thread t3 = new Thread(p3);  start all three
+4. t1.join();  t2.join();  t3.join();
+5. System.out.println("Total: " + (p1.sum + p2.sum + p3.sum));   (4501500)
+Syntax: join() throws InterruptedException, so main needs throws InterruptedException.
+Main class: P3

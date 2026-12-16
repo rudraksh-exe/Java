@@ -1,8 +1,8 @@
 /*
- * P1  |  Thu 17 Dec 2026  |  pause at Telusko 11:53:15, after: Sorting: Comparator and Comparable
+ * P1  |  Thu 17 Dec 2026  |  pause at Telusko 11:20:23, after: Collection API, List and ArrayList
  *
- * WAP to sort students by roll number and by marks (highest first) for class Learner using
- * ArrayList, Comparable (compareTo), Comparator (compare) and Collections.sort().
+ * WAP to store the marks of 5 students and find the highest marks and its position for an
+ * ArrayList<Integer> using add(), get(), indexOf() and an enhanced for loop.
  *
  * Main class: P1
  */

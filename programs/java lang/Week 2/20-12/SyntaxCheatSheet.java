@@ -1,19 +1,20 @@
-// Syntax cheat sheet 2.7 (Sun 20 Dec 2026): Join method in Java, What are Daemon Threads?, What is Thread priority?, What are synchronised blocks?, Problems of using synchronised blocks, Wait & Notify, f-Strings and string formatting, Modules: import, your own module, name check.
-// Only syntax shown in the video segments of the day: freeCodeCamp 0:25:46–1:14:58; Dave Gray 4:16:16–4:56:31.
+// Syntax cheat sheet 2.6 (Sun 20 Dec 2026): What is Thread priority?, What are synchronised blocks?, Problems of using synchronised blocks, Wait & Notify, Producer & Consumer using wait & notify, Introducing Executor Service, Single Thread Executor, Fixed Thread Pool Executor, Lists, 2D Lists, List Methods, Tuples, Unpacking, Dictionaries, Emoji Converter, Functions, Parameters, Keyword Arguments, Return Statement.
+// Only syntax shown in the video segments of the day: freeCodeCamp: Multithreading for Beginners from 0:39:12 to 1:42:18; Mosh: Python Full Course for Beginners from 1:55:50 to 2:48:55.
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.*;
 
-class SyntaxCheatSheet2_7
+class SyntaxCheatSheet2_6
 {
     public static void main(String[] args) throws InterruptedException
     {
-        joinMethod();
         threadPriority();
         synchronizedMethod();
         synchronizedBlocks();
         waitAndNotify();
-        daemonThreads();                                   // kept last: the JVM stops the daemon when main ends
+        producerConsumer();
+        singleThreadExecutor();
+        fixedThreadPool();
     }
 
     static int counter = 0;
@@ -28,60 +29,7 @@ class SyntaxCheatSheet2_7
 
     static final Object lock2 = new Object();
 
-    // 1. join: wait for a thread to finish (0:25:46)
-    static void joinMethod() throws InterruptedException
-    {
-        Thread worker = new Thread(() ->
-        {
-            for (int i = 1; i <= 3; i++)
-                System.out.println("worker " + i);
-        });
-        worker.start();
-        worker.join();                                     // main waits here until worker ends
-        System.out.println("main continues after join");
-    }
-
-    // 2. Daemon threads (0:33:35)
-    static void daemonThreads() throws InterruptedException
-    {
-        Thread background = new Thread(() ->
-        {
-            while (true)                                   // never ends by itself
-            {
-                System.out.println("daemon working in background");
-                try
-                {
-                    Thread.sleep(100);
-                }
-                catch (InterruptedException e)
-                {
-                    throw new RuntimeException(e);
-                }
-            }
-        });
-        Thread user = new Thread(() ->
-        {
-            for (int i = 1; i <= 3; i++)
-            {
-                System.out.println("user thread " + i);
-                try
-                {
-                    Thread.sleep(120);
-                }
-                catch (InterruptedException e)
-                {
-                    throw new RuntimeException(e);
-                }
-            }
-        });
-        background.setDaemon(true);                        // JVM will not wait for this thread
-        background.start();
-        user.start();
-        user.join();
-        System.out.println("main ends, so the daemon is stopped too");
-    }
-
-    // 3. Thread priority and name (0:39:12)
+    // 1. Thread priority and name (0:39:12)
     static void threadPriority() throws InterruptedException
     {
         System.out.println(Thread.currentThread().getName() + " " + Thread.currentThread().getPriority());
@@ -91,7 +39,7 @@ class SyntaxCheatSheet2_7
         one.join();
     }
 
-    // 4. synchronized method (0:43:51)
+    // 2. synchronized method (0:43:51)
     static synchronized void increment()
     {
         counter++;                                         // one thread at a time
@@ -116,7 +64,7 @@ class SyntaxCheatSheet2_7
         System.out.println("Counter: " + counter);         // always 20000
     }
 
-    // 5. synchronized blocks with separate locks (0:54:09)
+    // 3. synchronized blocks with separate locks (0:54:09)
     static void increment1()
     {
         synchronized (lock1)                               // only this block is locked, on lock1
@@ -152,7 +100,7 @@ class SyntaxCheatSheet2_7
         System.out.println(counter1 + " " + counter2);
     }
 
-    // 6. wait and notify (1:05:35)
+    // 4. wait and notify (1:05:35)
     static void methodOne() throws InterruptedException
     {
         synchronized (lock)
@@ -192,5 +140,143 @@ class SyntaxCheatSheet2_7
         thread2.start();
         thread1.join();
         thread2.join();
+    }
+
+    // 5. Producer and consumer with wait and notify (1:14:58)
+    static void producerConsumer() throws InterruptedException
+    {
+        Worker worker = new Worker(2, 0);                  // container holds at most 2 numbers
+        Thread producer = new Thread(() ->
+        {
+            try
+            {
+                worker.produce();
+            }
+            catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
+            }
+        });
+        Thread consumer = new Thread(() ->
+        {
+            try
+            {
+                worker.consume();
+            }
+            catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);
+            }
+        });
+        producer.start();
+        consumer.start();
+        producer.join();
+        consumer.join();
+    }
+
+    // 6. ExecutorService: single thread executor (1:30:20)
+    static void singleThreadExecutor()
+    {
+        try (ExecutorService service = Executors.newSingleThreadExecutor())   // closed by itself after the tasks
+        {
+            for (int i = 0; i < 3; i++)
+                service.execute(new Task(i));              // tasks run one after another on one thread
+        }
+        // without try-with-resources: call service.shutdown(); when done
+    }
+
+    // 7. Fixed thread pool (1:36:32)
+    static void fixedThreadPool()
+    {
+        try (ExecutorService service = Executors.newFixedThreadPool(2))   // 2 threads share all the tasks
+        {
+            for (int i = 0; i < 5; i++)
+                service.execute(new Task(i));
+        }
+    }
+
+    static class Worker
+    {
+        private int sequence = 0;
+        private final int top;
+        private final int bottom;
+        private final List<Integer> container;
+        private final Object lock = new Object();
+
+        public Worker(int top, int bottom)
+        {
+            this.top = top;
+            this.bottom = bottom;
+            this.container = new ArrayList<Integer>();
+        }
+
+        public void produce() throws InterruptedException
+        {
+            synchronized (lock)
+            {
+                while (sequence < 6)                       // the course uses while (true)
+                {
+                    if (container.size() == top)
+                    {
+                        System.out.println("Container full, waiting for items to be removed");
+                        lock.wait();
+                    }
+                    else
+                    {
+                        System.out.println(sequence + " added to the container");
+                        container.add(sequence++);
+                        lock.notify();
+                    }
+                    Thread.sleep(50);
+                }
+            }
+        }
+
+        public void consume() throws InterruptedException
+        {
+            synchronized (lock)
+            {
+                int consumed = 0;
+                while (consumed < 6)
+                {
+                    if (container.size() == bottom)
+                    {
+                        System.out.println("Container empty, waiting for items to be added");
+                        lock.wait();
+                    }
+                    else
+                    {
+                        System.out.println(container.remove(0) + " removed from the container");
+                        consumed++;
+                        lock.notify();
+                    }
+                    Thread.sleep(50);
+                }
+            }
+        }
+    }
+
+    static class Task implements Runnable
+    {
+        private final int taskId;
+
+        public Task(int taskId)
+        {
+            this.taskId = taskId;
+        }
+
+        @Override
+        public void run()
+        {
+            System.out.println("Task " + taskId + " run by " + Thread.currentThread().getName());
+            try
+            {
+                Thread.sleep(100);
+            }
+            catch (InterruptedException e)
+            {
+                throw new RuntimeException(e);             // wraps the checked exception
+            }
+        }
     }
 }

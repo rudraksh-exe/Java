@@ -1,8 +1,9 @@
 /*
- * P1  |  Mon 28 Dec 2026  |  pause at Bro Code 0:56:19, after: buttons
+ * P1  |  Mon 28 Dec 2026  |  pause at Bro Code 3:21:25, after: color chooser
  *
- * WAP to count how many times a button is clicked and show the count in a label for class
- * ClickFrame using JPanel, JButton and ActionListener.
+ * WAP to make a File menu where Open shows the chosen file's path in a label, Colour changes
+ * the label's text colour and Exit closes the program, using JMenuBar, JFileChooser and
+ * JColorChooser.
  *
  * Main class: P1
  */

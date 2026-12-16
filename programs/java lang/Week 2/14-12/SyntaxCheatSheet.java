@@ -1,5 +1,5 @@
-// Syntax cheat sheet 2.1 (Mon 14 Dec 2026): Errors, exceptions and try-catch, Multiple catch and exception hierarchy, throw and custom exceptions, throws (ducking exceptions), Start Here: install Python and VS Code, first file, Python Basics: variables, print, comments, Operators: arithmetic, comparison, logical, ternary, Strings: methods, indexes and slices.
-// Only syntax shown in the video segments of the day: Telusko 9:10:41–9:55:29; Dave Gray 0:00:00–1:10:48.
+// Syntax cheat sheet 2.1 (Mon 14 Dec 2026): Errors, exceptions and try-catch, Multiple catch and exception hierarchy, throw and custom exceptions, throws (ducking exceptions), Introduction, Installing Python 3 and PyCharm, Your First Python Program, How Python Code Gets Executed, Variables, Receiving Input, Type Conversion, Strings, Formatted Strings, String Methods, Arithmetic Operations, Operator Precedence.
+// Only syntax shown in the video segments of the day: Telusko 9:10:41–9:55:29; Mosh 0:00:00–0:55:04.
 import java.io.*;
 import java.util.*;
 

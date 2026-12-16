@@ -1,54 +1,57 @@
 HINTS for 28-12
 ============================================================
 
-P1  (pause at Bro Code 0:56:19, after: buttons)
-WAP to count how many times a button is clicked and show the count in a label for class ClickFrame using JPanel, JButton and ActionListener.
+P1  (pause at Bro Code 3:21:25, after: color chooser)
+WAP to make a File menu where Open shows the chosen file's path in a label, Colour changes the label's text colour and Exit closes the program, using JMenuBar, JFileChooser and JColorChooser.
 
-Logic: a click fires an ActionEvent; the class that implements ActionListener reacts in actionPerformed().
-1. import java.awt.event.*;   class ClickFrame extends JFrame implements ActionListener { JButton button; JLabel label; int count = 0;
-2.   ClickFrame() { button = new JButton("Click me");  button.setFocusable(false);  button.addActionListener(this);  label = new JLabel("Clicks: 0");
-3.     JPanel panel = new JPanel();  panel.setBackground(Color.lightGray);  panel.add(button);  panel.add(label);  this.add(panel);  this.setSize(300, 200);  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
-4.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { count++;  label.setText("Clicks: " + count); } } }
-Syntax: addActionListener(this) works because the frame itself implements ActionListener.
+Logic: JMenuBar holds JMenus, a JMenu holds JMenuItems; each item gets an ActionListener.
+1. import java.io.File;   class MenuFrame extends JFrame implements ActionListener { JMenuItem openItem, colourItem, exitItem;  JLabel label = new JLabel("No file chosen");
+2.   constructor: JMenuBar menuBar = new JMenuBar();  JMenu fileMenu = new JMenu("File");  create the 3 items, addActionListener(this) on each, fileMenu.add(...) each;  menuBar.add(fileMenu);  this.setJMenuBar(menuBar);  this.add(label);  size, close, visible
+3.   if (e.getSource() == openItem) { JFileChooser fileChooser = new JFileChooser();  fileChooser.setCurrentDirectory(new File("."));  int response = fileChooser.showOpenDialog(null);  if (response == JFileChooser.APPROVE_OPTION) label.setText(fileChooser.getSelectedFile().getAbsolutePath()); }
+4.   if (e.getSource() == colourItem) { Color color = JColorChooser.showDialog(null, "Pick a colour", Color.black);  label.setForeground(color); }
+5.   if (e.getSource() == exitItem) System.exit(0);
+Syntax: fileMenu.setMnemonic(KeyEvent.VK_F) opens the menu with Alt + F.
 Main class: P1
 
 ------------------------------------------------------------
 
-P2  (pause at Bro Code 1:19:45, after: GridLayout)
-WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
+P2  (pause at Bro Code 3:45:12, after: MouseListener)
+WAP to move a box with the W, A, S and D keys and change its colour when the mouse is pressed and released on it using KeyListener and MouseListener.
 
-Logic: a layout manager decides where components go: BorderLayout = 5 areas, GridLayout = equal cells, FlowLayout = one row, left to right.
-1. JFrame frame = new JFrame();  frame.setLayout(new BorderLayout(10, 10));  frame.setSize(320, 400);
-2. JLabel display = new JLabel("0");  display.setPreferredSize(new Dimension(100, 60));  frame.add(display, BorderLayout.NORTH);
-3. JPanel keypad = new JPanel();  keypad.setLayout(new GridLayout(4, 4, 5, 5));  String keys[] = {"7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"};  for (String k : keys) keypad.add(new JButton(k));  frame.add(keypad, BorderLayout.CENTER);
-4. JPanel bottom = new JPanel();  bottom.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 10));  bottom.add(new JButton("Clear"));  bottom.add(new JButton("OK"));  frame.add(bottom, BorderLayout.SOUTH);
-5. frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setVisible(true);
-Syntax: setPreferredSize() is used by Border and Flow layouts; setBounds() only works with setLayout(null).
+Logic: KeyListener reacts to keys, MouseListener to the mouse; the class implements both and writes all their methods.
+1. class BoxFrame extends JFrame implements KeyListener, MouseListener { JLabel box;
+2.   constructor: box = new JLabel();  box.setBounds(100, 100, 80, 80);  box.setBackground(Color.red);  box.setOpaque(true);  box.addMouseListener(this);  this.addKeyListener(this);  this.setLayout(null);  this.add(box);  size 500 x 500, close, visible
+3.   public void keyTyped(KeyEvent e) { switch (e.getKeyChar()) { case 'a': box.setLocation(box.getX() - 10, box.getY()); break;  case 'd': x + 10;  case 'w': y - 10;  case 's': y + 10 } }
+4.   public void mousePressed(MouseEvent e) { box.setBackground(Color.yellow); }   public void mouseReleased(MouseEvent e) { box.setBackground(Color.green); }
+5.   write keyPressed, keyReleased, mouseClicked, mouseEntered and mouseExited with empty bodies
+Syntax: every method of an interface must be written, even if some bodies stay empty.
 Main class: P2
 
 ------------------------------------------------------------
 
-P3  (pause at Bro Code 1:38:12, after: open new window)
-WAP to open a Dashboard window when the Login button is clicked and close the login window for classes LoginPage and Dashboard.
+P3  (pause at Bro Code 3:59:29, after: drag & drop)
+WAP to drag an image around a panel with the mouse for class DragPanel using MouseAdapter, MouseMotionAdapter, Point and paintComponent().
 
-Logic: each window is its own JFrame; dispose() closes one window without ending the program.
-1. class LoginPage implements ActionListener { JFrame frame = new JFrame();  JButton loginButton = new JButton("Login");
-2.   LoginPage() { loginButton.setBounds(100, 160, 200, 40);  loginButton.setFocusable(false);  loginButton.addActionListener(this);  frame.add(loginButton);  frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); }
-3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == loginButton) { frame.dispose();  Dashboard d = new Dashboard(); } } }
-4. class Dashboard { JFrame frame = new JFrame();  JLabel label = new JLabel("Welcome!");  Dashboard() { label.setBounds(0, 0, 200, 50);  label.setFont(new Font(null, Font.PLAIN, 25));  frame.add(label);  frame.setSize(420, 420);  frame.setLayout(null);  frame.setVisible(true); } }
-5. main: new LoginPage();
-Syntax: with frame.setLayout(null) you place each component yourself with setBounds(x, y, width, height).
+Logic: remember where the mouse was pressed; on every drag, move the image by the distance the mouse moved, then repaint.
+1. class DragPanel extends JPanel { ImageIcon image = new ImageIcon("image.png");  Point imageCorner = new Point(0, 0);  Point prevPt;
+2.   DragPanel() { this.addMouseListener(new ClickListener());  this.addMouseMotionListener(new DragListener()); }
+3.   public void paintComponent(Graphics g) { super.paintComponent(g);  image.paintIcon(this, g, (int) imageCorner.getX(), (int) imageCorner.getY()); }
+4.   class ClickListener extends MouseAdapter { public void mousePressed(MouseEvent e) { prevPt = e.getPoint(); } }
+5.   class DragListener extends MouseMotionAdapter { public void mouseDragged(MouseEvent e) { Point currentPt = e.getPoint();  imageCorner.translate((int) (currentPt.getX() - prevPt.getX()), (int) (currentPt.getY() - prevPt.getY()));  prevPt = currentPt;  repaint(); } } }
+6. add a DragPanel to a 600 x 600 JFrame; image.png is already in this day's folder, so run the program from there
+Syntax: MouseAdapter and MouseMotionAdapter let you write only the methods you need.
 Main class: P3
 
 ------------------------------------------------------------
 
-P4  (pause at Bro Code 1:59:36, after: textfields)
-WAP to read a username from a text field and greet the user in a message dialog, or show an error dialog if it is empty, using JTextField and JOptionPane.
+P4  (pause at Bro Code 4:11:38, after: key bindings)
+WAP to move a player box with the arrow keys using key bindings (getInputMap(), getActionMap(), KeyStroke and AbstractAction).
 
-Logic: getText() reads what was typed; JOptionPane shows ready-made pop-up dialogs.
-1. class GreetFrame extends JFrame implements ActionListener { JTextField textField; JButton button;
-2.   GreetFrame() { this.setLayout(new FlowLayout());  textField = new JTextField();  textField.setPreferredSize(new Dimension(250, 40));  button = new JButton("Submit");  button.addActionListener(this);  this.add(textField);  this.add(button);  this.pack();  this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);  this.setVisible(true); }
-3.   public void actionPerformed(ActionEvent e) { if (e.getSource() == button) { String name = textField.getText();
-4.     if (name.equals("")) JOptionPane.showMessageDialog(null, "Please enter a name", "Error", JOptionPane.ERROR_MESSAGE);  else JOptionPane.showMessageDialog(null, "Hello " + name, "Welcome", JOptionPane.INFORMATION_MESSAGE); } } }
-Syntax: showMessageDialog(parent, message, title, message type).
+Logic: a key binding maps a key to a name, and the name to an Action that runs when the key is pressed.
+1. class Game { JFrame frame = new JFrame();  JLabel player = new JLabel();  Action upAction = new UpAction();  Action downAction = new DownAction();   (also left and right)
+2.   Game() { player.setBounds(100, 100, 50, 50);  player.setBackground(Color.blue);  player.setOpaque(true);
+3.     player.getInputMap().put(KeyStroke.getKeyStroke("UP"), "upAction");  player.getActionMap().put("upAction", upAction);   (same for DOWN, LEFT, RIGHT)
+4.     frame.setLayout(null);  frame.add(player);  size, close, visible }
+5.   class UpAction extends AbstractAction { public void actionPerformed(ActionEvent e) { player.setLocation(player.getX(), player.getY() - 10); } }   (DownAction y + 10, LeftAction x - 10, RightAction x + 10)
+Syntax: KeyStroke.getKeyStroke('w') is for letter keys, KeyStroke.getKeyStroke("UP") for arrow keys.
 Main class: P4

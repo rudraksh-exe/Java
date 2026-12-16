@@ -1,9 +1,8 @@
 /*
- * P2  |  Fri 18 Dec 2026  |  pause at Telusko 12:55:40, after: Optional, method and constructor references
+ * P2  |  Fri 18 Dec 2026  |  pause at Telusko 12:40:32, after: Parallel streams
  *
- * WAP to find the first name containing 'x', print all names in upper case and create Member
- * objects from the names using Optional, orElse(), method references and a constructor
- * reference.
+ * WAP to fill a list with 10 random marks, print the even marks in sorted order and find the
+ * sum of all marks doubled using Random, sorted(), parallelStream(), mapToInt() and sum().
  *
  * Main class: P2
  */

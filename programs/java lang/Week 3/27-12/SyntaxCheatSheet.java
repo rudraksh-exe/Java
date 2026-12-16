@@ -1,5 +1,5 @@
-// Syntax cheat sheet 3.7 (Sun 27 Dec 2026): Java class file and bytecode, Classloading engine, Execution engine: interpretators, JIT, AOT, Meta information access subsystem: reflection, indy, JNI, Threading, exception handling, synchronization, Memory management: heap, allocation, GC, Manageability and Monitoring, JVM Overview, frames, labels, Plotting, Plotting Case Study, Regular Expressions, Regexp Modularity, Regexp Extractions.
-// Only syntax shown in the video segments of the day: JetBrains 0:03:06–0:55:48; Bro Code 0:00:00–0:29:35; recluze 2:38:01–3:09:52.
+// Syntax cheat sheet 3.7 (Sun 27 Dec 2026): checkboxes, radio buttons, combo boxes, sliders, progress bar, menubars, select a file, Packages, Generating Random Values, Working with Directories, PyPI and pip, Project: Automation with Python (spreadsheets), Intro, Lists: slicing, copies, comprehensions.
+// Only syntax shown in the video segments of the day: Bro Code: Java Swing GUI Full Course ☕ from 1:59:36 to 3:15:03; Mosh: Python Full Course for Beginners from 3:30:12 to 4:10:18; Patrick Loeber: Intermediate Python Programming Course from 0:00:00 to 0:16:30.
 // Run: java SyntaxCheatSheet.java 1   (the number picks a section)
 import java.awt.*;
 import java.awt.event.*;
@@ -16,54 +16,29 @@ class SyntaxCheatSheet3_7
         switch (section)
         {
             case 1:
-                frames();
+                new CheckBoxFrame();
                 break;
             case 2:
-                labels();
+                new RadioFrame();
+                break;
+            case 3:
+                new ComboFrame();
+                break;
+            case 4:
+                new SliderDemo();
+                break;
+            case 5:
+                progressBar();
+                break;
+            case 6:
+                new MenuFrame();
+                break;
+            case 7:
+                new FileFrame();
                 break;
             default:
-                System.out.println("Pick a section from 1 to 2");
+                System.out.println("Pick a section from 1 to 7");
         }
-    }
-
-    // 1. Frames (0:00:00)
-    static void frames()
-    {
-        JFrame frame = new JFrame();                       // a window
-        frame.setTitle("JFrame title goes here");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);   // close button ends the program
-        frame.setResizable(false);
-        frame.setSize(420, 420);                           // width, height in pixels
-        ImageIcon image = new ImageIcon("image.png");      // image file in the folder you run from
-        frame.setIconImage(image.getImage());
-        frame.getContentPane().setBackground(new Color(0x123456));   // hex colour, or new Color(r, g, b)
-        frame.setVisible(true);
-    }
-
-    // 2. Labels (0:12:09)
-    static void labels()
-    {
-        ImageIcon image = new ImageIcon("image.png");
-        Border border = BorderFactory.createLineBorder(Color.green, 3);
-        JLabel label = new JLabel();
-        label.setText("bro, do you even code?");
-        label.setIcon(image);
-        label.setHorizontalTextPosition(JLabel.CENTER);    // text LEFT, CENTER or RIGHT of the image
-        label.setVerticalTextPosition(JLabel.TOP);         // text TOP, CENTER or BOTTOM of the image
-        label.setForeground(new Color(0x00FF00));          // text colour
-        label.setFont(new Font("MV Boli", Font.PLAIN, 20));
-        label.setIconTextGap(-25);                         // gap between text and image
-        label.setBackground(Color.black);
-        label.setOpaque(true);                             // needed to show the background colour
-        label.setBorder(border);
-        label.setVerticalAlignment(JLabel.CENTER);         // place of image + text inside the label
-        label.setHorizontalAlignment(JLabel.CENTER);
-        JFrame frame = new JFrame();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(label);
-        frame.pack();                                      // frame size fits its components
-        frame.setVisible(true);
-        // with frame.setLayout(null) place it yourself: label.setBounds(100, 100, 250, 250);
     }
 
     static class ButtonFrame extends JFrame implements ActionListener
@@ -188,6 +163,7 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 1. Check boxes (1:59:36)
     static class CheckBoxFrame extends JFrame implements ActionListener
     {
         JButton button = new JButton("Submit");
@@ -216,6 +192,7 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 2. Radio buttons (2:07:58)
     static class RadioFrame extends JFrame implements ActionListener
     {
         JRadioButton pizzaButton = new JRadioButton("pizza");
@@ -252,6 +229,7 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 3. Combo boxes (2:18:16)
     static class ComboFrame extends JFrame implements ActionListener
     {
         String[] animals = {"dog", "cat", "bird"};
@@ -280,6 +258,7 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 4. Sliders and ChangeListener (2:28:12)
     static class SliderDemo implements ChangeListener
     {
         JFrame frame = new JFrame("Slider Demo");
@@ -314,6 +293,40 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 5. Progress bar (2:40:45)
+    static void progressBar()
+    {
+        JProgressBar bar = new JProgressBar(0, 100);       // min, max
+        bar.setValue(0);
+        bar.setBounds(0, 0, 420, 50);
+        bar.setStringPainted(true);                        // shows the percentage
+        bar.setFont(new Font("MV Boli", Font.BOLD, 25));
+        bar.setForeground(Color.red);
+        bar.setBackground(Color.black);
+        JFrame frame = new JFrame();
+        frame.add(bar);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(420, 420);
+        frame.setLayout(null);
+        frame.setVisible(true);
+        int counter = 0;
+        while (counter <= 100)
+        {
+            bar.setValue(counter);
+            try
+            {
+                Thread.sleep(50);
+            }
+            catch (InterruptedException e)
+            {
+                e.printStackTrace();
+            }
+            counter += 1;
+        }
+        bar.setString("Done! :)");                         // replaces the percentage text
+    }
+
+    // 6. Menu bar (2:51:23)
     static class MenuFrame extends JFrame implements ActionListener
     {
         JMenuItem loadItem = new JMenuItem("Load");
@@ -354,6 +367,7 @@ class SyntaxCheatSheet3_7
         }
     }
 
+    // 7. Select a file with JFileChooser (3:06:05)
     static class FileFrame extends JFrame implements ActionListener
     {
         JButton button = new JButton("Select File");

@@ -1,26 +1,38 @@
 HINTS for 23-12
 ============================================================
 
-P1  (pause at freeCodeCamp 2:54:38, after: Concurrent Map)
-WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and put(), computing a square only when it is not already in the cache.
+P1  (pause at freeCodeCamp 4:09:31, after: Reentrant Locks)
+WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two Conditions (await and signal) and unlock() in finally.
 
-Logic: ConcurrentHashMap lets many threads read and write safely without locking the whole map.
-1. static ConcurrentHashMap<Integer, Integer> cache = new ConcurrentHashMap<Integer, Integer>();
-2. static int square(int n) { Integer value = cache.get(n);  if (value == null) { System.out.println(n + " not in cache, computing");  try { Thread.sleep(500); } catch (InterruptedException e) { System.out.println(e); }  value = n * n;  cache.put(n, value); }  return value; }
-3. start three threads that each print square(5) and square(6)
-4. later calls return straight from the cache, without "computing"
-Syntax: get() returns null when the key is not in the map.
+Logic: a Lock does what synchronized does, but you lock and unlock it yourself; a Condition is a waiting room you await() in until someone signal()s.
+1. Lock lock = new ReentrantLock();  Condition notFull = lock.newCondition();  Condition notEmpty = lock.newCondition();  Queue<Integer> buffer = new LinkedList<Integer>();
+2. void produce(int item) throws InterruptedException { lock.lock(); try { while (buffer.size() == 3) notFull.await(); buffer.offer(item); System.out.println("Produced " + item); notEmpty.signal(); } finally { lock.unlock(); } }
+3. int consume() throws InterruptedException { lock.lock(); try { while (buffer.isEmpty()) notEmpty.await(); int item = buffer.poll(); notFull.signal(); return item; } finally { lock.unlock(); } }
+4. producer thread calls produce(1..10); consumer thread prints consume() 10 times
+Syntax: always unlock() in finally. Reentrant = the same thread may lock() again; getHoldCount() tells how many times.
 Main class: P1
 
 ------------------------------------------------------------
 
-P2  (pause at freeCodeCamp 3:09:44, after: Cyclic Barrier)
-WAP to make three runner threads wait at the start line and start together using CyclicBarrier await() and a barrier action.
+P2  (pause at freeCodeCamp 4:21:19, after: Read Write Locks)
+WAP to let three reader threads read a product price while one writer thread changes it using ReentrantReadWriteLock readLock() and writeLock().
 
-Logic: a barrier waits until N threads call await(), then lets all of them go; unlike a latch it can be used again.
-1. CyclicBarrier barrier = new CyclicBarrier(3, () -> System.out.println("GO!"));
-2. class Runner implements Runnable { String name; int delay; CyclicBarrier barrier;  (constructor sets all three)
-3.     public void run() { try { Thread.sleep(delay); System.out.println(name + " at the start line"); barrier.await(); System.out.println(name + " running"); } catch (InterruptedException | BrokenBarrierException e) { System.out.println(e); } } }
-4. start three runners with delays 300, 600 and 900
-Syntax: await() throws InterruptedException and BrokenBarrierException.
+Logic: many threads can hold the read lock together; the write lock is held by one thread alone.
+1. static int price = 100;  static ReadWriteLock rw = new ReentrantReadWriteLock();  static Lock readLock = rw.readLock();  static Lock writeLock = rw.writeLock();
+2. static int readPrice() { readLock.lock(); try { return price; } finally { readLock.unlock(); } }
+3. static void setPrice(int p) { writeLock.lock(); try { price = p; } finally { writeLock.unlock(); } }
+4. three reader threads print readPrice() 5 times each with sleep(100); one writer thread calls setPrice(100 + i) 5 times with sleep(150)
+Syntax: use the read lock for code that only reads, the write lock for code that changes the data.
 Main class: P2
+
+------------------------------------------------------------
+
+P3  (pause at freeCodeCamp 5:00:34, after: What are Atomic Variables?)
+WAP to count 20,000 page visits from two threads correctly using AtomicInteger incrementAndGet() and get().
+
+Logic: AtomicInteger does read-add-write as one step, so no synchronized is needed.
+1. import java.util.concurrent.atomic.*;   static AtomicInteger visits = new AtomicInteger(0);
+2. Runnable visit = () -> { for (int i = 1; i <= 10000; i++) visits.incrementAndGet(); };
+3. Thread t1 = new Thread(visit);  Thread t2 = new Thread(visit);  start both, join both
+4. System.out.println("Visits: " + visits.get());   (always 20000)
+Main class: P3

@@ -1,8 +1,9 @@
 /*
- * P3  |  Fri 18 Dec 2026  |  pause at Telusko 13:12:10, after: Sealed classes
+ * P3  |  Fri 18 Dec 2026  |  pause at Telusko 12:55:40, after: Optional, method and constructor references
  *
- * WAP to calculate the area of a circle and a square for sealed abstract class Shape that
- * permits only Circle and Square, using var for local variables.
+ * WAP to find the first name containing 'x', print all names in upper case and create Member
+ * objects from the names using Optional, orElse(), method references and a constructor
+ * reference.
  *
  * Main class: P3
  */

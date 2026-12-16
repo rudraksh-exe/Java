@@ -1,10 +1,51 @@
 /*
- * P3  |  Wed 16 Dec 2026  |  pause at Telusko 11:37:32, after: Set and Map
+ * P3  |  Wed 16 Dec 2026  |  pause at Telusko 11:05:55, after: Race condition, synchronized, thread states
  *
- * WAP to store students' marks with their names and print every student and the distinct marks
- * in sorted order using HashMap (put, get, keySet) and a TreeSet with an Iterator.
+ * WAP to count website hits from two threads correctly for class Counter using a synchronized
+ * method and join().
  *
  * Main class: P3
  */
 
-package java_lang.week2.d16_12;
+class Counter
+{
+    int count;
+    public synchronized void count()
+    {
+        count++;
+    }
+}
+public class P3
+{
+    /**
+     * @param args
+     */
+    public static void main(String[] args) throws InterruptedException
+    {
+        Counter c = new Counter();
+        Runnable obj1 = () ->
+        {
+            for (int i = 0;i<50000 ; i++)
+            {
+                c.count();
+            }
+        };
+        Runnable obj2 = () ->
+        {
+            for (int i = 0;i<50000 ; i++)
+            {
+                c.count();
+            }
+        };
+        Thread t1 = new Thread(obj1);
+        Thread t2 = new Thread(obj2);
+
+        t1.start();
+        t2.start();
+        
+        t1.join();
+        t2.join();
+        System.out.println(c.count);
+    }
+
+}

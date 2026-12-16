@@ -1,5 +1,5 @@
-// Syntax cheat sheet 3.3 (Wed 23 Dec 2026): Concurrent Map, Cyclic Barrier, Exchanger, Virtual environments and pip: requests, File operations: open, read, write, append, delete.
-// Only syntax shown in the video segments of the day: freeCodeCamp 2:41:45–3:22:52; Dave Gray 6:53:59–7:46:00.
+// Syntax cheat sheet 3.3 (Wed 23 Dec 2026): Reentrant Locks, Read Write Locks, Visibility Problem in Java, Deadlocks in Java, What are Atomic Variables?.
+// Only syntax shown in the video segments of the day: freeCodeCamp: Multithreading for Beginners from 3:58:58 till 5:00:34.
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
@@ -9,116 +9,147 @@ class SyntaxCheatSheet3_3
 {
     public static void main(String[] args) throws Exception
     {
-        concurrentMap();
-        cyclicBarrier();
-        exchanger();
+        reentrantLocks();
+        readWriteLocks();
+        visibility();
+        atomicVariables();
     }
 
-    static final Map<String, String> cache = new ConcurrentHashMap<String, String>();
+    static final ReentrantLock nestedLock = new ReentrantLock();
 
-    // 1. ConcurrentHashMap as a cache (2:41:45)
-    static String compute(String key)
-    {
-        return key + "-value";                             // stands for slow work
-    }
+    static int sharedCount = 0;
 
-    static String getCachedValue(String key)
+    static final ReadWriteLock readWriteLock = new ReentrantReadWriteLock();
+
+    static final Lock readLock = readWriteLock.readLock();
+
+    static final Lock writeLock = readWriteLock.writeLock();
+
+    static volatile boolean flag = false;
+
+    static final AtomicInteger atomicCounter = new AtomicInteger(0);
+
+    // 1. ReentrantLock: lock again, getHoldCount, tryLock (3:58:58)
+    static void outerMethod()
     {
-        String value = cache.get(key);
-        if (value == null)                                 // not cached yet
+        nestedLock.lock();
+        try
         {
-            value = compute(key);
-            cache.put(key, value);
+            System.out.println("Outer method, hold count " + nestedLock.getHoldCount());
+            innerMethod();                                 // same thread can take the same lock again
         }
-        return value;
-    }
-
-    static void concurrentMap() throws InterruptedException
-    {
-        Thread[] threads = new Thread[3];
-        for (int i = 0; i < 3; i++)
+        finally
         {
-            String key = "key" + (i % 2);
-            threads[i] = new Thread(() -> System.out.println(key + " -> " + getCachedValue(key)));
-            threads[i].start();
+            nestedLock.unlock();
         }
-        for (int i = 0; i < 3; i++)
-            threads[i].join();
     }
 
-    // 2. CyclicBarrier (2:54:38)
-    static void cyclicBarrier() throws InterruptedException
+    static void innerMethod()
     {
-        int groupSize = 3;
-        CyclicBarrier barrier = new CyclicBarrier(groupSize, () -> System.out.println("All tourists arrived, next stage"));   // runs once all arrive
-        Thread[] tourists = new Thread[groupSize];
-        for (int i = 0; i < groupSize; i++)
+        nestedLock.lock();
+        try
         {
-            tourists[i] = new Thread(new Tourist(i, barrier));
-            tourists[i].start();
+            System.out.println("Inner method, hold count " + nestedLock.getHoldCount());
         }
-        for (int i = 0; i < groupSize; i++)
-            tourists[i].join();
+        finally
+        {
+            nestedLock.unlock();
+        }
     }
 
-    // 3. Exchanger (3:09:44)
-    static void exchanger() throws InterruptedException
+    static void reentrantLocks() throws InterruptedException
     {
-        Exchanger<Integer> exchanger = new Exchanger<Integer>();
-        Thread first = new Thread(() ->
+        outerMethod();
+        if (nestedLock.tryLock(100, TimeUnit.MILLISECONDS))   // gives up after 100 ms instead of waiting forever
         {
             try
             {
-                int received = exchanger.exchange(10);     // waits for the other thread, then both swap values
-                System.out.println("First thread got " + received);
+                System.out.println("Got the lock with tryLock");
             }
-            catch (InterruptedException e)
+            finally
             {
-                throw new RuntimeException(e);
+                nestedLock.unlock();
             }
+        }
+        // new ReentrantLock(true) makes a fair lock: the longest waiting thread goes first
+    }
+
+    // 2. ReadWriteLock (4:09:31)
+    static void incrementShared()
+    {
+        writeLock.lock();                                  // one writer, and no readers meanwhile
+        try
+        {
+            sharedCount++;
+        }
+        finally
+        {
+            writeLock.unlock();
+        }
+    }
+
+    static int readShared()
+    {
+        readLock.lock();                                   // many readers can hold it together
+        try
+        {
+            return sharedCount;
+        }
+        finally
+        {
+            readLock.unlock();
+        }
+    }
+
+    static void readWriteLocks() throws InterruptedException
+    {
+        Thread writer = new Thread(() ->
+        {
+            for (int i = 0; i < 1000; i++)
+                incrementShared();
         });
-        Thread second = new Thread(() ->
-        {
-            try
-            {
-                int received = exchanger.exchange(20);
-                System.out.println("Second thread got " + received);
-            }
-            catch (InterruptedException e)
-            {
-                throw new RuntimeException(e);
-            }
-        });
-        first.start();
-        second.start();
-        first.join();
-        second.join();
+        Thread reader = new Thread(() -> System.out.println("Reader sees " + readShared()));
+        writer.start();
+        reader.start();
+        writer.join();
+        reader.join();
+        System.out.println("Shared count: " + readShared());
     }
 
-    static class Tourist implements Runnable
+    // 3. Visibility problem and volatile (4:21:19)
+    static void visibility() throws InterruptedException
     {
-        private final int touristId;
-        private final CyclicBarrier barrier;
-
-        public Tourist(int touristId, CyclicBarrier barrier)
+        Thread watcher = new Thread(() ->
         {
-            this.touristId = touristId;
-            this.barrier = barrier;
-        }
+            while (!flag)
+            {
+                // keeps checking; volatile makes sure the change is seen
+            }
+            System.out.println("Watcher saw the flag change");
+        });
+        watcher.start();
+        Thread.sleep(100);
+        flag = true;
+        watcher.join();
+    }
 
-        @Override
-        public void run()
+    // 4. Atomic variables (4:48:22)
+    static void atomicVariables() throws InterruptedException
+    {
+        Thread one = new Thread(() ->
         {
-            try
-            {
-                Thread.sleep(touristId * 100);
-                System.out.println("Tourist " + touristId + " arrived");
-                barrier.await();                           // waits for the whole group; then the barrier resets
-            }
-            catch (InterruptedException | BrokenBarrierException e)
-            {
-                throw new RuntimeException(e);
-            }
-        }
+            for (int i = 0; i < 1000; i++)
+                atomicCounter.incrementAndGet();           // ++ done as one safe step
+        });
+        Thread two = new Thread(() ->
+        {
+            for (int i = 0; i < 1000; i++)
+                atomicCounter.incrementAndGet();
+        });
+        one.start();
+        two.start();
+        one.join();
+        two.join();
+        System.out.println("Atomic counter: " + atomicCounter.get());   // always 2000
     }
 }

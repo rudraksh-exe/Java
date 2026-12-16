@@ -1,20 +1,34 @@
-// Syntax cheat sheet 2.5 (Fri 18 Dec 2026): Parallel streams, Optional, method and constructor references, Sealed classes, Functions: arguments, defaults, args and kwargs, Recursion.
-// Only syntax shown in the video segments of the day: Telusko 12:25:17–13:12:10; Dave Gray 3:05:48–3:37:55.
+// Syntax cheat sheet 2.4 (Fri 18 Dec 2026): Stream API: filter, map, reduce, sorted, Parallel streams, Optional, method and constructor references, Sealed classes.
+// Only syntax shown in the video segments of the day: Telusko: Complete Java Development: Spring Boot, Microservices, Spring AI from 12:05:01 till 13:12:10.
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.stream.*;
 
-class SyntaxCheatSheet2_5
+class SyntaxCheatSheet2_4
 {
     public static void main(String[] args) throws InterruptedException
     {
+        streamApi();
         sortedAndParallel();
         optionalAndReferences();
         varKeyword();
         sealedClasses();
     }
 
-    // 1. sorted and parallel streams (12:25:17)
+    // 1. Stream API: filter, map, reduce (12:05:01)
+    static void streamApi()
+    {
+        List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
+        Stream<Integer> s1 = nums.stream();                // a stream can be used only once
+        Stream<Integer> s2 = s1.filter(n -> n % 2 == 0);   // keeps even numbers
+        Stream<Integer> s3 = s2.map(n -> n * 2);           // doubles each number
+        int result = s3.reduce(0, (c, e) -> c + e);        // adds all, starting from 0
+        System.out.println(result);
+        int oddSum = nums.stream().filter(n -> n % 2 == 1).map(n -> n * 2).reduce(0, (c, e) -> c + e);
+        System.out.println(oddSum);
+    }
+
+    // 2. sorted and parallel streams (12:25:17)
     static void sortedAndParallel()
     {
         List<Integer> nums = Arrays.asList(4, 5, 7, 3, 2, 6);
@@ -35,7 +49,7 @@ class SyntaxCheatSheet2_5
         System.out.println(sum1 + " " + sum2 + " | seq " + (endSeq - startSeq) + " ms, parallel " + (endPara - startPara) + " ms");
     }
 
-    // 2. Optional, method reference, constructor reference (12:40:32)
+    // 3. Optional, method reference, constructor reference (12:40:32)
     static void optionalAndReferences()
     {
         List<String> names = Arrays.asList("Navin", "Laxmi", "John", "Kishor");
@@ -47,7 +61,7 @@ class SyntaxCheatSheet2_5
         System.out.println(studs);
     }
 
-    // 3. var: type taken from the value (12:46:15)
+    // 4. var: type taken from the value (12:46:15)
     static void varKeyword()
     {
         var num = 8;                                       // int
@@ -56,7 +70,7 @@ class SyntaxCheatSheet2_5
         System.out.println(num + " " + nums.length + " " + text);
     }
 
-    // 4. Sealed classes: sealed, permits, final, non-sealed (12:55:40)
+    // 5. Sealed classes: sealed, permits, final, non-sealed (12:55:40)
     static void sealedClasses()
     {
         Vehicle v = new SportsBike();                      // allowed because Bike is non-sealed

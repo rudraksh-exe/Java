@@ -1,8 +1,8 @@
 /*
- * P1  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:26:31, after: Producer & Consumer using wait & notify
+ * P1  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor
  *
- * WAP to produce and consume numbers 1 to 10 for a shared Buffer using two threads, wait() and
- * notify().
+ * WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a
+ * ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
  *
  * Main class: P1
  */

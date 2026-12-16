@@ -1,8 +1,8 @@
 /*
- * P2  |  Sun 20 Dec 2026  |  pause at freeCodeCamp 1:05:35, after: Problems of using synchronised blocks
+ * P2  |  Sun 20 Dec 2026  |  pause at freeCodeCamp 1:26:31, after: Producer & Consumer using wait & notify
  *
- * WAP to count the likes and views of a post from four threads for class PostStats using
- * synchronized blocks on two separate lock objects.
+ * WAP to produce and consume numbers 1 to 10 for a shared Buffer using two threads, wait() and
+ * notify().
  *
  * Main class: P2
  */

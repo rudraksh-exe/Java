@@ -1,8 +1,8 @@
 /*
- * P3  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 1:55:00, after: Scheduled Thread Pool Executor
+ * P3  |  Mon 21 Dec 2026  |  pause at freeCodeCamp 2:27:51, after: Countdown latch
  *
- * WAP to print 'Checking for updates...' every 2 seconds and stop after 10 seconds using a
- * ScheduledExecutorService, scheduleAtFixedRate(), awaitTermination() and shutdown().
+ * WAP to start an app only after 3 services (database, cache, login) have loaded using
+ * CountDownLatch countDown() and await().
  *
  * Main class: P3
  */

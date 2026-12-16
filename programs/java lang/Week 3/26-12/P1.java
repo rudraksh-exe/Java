@@ -1,8 +1,8 @@
 /*
- * P1  |  Sat 26 Dec 2026  |  pause at freeCodeCamp 5:19:37, after: What is Mutex?
+ * P1  |  Sat 26 Dec 2026  |  pause at Bro Code 1:19:45, after: GridLayout
  *
- * WAP to let only 3 of 10 users download at the same time using Semaphore acquire() and
- * release() with a cached thread pool.
+ * WAP to design a calculator screen with a display label at the top, a 4 x 4 keypad in the
+ * centre and Clear and OK buttons at the bottom using BorderLayout, GridLayout and FlowLayout.
  *
  * Main class: P1
  */

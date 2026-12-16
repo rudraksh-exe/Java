@@ -1,17 +1,34 @@
-// Syntax cheat sheet 2.3 (Wed 16 Dec 2026): Race condition, synchronized, thread states, Collection API, List and ArrayList, Set and Map, Lists, Tuples, Dictionaries.
-// Only syntax shown in the video segments of the day: Telusko 10:47:45–11:37:32; Dave Gray 1:42:15–2:32:55.
+// Syntax cheat sheet 2.2 (Wed 16 Dec 2026): User input: BufferedReader, Scanner, try-with-resources, Threads and multiple threads, Thread priority, sleep, Runnable and lambda, Race condition, synchronized, thread states.
+// Only syntax shown in the video segments of the day: Telusko: Complete Java Development: Spring Boot, Microservices, Spring AI from 9:55:29 till 11:05:55.
 import java.io.*;
 import java.util.*;
 
-class SyntaxCheatSheet2_3
+class SyntaxCheatSheet2_2
 {
     public static void main(String[] args) throws Exception
     {
+        if (args.length > 0)
+            userInput();
         threads();
-        collections();
     }
 
-    // 1. Threads: extends Thread, Runnable, lambda, sleep, priority, synchronized, join (10:15:25)
+    // 1. User input: System.in.read, BufferedReader, Scanner, try-with-resources (9:55:29)
+    static void userInput() throws IOException
+    {
+        System.out.print("Enter a number: ");
+        try (BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)))   // closed by itself
+        {
+            int num = Integer.parseInt(bf.readLine());
+            System.out.println(num * 2);
+        }
+        finally
+        {
+            System.out.println("finally always runs");
+        }
+        // Scanner sc = new Scanner(System.in);  int n = sc.nextInt();   reads an int directly
+    }
+
+    // 2. Threads: extends Thread, Runnable, lambda, sleep, priority, synchronized, join (10:15:25)
     static void threads() throws InterruptedException
     {
         Hi t1 = new Hi();
@@ -49,18 +66,6 @@ class SyntaxCheatSheet2_3
         a.join();
         b.join();
         System.out.println(c.count);                       // 2000 because increment() is synchronized
-    }
-
-    // 2. Collection API, List, ArrayList, generics (11:05:55)
-    static void collections()
-    {
-        List<Integer> nums = new ArrayList<Integer>();     // <Integer>: only integers allowed
-        nums.add(6);
-        nums.add(5);
-        nums.add(8);
-        for (int n : nums)
-            System.out.print(n + " ");
-        System.out.println("| get(1) = " + nums.get(1) + ", indexOf(8) = " + nums.indexOf(8));
     }
 
     static class Hi extends Thread

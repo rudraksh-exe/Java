@@ -1,8 +1,8 @@
 /*
- * P1  |  Tue 22 Dec 2026  |  pause at freeCodeCamp 2:09:17, after: Callable & Future
+ * P1  |  Tue 22 Dec 2026  |  pause at freeCodeCamp 2:54:38, after: Concurrent Map
  *
- * WAP to find the factorials of 5, 10 and 15 on a thread pool for class FactorialTask
- * (implements Callable<Long>) using submit() and Future.get().
+ * WAP to cache the squares of numbers asked by three threads using ConcurrentHashMap get() and
+ * put(), computing a square only when it is not already in the cache.
  *
  * Main class: P1
  */

@@ -1,26 +1,25 @@
 HINTS for 24-12
 ============================================================
 
-P1  (pause at freeCodeCamp 4:09:31, after: Reentrant Locks)
-WAP to share a buffer of size 3 between a producer and a consumer using ReentrantLock, two Conditions (await and signal) and unlock() in finally.
+P1  (pause at freeCodeCamp 5:19:37, after: What is Mutex?)
+WAP to let only 3 of 10 users download at the same time using Semaphore acquire() and release() with a cached thread pool.
 
-Logic: a Lock does what synchronized does, but you lock and unlock it yourself; a Condition is a waiting room you await() in until someone signal()s.
-1. Lock lock = new ReentrantLock();  Condition notFull = lock.newCondition();  Condition notEmpty = lock.newCondition();  Queue<Integer> buffer = new LinkedList<Integer>();
-2. void produce(int item) throws InterruptedException { lock.lock(); try { while (buffer.size() == 3) notFull.await(); buffer.offer(item); System.out.println("Produced " + item); notEmpty.signal(); } finally { lock.unlock(); } }
-3. int consume() throws InterruptedException { lock.lock(); try { while (buffer.isEmpty()) notEmpty.await(); int item = buffer.poll(); notFull.signal(); return item; } finally { lock.unlock(); } }
-4. producer thread calls produce(1..10); consumer thread prints consume() 10 times
-Syntax: always unlock() in finally. Reentrant = the same thread may lock() again; getHoldCount() tells how many times.
+Logic: a semaphore holds N permits; acquire() takes one (and waits if none are free), release() gives it back. A semaphore with 1 permit works like a mutex.
+1. Semaphore permits = new Semaphore(3);
+2. try (ExecutorService service = Executors.newCachedThreadPool()) { for (int i = 1; i <= 10; i++) { int user = i;
+3.     service.execute(() -> { try { permits.acquire(); System.out.println("User " + user + " downloading"); Thread.sleep(1000); } catch (InterruptedException e) { System.out.println(e); } finally { System.out.println("User " + user + " done"); permits.release(); } }); } }
+Syntax: release() goes in finally, so the permit comes back even when something fails.
 Main class: P1
 
 ------------------------------------------------------------
 
-P2  (pause at freeCodeCamp 4:21:19, after: Read Write Locks)
-WAP to let three reader threads read a product price while one writer thread changes it using ReentrantReadWriteLock readLock() and writeLock().
+P2  (pause at freeCodeCamp 5:53:14, after: What is ForkJoinPool)
+WAP to count the even numbers in an array of 10,000 random numbers by splitting it into halves using ForkJoinPool, RecursiveTask, fork(), join() and invoke().
 
-Logic: many threads can hold the read lock together; the write lock is held by one thread alone.
-1. static int price = 100;  static ReadWriteLock rw = new ReentrantReadWriteLock();  static Lock readLock = rw.readLock();  static Lock writeLock = rw.writeLock();
-2. static int readPrice() { readLock.lock(); try { return price; } finally { readLock.unlock(); } }
-3. static void setPrice(int p) { writeLock.lock(); try { price = p; } finally { writeLock.unlock(); } }
-4. three reader threads print readPrice() 5 times each with sleep(100); one writer thread calls setPrice(100 + i) 5 times with sleep(150)
-Syntax: use the read lock for code that only reads, the write lock for code that changes the data.
+Logic: divide and conquer: keep splitting until a part is small, count the small parts, then add the answers.
+1. class EvenCount extends RecursiveTask<Integer> { int arr[]; int start, end;  (constructor sets all three)
+2.     protected Integer compute() { if (end - start <= 1000) { int count = 0; for (int i = start; i <= end; i++) if (arr[i] % 2 == 0) count++; return count; }
+3.         int mid = (start + end) / 2;  EvenCount left = new EvenCount(arr, start, mid);  EvenCount right = new EvenCount(arr, mid + 1, end);  left.fork();  right.fork();  return left.join() + right.join(); } }
+4. fill arr with new Random().nextInt(100);  try (ForkJoinPool pool = new ForkJoinPool(Runtime.getRuntime().availableProcessors())) { int count = pool.invoke(new EvenCount(arr, 0, arr.length - 1)); System.out.println("Even numbers: " + count); }
+Syntax: RecursiveTask returns a value; RecursiveAction returns nothing.
 Main class: P2

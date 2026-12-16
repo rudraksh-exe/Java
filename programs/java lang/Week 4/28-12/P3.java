@@ -1,8 +1,8 @@
 /*
- * P3  |  Mon 28 Dec 2026  |  pause at Bro Code 1:38:12, after: open new window
+ * P3  |  Mon 28 Dec 2026  |  pause at Bro Code 3:59:29, after: drag & drop
  *
- * WAP to open a Dashboard window when the Login button is clicked and close the login window
- * for classes LoginPage and Dashboard.
+ * WAP to drag an image around a panel with the mouse for class DragPanel using MouseAdapter,
+ * MouseMotionAdapter, Point and paintComponent().
  *
  * Main class: P3
  */
