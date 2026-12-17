@@ -7,4 +7,31 @@
  * Main class: P1
  */
 
-package java_lang.week2.d17_12;
+import java.util.ArrayList;
+import java.util.List;
+
+public class P1
+{
+    public static void main(String[] args) 
+    {
+        
+        List<Integer> marks = new ArrayList<Integer>();
+        marks.add(98);
+        marks.add(87);
+        marks.add(99);
+        marks.add(88);
+        marks.add(99);
+        int high = marks.get(0);
+
+        for (int n : marks)
+        {
+            if(n> high)
+            {
+                high=n;
+            }
+        }
+        System.out.println("Highest is: "+ high + " At index " + marks.indexOf(high));
+
+
+    }
+}

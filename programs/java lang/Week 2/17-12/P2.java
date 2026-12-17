@@ -7,4 +7,41 @@
  * Main class: P2
  */
 
-package java_lang.week2.d17_12;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class P2
+{
+    public static void main(String[] args) 
+    {
+        Map <String , Integer> values = new HashMap<>();
+        Set<Integer> distinct = new TreeSet<Integer>();
+        values.put("Student1", 99);
+        distinct.add(99);
+        values.put("Student2", 87);
+        distinct.add(97);
+        values.put("Student3", 100);
+        distinct.add(100);
+        values.put("Student4", 87);
+        distinct.add(87);
+        values.put("Student5", 76);
+        distinct.add(76);
+         for (String name : values.keySet()) 
+            {
+            System.out.println(name + " : " + values.get(name));
+            }
+         
+        Iterator<Integer> val = distinct.iterator();
+        while (val.hasNext()) 
+            {
+                System.out.println(val.next());
+            }
+            
+        
+
+
+    }
+}

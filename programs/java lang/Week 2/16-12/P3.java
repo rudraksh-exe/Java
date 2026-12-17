@@ -17,10 +17,7 @@ class Counter
 }
 public class P3
 {
-    /**
-     * @param args
-     */
-    public static void main(String[] args) throws InterruptedException
+    public static void main(String[] args) 
     {
         Counter c = new Counter();
         Runnable obj1 = () ->
@@ -43,8 +40,18 @@ public class P3
         t1.start();
         t2.start();
         
-        t1.join();
-        t2.join();
+        try {
+            t1.join();
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        try {
+            t2.join();
+        } catch (InterruptedException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         System.out.println(c.count);
     }
 
