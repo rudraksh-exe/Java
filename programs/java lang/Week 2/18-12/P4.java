@@ -7,4 +7,49 @@
  * Main class: P4
  */
 
-package java_lang.week2.d18_12;
+abstract sealed class Shape permits Circle, Square
+{
+    abstract double area();
+}
+
+final class Circle extends Shape
+{
+    double radius;
+
+    Circle(double radius)
+    {
+        this.radius = radius;
+    }
+
+    double area()
+    {
+        return 3.14 * radius * radius;
+    }
+}
+
+final class Square extends Shape
+{
+    double side;
+
+    Square(double side)
+    {
+        this.side = side;
+    }
+
+    double area()
+    {
+        return side * side;
+    }
+}
+
+public class P4
+{
+    public static void main(String[] args)
+    {
+        var c = new Circle(5);
+        var s = new Square(4);
+
+        System.out.println("Area of Circle: " + c.area());
+        System.out.println("Area of Square: " + s.area());
+    }
+}

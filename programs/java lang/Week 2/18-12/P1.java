@@ -7,4 +7,21 @@
  * Main class: P1
  */
 
-package java_lang.week2.d18_12;
+import java.util.Arrays;
+import java.util.List;
+
+public class P1 
+{
+    public static void main(String[] args) 
+    {
+        List<Integer> nums = Arrays.asList(18,9,4,6,88,3,4);
+        
+        int result = nums.stream()
+            .filter(n -> n%2==0)
+            .map(n-> n*n)
+            .reduce(0, (c,e) -> c+e);
+
+        System.out.println(result);
+        
+    }    
+}

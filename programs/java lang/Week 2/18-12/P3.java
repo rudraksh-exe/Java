@@ -8,4 +8,52 @@
  * Main class: P3
  */
 
-package java_lang.week2.d18_12;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+class Member
+{
+    String name;
+
+    Member(String name)
+    {
+        this.name = name;
+    }
+
+    void display()
+    {
+        System.out.println("Member: " + name);
+    }
+}
+
+public class P3
+{
+    public static void main(String[] args)
+    {
+        List<String> names = Arrays.asList("Rudraksh", "Alex", "John", "Max", "Rahul");
+
+        
+        Optional<String> result = names.stream()
+                                       .filter(n -> n.contains("x"))
+                                       .findFirst();
+
+        System.out.println("First name containing x: " + result.orElse("Not Found"));
+
+        
+        System.out.println("\nNames in Uppercase:");
+
+        names.stream()
+             .map(String::toUpperCase)
+             .forEach(System.out::println);
+
+   
+        List<Member> members = names.stream()
+                                    .map(Member::new)
+                                    .toList();
+
+        System.out.println("\nMember Objects:");
+
+        members.forEach(Member::display);
+    }
+}
