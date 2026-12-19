@@ -30,7 +30,7 @@ public class P1
                 high=n;
             }
         }
-        System.out.println("Highest is: "+ high + " At index " + marks.indexOf(high));
+        System.out.println("Highest is: "+ high + "At index " + marks.indexOf(high));
 
 
     }
